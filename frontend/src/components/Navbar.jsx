@@ -350,9 +350,9 @@ export default function Navbar() {
         <div
           ref={navRef}
           style={{
-            maxWidth: 1240,
+            maxWidth: 1400,
             margin: '0 auto',
-            padding: '0 clamp(16px, 4vw, 32px)',
+            padding: '0 clamp(16px, 3vw, 32px)',
             height: NAVBAR_HEIGHT,
             display: 'flex',
             alignItems: 'center',
@@ -405,7 +405,7 @@ export default function Navbar() {
           {/* ── Desktop Navigation Links ── */}
           <nav
             className="desktop-nav"
-            style={{ display: 'flex', alignItems: 'center', gap: 28 }}
+            style={{ display: 'flex', alignItems: 'center', gap: 'clamp(16px, 1.5vw, 26px)', whiteSpace: 'nowrap', minWidth: 0 }}
             aria-label="Main Navigation"
           >
             <Link
@@ -543,32 +543,10 @@ export default function Navbar() {
             >
               AMC
             </Link>
-
-            <Link
-              to="/get-help"
-              style={{
-                textDecoration: 'none',
-                fontSize: '0.875rem',
-                fontWeight: 700,
-                color: location.pathname === '/get-help'
-                  ? (isTransparent ? '#fff' : 'var(--red-primary)')
-                  : (isTransparent ? 'rgba(255,255,255,0.88)' : 'var(--red-primary)'),
-                padding: '6px 14px',
-                borderRadius: 6,
-                border: isTransparent
-                  ? '1px solid rgba(255,255,255,0.32)'
-                  : '1px solid var(--border-red)',
-                background: isTransparent ? 'rgba(255,255,255,0.08)' : 'var(--bg-blush)',
-                transition: 'all 0.2s ease',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              Book Service
-            </Link>
           </nav>
 
           {/* ── Right Actions ── */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexShrink: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0 }}>
             {/* Theme Toggle (Desktop) */}
             <button
               onClick={toggleTheme}
@@ -595,6 +573,8 @@ export default function Navbar() {
             <a
               href="tel:+917217715296"
               className="desktop-phone"
+              aria-label="Call +91 72177 15296"
+              title="+91 72177 15296"
               onMouseEnter={() => { if (!prefersReducedMotion) setPhonePillHovered(true) }}
               onMouseLeave={() => setPhonePillHovered(false)}
               style={{
@@ -622,7 +602,7 @@ export default function Navbar() {
                 color={isTransparent ? 'rgba(255,255,255,0.7)' : 'var(--red-primary)'}
                 style={{ flexShrink: 0 }}
               />
-              <span style={{
+              <span className="desktop-phone-text" style={{
                 color: isTransparent
                   ? 'rgba(255,255,255,0.88)'
                   : (phonePillHovered ? 'var(--red-primary)' : 'var(--text-primary)'),
@@ -631,6 +611,15 @@ export default function Navbar() {
                 +91 72177 15296
               </span>
             </a>
+
+            <Link
+              to="/get-help"
+              className={`nav-cta-service desktop-book${isTransparent ? ' is-transparent' : ''}${location.pathname === '/get-help' ? ' is-active' : ''}`}
+              aria-current={location.pathname === '/get-help' ? 'page' : undefined}
+            >
+              <Wrench size={14} style={{ flexShrink: 0 }} />
+              Book Service
+            </Link>
 
             <Link
               to="/quote"
@@ -1098,9 +1087,58 @@ export default function Navbar() {
 
       {/* ── Responsive CSS ─────────────────────────────────────────────────── */}
       <style>{`
-        @media (max-width: 860px) {
+        .nav-cta-service {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          min-height: 40px;
+          padding: 0 14px;
+          border-radius: var(--radius-sm);
+          border: 1px solid var(--border-color);
+          background: transparent;
+          color: var(--text-primary);
+          font-size: 0.875rem;
+          font-weight: 700;
+          text-decoration: none;
+          white-space: nowrap;
+          transition: border-color 0.2s ease-out, color 0.2s ease-out, background-color 0.2s ease-out, transform 0.2s ease-out;
+        }
+        .nav-cta-service:hover,
+        .nav-cta-service.is-active {
+          border-color: var(--red-primary);
+          color: var(--red-primary);
+          background: var(--red-light);
+        }
+        .nav-cta-service:hover { transform: translateY(-1px); }
+        .nav-cta-service:active { transform: translateY(0) scale(0.98); }
+        .nav-cta-service.is-transparent {
+          border-color: rgba(255,255,255,0.32);
+          color: rgba(255,255,255,0.92);
+        }
+        .nav-cta-service.is-transparent:hover {
+          border-color: #FFFFFF;
+          color: #FFFFFF;
+          background: rgba(255,255,255,0.1);
+        }
+        .desktop-quote:active { transform: translateY(0) scale(0.98); }
+
+        @media (max-width: 1479px) {
+          .desktop-phone-text { display: none !important; }
+          .desktop-phone {
+            width: 38px;
+            height: 38px;
+            padding: 0 !important;
+            justify-content: center;
+            border-radius: 50% !important;
+          }
+        }
+        @media (max-width: 1279px) {
+          .brand-wordmark { display: none !important; }
+        }
+        @media (max-width: 1023px) {
           .desktop-nav    { display: none !important; }
           .desktop-phone  { display: none !important; }
+          .desktop-book   { display: none !important; }
           .desktop-quote  { display: none !important; }
           .mobile-toggle  { display: block !important; }
           .mobile-call-cta { display: flex !important; }

@@ -262,6 +262,8 @@ export default function QuoteEstimator() {
                       <button
                         key={s.id}
                         type="button"
+                        className="qe-option"
+                        aria-pressed={selected}
                         onClick={() => toggleService(s.id)}
                         style={{
                           display: 'flex',
@@ -311,6 +313,8 @@ export default function QuoteEstimator() {
                       <button
                         key={f.id}
                         type="button"
+                        className="qe-option"
+                        aria-pressed={selected}
                         onClick={() => setFacilityType(f.id)}
                         style={{
                           padding: '18px',

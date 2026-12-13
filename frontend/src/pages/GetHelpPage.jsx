@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SERVICE_AREAS } from '../data/serviceAreas'
-import { CheckCircle2, ChevronRight, Phone } from 'lucide-react'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { Check, CheckCircle2, ChevronRight, MessageCircle } from 'lucide-react'
 import toast from 'react-hot-toast'
 import api from '../api'
 import Navbar from '../components/Navbar'
@@ -52,94 +53,76 @@ const FAQS = [
 
 const WA_NUMBER = '917217715296'
 
-function PillGroup({ options, value, onChange }) {
+function PillGroup({ id, title, options, value, onChange }) {
+  const done = Boolean(value)
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-      {options.map(opt => {
-        const active = value === opt.id
-        return (
-          <button
-            key={opt.id}
-            type="button"
-            onClick={() => onChange(active ? null : opt.id)}
-            style={{
-              padding: '7px 14px',
-              borderRadius: 20,
-              cursor: 'pointer',
-              fontSize: '0.82rem',
-              fontWeight: active ? 700 : 500,
-              whiteSpace: 'nowrap',
-              border: `1.5px solid ${active ? 'var(--red-primary)' : 'var(--border-color)'}`,
-              background: active ? 'var(--red-primary)' : 'var(--bg-card)',
-              color: active ? '#fff' : 'var(--text-secondary)',
-              transition: 'all 0.15s',
-            }}
-          >
-            {opt.label}
-          </button>
-        )
-      })}
+    <div role="group" aria-labelledby={id}>
+      <div id={id} className={`gf-step-label${done ? ' is-done' : ''}`}>
+        <span className="gf-step-dot" aria-hidden="true">
+          {done && <Check size={10} strokeWidth={3.5} />}
+        </span>
+        {title}
+      </div>
+      <div className="gf-pill-row">
+        {options.map(opt => {
+          const active = value === opt.id
+          return (
+            <button
+              key={opt.id}
+              type="button"
+              aria-pressed={active}
+              className="gf-pill"
+              onClick={() => onChange(active ? null : opt.id)}
+            >
+              <span className="gf-pill-check" aria-hidden="true">
+                <Check size={12} strokeWidth={3} />
+              </span>
+              {opt.label}
+            </button>
+          )
+        })}
+      </div>
     </div>
   )
 }
 
 function SelectorPanel({ space, system, req, setSpace, setSystem, setReq }) {
-  const stepLabel = {
-    fontSize: '0.7rem',
-    fontWeight: 700,
-    letterSpacing: '0.08em',
-    textTransform: 'uppercase',
-    color: 'var(--text-muted)',
-    marginBottom: 10,
-  }
-
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
-      <div>
-        <div style={stepLabel}>Step 1 — Your Space</div>
-        <PillGroup options={SPACE_OPTIONS} value={space} onChange={setSpace} />
-      </div>
-      <div>
-        <div style={stepLabel}>Step 2 — System Needed</div>
-        <PillGroup options={SYSTEM_OPTIONS} value={system} onChange={setSystem} />
-      </div>
-      <div>
-        <div style={stepLabel}>Step 3 — Requirement</div>
-        <PillGroup options={REQ_OPTIONS} value={req} onChange={setReq} />
-      </div>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
+      <PillGroup id="gf-step-space" title="Step 1 — Your Space" options={SPACE_OPTIONS} value={space} onChange={setSpace} />
+      <PillGroup id="gf-step-system" title="Step 2 — System Needed" options={SYSTEM_OPTIONS} value={system} onChange={setSystem} />
+      <PillGroup id="gf-step-req" title="Step 3 — Requirement" options={REQ_OPTIONS} value={req} onChange={setReq} />
     </div>
   )
 }
 
 function QuoteTag({ space, system, req }) {
+  const reduceMotion = useReducedMotion()
   const tags = [
     SPACE_OPTIONS.find(o => o.id === space)?.label,
     SYSTEM_OPTIONS.find(o => o.id === system)?.label,
     REQ_OPTIONS.find(o => o.id === req)?.label,
   ].filter(Boolean)
-
-  if (!tags.length) {
-    return (
-      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: 16, fontStyle: 'italic' }}>
-        Select your requirements on the left to personalize this form.
-      </div>
-    )
-  }
+  const chipMotion = reduceMotion
+    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } }
+    : { initial: { opacity: 0, scale: 0.85 }, animate: { opacity: 1, scale: 1 }, exit: { opacity: 0, scale: 0.85 } }
 
   return (
-    <div style={{ marginBottom: 16, padding: '10px 14px', background: 'var(--bg-blush)', border: '1px solid var(--border-red)', borderRadius: 8 }}>
-      <div style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.07em', textTransform: 'uppercase', color: 'var(--red-primary)', marginBottom: 6 }}>
-        Quote for
-      </div>
+    <div className={`gf-quote-tag${tags.length ? ' has-tags' : ''}`} aria-live="polite">
+      <div className="gf-quote-tag-title">{tags.length ? 'Quote for' : 'Your selection'}</div>
+      {!tags.length && (
+        <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+          Pick options on the left, or just fill in your details.
+        </div>
+      )}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-        {tags.map((t, i) => (
-          <span
-            key={i}
-            style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-primary)', background: 'var(--bg-card)', border: '1px solid var(--border-red)', borderRadius: 4, padding: '2px 8px' }}
-          >
-            {t}
-          </span>
-        ))}
+        <AnimatePresence initial={false}>
+          {tags.map(t => (
+            <motion.span key={t} className="gf-chip" layout={!reduceMotion} transition={{ duration: 0.18, ease: 'easeOut' }} {...chipMotion}>
+              {t}
+            </motion.span>
+          ))}
+        </AnimatePresence>
       </div>
     </div>
   )
@@ -200,70 +183,59 @@ function LeadForm({ space, system, req }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
       <QuoteTag space={space} system={system} req={req} />
 
-      <input
-        className="form-input"
-        type="text"
-        placeholder="Full Name *"
-        value={form.name}
-        onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-        required
-        style={{ width: '100%' }}
-      />
-      <input
-        className="form-input"
-        type="tel"
-        placeholder="Phone / WhatsApp Number *"
-        value={form.phone}
-        onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
-        required
-        style={{ width: '100%' }}
-      />
-      <input
-        className="form-input"
-        type="text"
-        placeholder="Area / City in Delhi-NCR"
-        value={form.area}
-        onChange={e => setForm(f => ({ ...f, area: e.target.value }))}
-        style={{ width: '100%' }}
-      />
+      <div>
+        <label htmlFor="gf-name" className="gf-label">Full name *</label>
+        <input
+          id="gf-name"
+          className="form-input"
+          type="text"
+          autoComplete="name"
+          placeholder="e.g. Rahul Sharma"
+          value={form.name}
+          onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
+          required
+        />
+      </div>
+      <div>
+        <label htmlFor="gf-phone" className="gf-label">Phone / WhatsApp number *</label>
+        <input
+          id="gf-phone"
+          className="form-input"
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          placeholder="e.g. 98xxxxxx10"
+          value={form.phone}
+          onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
+          required
+        />
+      </div>
+      <div>
+        <label htmlFor="gf-area" className="gf-label">Area / city in Delhi-NCR</label>
+        <input
+          id="gf-area"
+          className="form-input"
+          type="text"
+          autoComplete="address-level2"
+          placeholder="e.g. Sector 62, Noida"
+          value={form.area}
+          onChange={e => setForm(f => ({ ...f, area: e.target.value }))}
+        />
+      </div>
 
-      <button
-        type="submit"
-        className="btn-primary"
-        disabled={loading}
-        style={{ width: '100%', justifyContent: 'center', padding: '13px', fontSize: '0.95rem', fontWeight: 700, marginTop: 4, opacity: loading ? 0.6 : 1 }}
-      >
+      <button type="submit" className="btn-primary gf-submit" disabled={loading}>
         {loading ? 'Submitting…' : 'Get Instant Callback'}
         {!loading && <ChevronRight size={16} />}
       </button>
 
-      <a
-        href={`https://wa.me/${WA_NUMBER}?text=${waText}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: 8,
-          padding: '11px',
-          borderRadius: 8,
-          border: '1.5px solid #25D366',
-          background: 'transparent',
-          color: '#16a34a',
-          textDecoration: 'none',
-          fontWeight: 700,
-          fontSize: '0.88rem',
-          transition: 'background 0.15s',
-        }}
-      >
-        <Phone size={15} /> Chat on WhatsApp
+      <a className="gf-wa-btn" href={`https://wa.me/${WA_NUMBER}?text=${waText}`} target="_blank" rel="noopener noreferrer">
+        <MessageCircle size={16} /> Chat on WhatsApp
       </a>
 
-      <p style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textAlign: 'center', margin: 0 }}>
+      <p style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textAlign: 'center', margin: 0 }}>
         No spam. We only contact you about your enquiry.
       </p>
     </form>
@@ -288,16 +260,20 @@ function FaqAccordion() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqSchema }} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
         {FAQS.map((faq, i) => (
-          <div key={i} style={{ borderRadius: 8, border: '1px solid var(--border-light)', overflow: 'hidden' }}>
-            <button
-              type="button"
-              onClick={() => setOpen(open === i ? null : i)}
+          <details
+            key={faq.q}
+            open={open === i}
+            onToggle={e => {
+              const isOpen = e.currentTarget.open
+              setOpen(cur => (isOpen ? i : cur === i ? null : cur))
+            }}
+            className="gf-faq"
+            style={{ borderRadius: 8, border: '1px solid var(--border-light)', overflow: 'hidden', background: 'var(--bg-card)' }}
+          >
+            <summary
               style={{
-                width: '100%',
-                textAlign: 'left',
+                listStyle: 'none',
                 padding: '14px 18px',
-                background: open === i ? 'var(--bg-surface)' : 'var(--bg-card)',
-                border: 'none',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'flex-start',
@@ -309,18 +285,16 @@ function FaqAccordion() {
                 lineHeight: 1.4,
               }}
             >
-              <span>{faq.q}</span>
+              <h3 style={{ font: 'inherit', margin: 0 }}>{faq.q}</h3>
               <ChevronRight
                 size={16}
                 style={{ flexShrink: 0, marginTop: 2, transform: open === i ? 'rotate(90deg)' : 'none', transition: 'transform 0.2s', color: 'var(--text-muted)' }}
               />
-            </button>
-            {open === i && (
-              <div style={{ padding: '12px 18px 16px', background: 'var(--bg-surface)', fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
-                {faq.a}
-              </div>
-            )}
-          </div>
+            </summary>
+            <p style={{ margin: 0, padding: '12px 18px 16px', background: 'var(--bg-surface)', fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
+              {faq.a}
+            </p>
+          </details>
         ))}
       </div>
     </div>
@@ -403,40 +377,42 @@ export default function GetHelpPage() {
       />
       <Navbar />
 
-      <div style={{ maxWidth: 1100, margin: '0 auto', padding: 'clamp(96px, 14vw, 120px) 20px 100px' }}>
-        <div className="eyebrow">Book a Service</div>
-        <h1 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.3rem)', fontWeight: 900, margin: '8px 0 10px', letterSpacing: '-0.025em', color: 'var(--text-primary)', maxWidth: 680, lineHeight: 1.2 }}>
-          CCTV, EPABX &amp; Security System Services in Delhi-NCR
-        </h1>
-
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '0 0 12px' }}>
-          {TRUST_ITEMS.map(t => (
-            <span key={t.label} style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--red-primary)', background: 'var(--bg-blush)', border: '1px solid var(--border-red)', borderRadius: 4, padding: '3px 9px' }}>
-              {t.label}
-            </span>
-          ))}
-        </div>
-
-        <p style={{ fontSize: '0.94rem', color: 'var(--text-secondary)', lineHeight: 1.6, maxWidth: 580, margin: '0 0 40px' }}>
-          Tell us what you need and our team will call you back.
-        </p>
-
+      <div className="gf-page">
         <div className="gf-layout">
-          <SelectorPanel
-            space={space}
-            system={system}
-            req={req}
-            setSpace={setSpace}
-            setSystem={setSystem}
-            setReq={setReq}
-          />
+          <div style={{ minWidth: 0 }}>
+            <div className="eyebrow">Book a Service</div>
+            <h1 style={{ fontSize: 'clamp(1.6rem, 3.2vw, 2.3rem)', fontWeight: 900, margin: '4px 0 12px', letterSpacing: '-0.025em', maxWidth: 640, lineHeight: 1.2, textWrap: 'balance' }}>
+              CCTV, EPABX &amp; Security System Services in Delhi-NCR
+            </h1>
 
-          <div style={{ position: 'sticky', top: 100 }} id="gf-form-card">
-            <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-light)', borderRadius: 14, padding: 24, boxShadow: '0 4px 24px rgba(0,0,0,0.06)' }}>
-              <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-primary)', marginBottom: 4 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '0 0 12px' }}>
+              {TRUST_ITEMS.map(t => (
+                <span key={t.label} style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--red-primary)', background: 'var(--bg-blush)', border: '1px solid var(--border-red)', borderRadius: 4, padding: '3px 9px' }}>
+                  {t.label}
+                </span>
+              ))}
+            </div>
+
+            <p style={{ fontSize: '0.94rem', color: 'var(--text-secondary)', lineHeight: 1.6, maxWidth: 560, margin: '0 0 32px' }}>
+              Tell us what you need and our team will call you back.
+            </p>
+
+            <SelectorPanel
+              space={space}
+              system={system}
+              req={req}
+              setSpace={setSpace}
+              setSystem={setSystem}
+              setReq={setReq}
+            />
+          </div>
+
+          <div className="gf-form-col" id="gf-form-card">
+            <div className="gf-form-card">
+              <h2 style={{ fontWeight: 800, fontSize: '1.05rem', margin: '0 0 4px' }}>
                 Get Instant Callback
-              </div>
-              <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', marginBottom: 16 }}>
+              </h2>
+              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: 16 }}>
                 or call us directly:{' '}
                 <a href="tel:+917217715296" style={{ color: 'var(--red-primary)', fontWeight: 700, textDecoration: 'none' }}>
                   +91 72177 15296
