@@ -153,7 +153,7 @@ function LeadForm({ space, system, req }) {
       const servicesRequired = sysOpt ? [sysOpt.service] : []
       const prefix = reqOpt?.prefix || '[Installation Request]'
       const summary = tags.join(' · ')
-      await api.post('/public/inquiries', {
+      await api.post('/leads', {
         clientName: form.name.trim(),
         phone: form.phone.trim(),
         facilityType: space === 'home' ? 'Residential / Home' : space === 'business' ? 'Commercial / Business' : '',

@@ -16,7 +16,7 @@ const priorityColors = {
   LOW: '#16A34A', MEDIUM: '#D97706', HIGH: '#EA580C', CRITICAL: '#B4233C',
 }
 const ticketStatusColors = {
-  OPEN: '#D97706', IN_PROGRESS: '#2563EB', RESOLVED: '#16A34A', CLOSED: '#6B7280',
+  OPEN: '#D97706', ASSIGNED: '#7C3AED', IN_PROGRESS: '#2563EB', RESOLVED: '#16A34A', CLOSED: '#6B7280',
 }
 
 const INQUIRY_STATUS = {
@@ -114,7 +114,7 @@ export default function ComplaintDesk() {
     setTicketLoading(true)
     setTicketResult(null)
     try {
-      const { data } = await api.get(`/public/tickets/track/${id.trim().toUpperCase()}`)
+      const { data } = await api.get(`/tickets/${encodeURIComponent(id.trim().toUpperCase())}`)
       if (reqId !== latestTicketReq.current) return
       setTicketResult(data)
     } catch (err) {
@@ -134,7 +134,7 @@ export default function ComplaintDesk() {
     setInquiryLoading(true)
     setInquiryResult(null)
     try {
-      const { data } = await api.get(`/public/inquiries/track/${id.trim()}`)
+      const { data } = await api.get(`/leads/${encodeURIComponent(id.trim())}`)
       if (reqId !== latestInquiryReq.current) return
       setInquiryResult(data)
     } catch (err) {
@@ -174,7 +174,7 @@ export default function ComplaintDesk() {
     }
     setLoading(true)
     try {
-      const { data } = await api.post('/public/tickets', form)
+      const { data } = await api.post('/tickets', form)
       setSubmitted(data)
     } catch (err) {
       toast.error(err.response?.data?.error || 'Submission failed. Please try again.')
@@ -350,7 +350,7 @@ export default function ComplaintDesk() {
                       Enter the ticket number from your repair or fault report.
                     </p>
                     <div style={{ display: 'flex', gap: 12 }}>
-                      <input className="form-input" placeholder="OM-TICK-XXXXX" value={ticketId}
+                      <input className="form-input" placeholder="OCW-1001" value={ticketId}
                         onChange={e => setTicketId(e.target.value)} style={{ flex: 1, fontFamily: 'monospace', fontSize: '0.95rem', letterSpacing: '0.05em' }} />
                       <button type="submit" disabled={ticketLoading} className="btn-primary" style={{ whiteSpace: 'nowrap' }}>
                         <Search size={16} /> {ticketLoading ? 'Searching...' : 'Track Ticket'}

@@ -38,7 +38,7 @@ export default function ContactPage() {
     }
     setLoading(true)
     try {
-      await api.post('/public/inquiries', form)
+      await api.post('/leads', form)
       setSubmitted(true)
       toast.success('Inquiry received! Our team will contact you shortly.')
     } catch (err) {

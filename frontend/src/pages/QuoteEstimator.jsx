@@ -104,7 +104,7 @@ export default function QuoteEstimator() {
     }
 
     try {
-      await api.post('/public/inquiries', payload)
+      await api.post('/leads', payload)
       setSubmitted(true)
       toast.success('Site survey request received! An engineer will contact you.')
     } catch (err) {

@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "ocw-portal",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // Self-reference binding required by OpenNext; name must match "name" above.
+    { "binding": "WORKER_SELF_REFERENCE", "service": "ocw-portal" }
+  ],
+  "observability": { "enabled": true },
+  // Non-secret config. Set secrets with: npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+  "vars": {
+    "PUBLIC_SITE_ORIGINS": "https://om-communication-portal.hiteshdheer155.workers.dev,http://localhost:5173"
+  }
+}

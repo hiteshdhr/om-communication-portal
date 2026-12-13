@@ -34,6 +34,18 @@ import ContactPage from './pages/ContactPage'
 import LLMInfoPage from './pages/LLMInfoPage'
 import GetHelpPage from './pages/GetHelpPage'
 
+// When VITE_ADMIN_URL points at the new Next.js staff portal, the old admin
+// routes forward there; unset, the existing admin pages keep working as before.
+const NEW_ADMIN_URL = (import.meta.env.VITE_ADMIN_URL || '').replace(/\/+$/, '')
+
+function AdminRoute({ children }) {
+  if (NEW_ADMIN_URL) {
+    window.location.replace(`${NEW_ADMIN_URL}/admin`)
+    return null
+  }
+  return children
+}
+
 function ProtectedRoute({ children }) {
   const token = localStorage.getItem('om_admin_token')
   return token ? children : <Navigate to="/admin/login" replace />
@@ -95,9 +107,9 @@ export default function App() {
         <Route path="/pay/:invoiceNumber" element={<InvoicePayment />} />
 
         {/* Admin Portal */}
-        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route path="/admin/login" element={<AdminRoute><AdminLogin /></AdminRoute>} />
         <Route path="/admin/dashboard" element={
-          <ProtectedRoute><AdminDashboard /></ProtectedRoute>
+          <AdminRoute><ProtectedRoute><AdminDashboard /></ProtectedRoute></AdminRoute>
         } />
 
         {/* Catch-all redirect */}
