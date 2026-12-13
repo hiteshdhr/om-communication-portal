@@ -24,6 +24,8 @@ import ResidentialPage from './pages/industries/ResidentialPage'
 import FactoriesPage from './pages/industries/FactoriesPage'
 import OfficesPage from './pages/industries/OfficesPage'
 import RetailPage from './pages/industries/RetailPage'
+import SchoolsPage from './pages/industries/SchoolsPage'
+import CityPage from './pages/locations/CityPage'
 
 import SolutionsPage from './pages/SolutionsPage'
 import InstallationPage from './pages/InstallationPage'
@@ -73,6 +75,10 @@ export default function App() {
         <Route path="/industries/factories" element={<FactoriesPage />} />
         <Route path="/industries/offices" element={<OfficesPage />} />
         <Route path="/industries/retail" element={<RetailPage />} />
+        <Route path="/industries/schools" element={<SchoolsPage />} />
+
+        {/* Local service-area pages */}
+        <Route path="/cctv-installation/:city" element={<CityPage />} />
 
         {/* Solutions & Installation Workflow */}
         <Route path="/solutions" element={<SolutionsPage />} />

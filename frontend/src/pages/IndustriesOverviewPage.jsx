@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { Building2, Factory, Home, ShoppingBag, ArrowRight, CheckCircle2, ChevronRight } from 'lucide-react'
+import { Building2, Factory, Home, ShoppingBag, GraduationCap, ArrowRight, CheckCircle2, ChevronRight } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
@@ -43,6 +43,15 @@ const industries = [
     alt: 'Multi-store retail chain centralized CCTV surveillance and transaction monitoring',
     desc: 'Loss prevention surveillance, cash counter monitoring, employee attendance logging, and multi-store central view.',
     solutions: ['Cash Counter & POS Detail CCTV', 'Multi-Store Remote Monitoring Feeds', 'Staff Attendance & Store Entry Control', 'Preventative Maintenance AMC Support'],
+  },
+  {
+    icon: GraduationCap,
+    title: 'Schools, Colleges & Coaching Institutes',
+    href: '/industries/schools',
+    photo: images.services.cctv.dome,
+    alt: 'Dome CCTV camera for indoor school corridor surveillance',
+    desc: 'Campus surveillance, gate visitor control, staff attendance, and intercom between the office, staff rooms, and gate.',
+    solutions: ['Gate, Corridor & Playground CCTV', 'Gate Visitor Intercom & Video Door Phones', 'Staff Biometric Attendance', 'Computer Lab & Office Network Cabling'],
   },
 ]
 

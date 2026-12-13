@@ -45,6 +45,7 @@ const industryLinks = [
   { label: 'Factories & Industrial Plants', href: '/industries/factories', desc: 'Perimeter cameras, conduit wiring, and turnstiles' },
   { label: 'Residential Societies & Apartments', href: '/industries/residential', desc: 'Gate-to-flat intercom, VDP, and society CCTV' },
   { label: 'Retail Chains & Showrooms', href: '/industries/retail', desc: 'Loss prevention cameras and POS network points' },
+  { label: 'Schools & Colleges', href: '/industries/schools', desc: 'Campus CCTV, gate visitor control, and staff attendance' },
 ]
 
 // ─── Constants ───────────────────────────────────────────────────────────────
@@ -562,7 +563,7 @@ export default function Navbar() {
                 whiteSpace: 'nowrap',
               }}
             >
-              Get Help
+              Book Service
             </Link>
           </nav>
 
@@ -738,6 +739,7 @@ export default function Navbar() {
                     <Link to="/industries/factories" style={{ textDecoration: 'none', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Industrial &amp; Factories</Link>
                     <Link to="/industries/residential" style={{ textDecoration: 'none', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Residential Societies</Link>
                     <Link to="/industries/retail" style={{ textDecoration: 'none', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Retail &amp; Showrooms</Link>
+                    <Link to="/industries/schools" style={{ textDecoration: 'none', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Schools &amp; Colleges</Link>
                   </div>
                 </div>
 
@@ -798,7 +800,7 @@ export default function Navbar() {
                     textDecoration: 'none', color: 'var(--red-primary)',
                     fontWeight: 700, fontSize: '0.9rem',
                   }}>
-                    Get Help
+                    Book Service
                   </Link>
                   <Link to="/quote" className="btn-primary" style={{ justifyContent: 'center' }}>
                     Get a Quotation

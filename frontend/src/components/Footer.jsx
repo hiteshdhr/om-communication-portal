@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Phone, MapPin, Shield, ArrowRight } from 'lucide-react'
 import logo from '../assets/ocw-logo.png'
 import StickyMobileBar from './StickyMobileBar'
+import { SERVICE_AREAS } from '../data/serviceAreas'
 
 export default function Footer() {
   return (
@@ -141,6 +142,13 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/industries/schools" style={{ color: '#9CA3AF', textDecoration: 'none', transition: 'color 0.15s' }}
+                  onMouseEnter={e => e.target.style.color = '#FFFFFF'}
+                  onMouseLeave={e => e.target.style.color = '#9CA3AF'}>
+                  Schools &amp; Colleges
+                </Link>
+              </li>
+              <li>
                 <Link to="/projects" style={{ color: '#9CA3AF', textDecoration: 'none', transition: 'color 0.15s' }}
                   onMouseEnter={e => e.target.style.color = '#FFFFFF'}
                   onMouseLeave={e => e.target.style.color = '#9CA3AF'}>
@@ -158,7 +166,17 @@ export default function Footer() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: '0.825rem' }}>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
                 <MapPin size={15} color="#B4233C" style={{ flexShrink: 0, marginTop: 2 }} />
-                <span>Serving Delhi, Noida, Greater Noida, Gurgaon, Ghaziabad &amp; Faridabad</span>
+                <span>
+                  Serving{' '}
+                  {SERVICE_AREAS.map((a, i) => (
+                    <span key={a.slug}>
+                      {i > 0 && (i === SERVICE_AREAS.length - 1 ? ' & ' : ', ')}
+                      <Link to={`/cctv-installation/${a.slug}`} style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 2 }}>
+                        {a.name.replace(' (Gurgaon)', '')}
+                      </Link>
+                    </span>
+                  ))}
+                </span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <Phone size={15} color="#B4233C" style={{ flexShrink: 0 }} />

@@ -1,167 +1,81 @@
-import { useState, Fragment } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { SERVICE_AREAS } from '../data/serviceAreas'
+import { CheckCircle2, ChevronRight, Phone } from 'lucide-react'
 import toast from 'react-hot-toast'
-import {
-  Wrench, PlusCircle, ClipboardList, Building2, Camera, Phone, DoorOpen,
-  Fingerprint, Network, ChevronRight, ChevronLeft, CheckCircle2, Send,
-  AlertCircle, ArrowLeft, Home, Factory, ShoppingBag, Briefcase, Search, Settings
-} from 'lucide-react'
 import api from '../api'
-import imgResidential from '../assets/ocw/03-services/cctv/cctv-residential-installation.jpg'
-import imgCommercial from '../assets/ocw/04-industries/commercial/commercial-cctv-monitoring.jpg'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
-import Breadcrumbs from '../components/Breadcrumbs'
 
-// ─── Service path definitions ──────────────────────────────────────────────────
-const PATHS = [
+const SPACE_OPTIONS = [
+  { id: 'home', label: 'Home / Small Office' },
+  { id: 'business', label: 'Business / Society / School / Factory' },
+]
+
+const SYSTEM_OPTIONS = [
+  { id: 'cctv', label: 'CCTV Surveillance', service: 'CCTV Surveillance' },
+  { id: 'biometric', label: 'Biometric / Access Control', service: 'Biometric Access Control' },
+  { id: 'epabx', label: 'EPABX / Intercom', service: 'EPABX & Telecom' },
+  { id: 'complete', label: 'Complete Security Setup', service: 'Complete Security Setup' },
+]
+
+const REQ_OPTIONS = [
+  { id: 'install', label: 'New Installation', prefix: '[Installation Request]' },
+  { id: 'repair', label: 'Repair / Fault Fix', prefix: '[Repair / Fault Fix]' },
+  { id: 'upgrade', label: 'Add / Upgrade', prefix: '[Addition / Upgrade Request]' },
+  { id: 'amc', label: 'Annual Maintenance (AMC)', prefix: '[Maintenance / AMC Enquiry]' },
+]
+
+const FAQS = [
   {
-    id: 'repair',
-    Icon: Wrench,
-    title: 'Repair or Report a Problem',
-    shortLabel: 'Repair / Fault',
-    description: 'Camera offline, DVR/NVR issue, intercom not working, biometric error, or network fault.',
-    examples: ['CCTV camera or recording offline', 'DVR/NVR or remote-view issue', 'Intercom / EPABX fault', 'Biometric or access-control error', 'Network drop or cabling fault'],
-    accentColor: '#B4233C',
-    outcome: 'You will receive a support ticket number for tracking',
+    q: 'How quickly can OM Communication Works install a CCTV system in Delhi-NCR?',
+    a: 'Most residential and small office installations are completed within 1–2 working days. Larger commercial or multi-site projects may take 3–7 days depending on scope. Contact us for a site-specific timeline.',
   },
   {
-    id: 'installation',
-    Icon: PlusCircle,
-    title: 'Book an Installation or Additional Service',
-    shortLabel: 'Installation',
-    description: 'Add cameras, intercoms, door phones, biometric readers, or network points to an existing or new installation.',
-    examples: ['Add CCTV cameras to an existing system', 'Install additional intercom extensions', 'Add a video door phone', 'Install access-control devices', 'Add network points or data cabling'],
-    accentColor: '#2563EB',
-    outcome: 'We will assess the scope and confirm details with you',
+    q: 'Do you offer AMC plans for CCTV and EPABX systems?',
+    a: 'Yes. We offer comprehensive AMC plans covering preventive maintenance visits, priority support calls, and discounted parts replacement for CCTV, EPABX, biometric, and networking systems.',
   },
   {
-    id: 'amc',
-    Icon: ClipboardList,
-    title: 'Maintenance and AMC',
-    shortLabel: 'Maintenance / AMC',
-    description: 'Preventive maintenance visit, system health inspection, or annual maintenance contract enquiry.',
-    examples: ['Routine preventive maintenance', 'System health check', 'AMC contract enquiry', 'Existing AMC support request'],
-    accentColor: '#16A34A',
-    outcome: 'We will reach out to discuss available maintenance options',
+    q: 'What areas in Delhi-NCR do you serve?',
+    a: 'We serve Delhi (all areas), Noida, Greater Noida, Gurugram, Ghaziabad, and Faridabad.',
   },
   {
-    id: 'project',
-    Icon: Building2,
-    title: 'New Project or Enterprise Solution',
-    shortLabel: 'New Project',
-    description: 'Complete security and communication infrastructure for a school, office, factory, society, or multi-site organisation.',
-    examples: ['New development or site build-out', 'Multi-floor or multi-building campus', 'Industrial facility security systems', 'Multi-branch organisation rollout'],
-    accentColor: '#D97706',
-    outcome: 'We will arrange a site survey and consultation',
+    q: 'Can you service systems installed by another company?',
+    a: 'Yes. We can service, repair, and maintain most standard CCTV, EPABX, biometric, and networking systems regardless of the original installer. We assess the system during the first visit.',
+  },
+  {
+    q: 'What does a new CCTV installation typically cost?',
+    a: 'Cost depends on the number of cameras, camera type, recording storage, and site conditions. Share your requirement through the form above and we will prepare a quotation for your site.',
   },
 ]
 
-// ─── Shared option lists ───────────────────────────────────────────────────────
-const FAULT_CATEGORIES = [
-  { id: 'CCTV Surveillance', label: 'CCTV Surveillance', Icon: Camera },
-  { id: 'EPABX / Telecom', label: 'EPABX / Intercom', Icon: Phone },
-  { id: 'Video Door Phone', label: 'Video Door Phone', Icon: DoorOpen },
-  { id: 'Biometric Access', label: 'Biometric / Access Control', Icon: Fingerprint },
-  { id: 'Network / Wiring', label: 'Network / Cabling', Icon: Network },
-  { id: 'AMC / Maintenance', label: 'General Maintenance', Icon: Wrench },
-  { id: 'Other', label: 'Other / Not Listed', Icon: AlertCircle },
-]
+const WA_NUMBER = '917217715296'
 
-const SERVICES = [
-  { id: 'CCTV Surveillance', label: 'CCTV Surveillance', Icon: Camera },
-  { id: 'EPABX & Telecom', label: 'EPABX / Intercom', Icon: Phone },
-  { id: 'Video Door Phone', label: 'Video Door Phone', Icon: DoorOpen },
-  { id: 'Biometric Access', label: 'Biometric / Access Control', Icon: Fingerprint },
-  { id: 'Structured Cabling', label: 'Networking / Structured Cabling', Icon: Network },
-  { id: 'AMC Maintenance', label: 'AMC / Maintenance', Icon: Wrench },
-]
-
-const FACILITY_TYPES = [
-  { id: 'Residential Society', label: 'Residential Society / RWA', Icon: Home },
-  { id: 'Commercial Office', label: 'Commercial Office / IT Park', Icon: Briefcase },
-  { id: 'Factory / Industrial', label: 'Factory / Industrial Plant', Icon: Factory },
-  { id: 'Retail / Showroom', label: 'Retail Chain / Showroom', Icon: ShoppingBag },
-  { id: 'School / Institution', label: 'School / Institution', Icon: Building2 },
-  { id: 'Other', label: 'Other Facility', Icon: Building2 },
-]
-
-const PRIORITIES = [
-  { id: 'LOW', label: 'Low — No immediate disruption' },
-  { id: 'MEDIUM', label: 'Medium — Affecting some functions' },
-  { id: 'HIGH', label: 'High — Significant disruption' },
-  { id: 'CRITICAL', label: 'Critical — Complete system failure' },
-]
-const PRIORITY_COLOR = { LOW: '#16A34A', MEDIUM: '#D97706', HIGH: '#EA580C', CRITICAL: '#B4233C' }
-
-// ─── Small shared components ───────────────────────────────────────────────────
-function StepProgress({ current, total, labels }) {
+function PillGroup({ options, value, onChange }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 0, marginBottom: 32 }}>
-      {Array.from({ length: total }).map((_, i) => {
-        const done = i < current
-        const active = i === current
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+      {options.map(opt => {
+        const active = value === opt.id
         return (
-          <div key={i} style={{ display: 'flex', alignItems: 'center', flex: i < total - 1 ? 1 : 'none' }}>
-            <div style={{
-              width: 28, height: 28, borderRadius: '50%', flexShrink: 0,
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: '0.75rem', fontWeight: 800,
-              background: done ? 'var(--red-primary)' : active ? 'var(--red-primary)' : 'var(--bg-surface)',
-              color: (done || active) ? '#fff' : 'var(--text-muted)',
-              border: active ? '2px solid var(--red-primary)' : done ? 'none' : '2px solid var(--border-light)',
-              transition: 'all 0.2s',
-            }}>
-              {done ? <CheckCircle2 size={14} /> : i + 1}
-            </div>
-            {labels?.[i] && (
-              <span className="step-label" style={{
-                fontSize: '0.7rem', fontWeight: active ? 700 : 500,
-                color: active ? 'var(--text-primary)' : 'var(--text-muted)',
-                marginLeft: 6, whiteSpace: 'nowrap',
-              }}>{labels[i]}</span>
-            )}
-            {i < total - 1 && (
-              <div style={{
-                flex: 1, height: 2, marginLeft: labels ? 8 : 4, marginRight: 4,
-                background: done ? 'var(--red-primary)' : 'var(--border-light)',
-                borderRadius: 2, transition: 'background 0.2s',
-              }} />
-            )}
-          </div>
-        )
-      })}
-    </div>
-  )
-}
-
-function OptionGrid({ options, selected, onToggle, multi = false }) {
-  return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 10 }}>
-      {options.map(({ id, label, Icon }) => {
-        const isSelected = multi ? selected.includes(id) : selected === id
-        return (
-          <button key={id} type="button" onClick={() => onToggle(id)} style={{
-            padding: '14px 16px', borderRadius: 8, border: `1.5px solid ${isSelected ? 'var(--red-primary)' : 'var(--border-light)'}`,
-            background: isSelected ? 'var(--bg-blush)' : 'var(--bg-card)',
-            cursor: 'pointer', textAlign: 'left', transition: 'all 0.15s',
-            display: 'flex', alignItems: 'center', gap: 10,
-          }}>
-            <div style={{
-              width: 32, height: 32, borderRadius: 7, flexShrink: 0,
-              background: isSelected ? 'var(--red-primary)' : 'var(--bg-surface)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
+          <button
+            key={opt.id}
+            type="button"
+            onClick={() => onChange(active ? null : opt.id)}
+            style={{
+              padding: '7px 14px',
+              borderRadius: 20,
+              cursor: 'pointer',
+              fontSize: '0.82rem',
+              fontWeight: active ? 700 : 500,
+              whiteSpace: 'nowrap',
+              border: `1.5px solid ${active ? 'var(--red-primary)' : 'var(--border-color)'}`,
+              background: active ? 'var(--red-primary)' : 'var(--bg-card)',
+              color: active ? '#fff' : 'var(--text-secondary)',
               transition: 'all 0.15s',
-            }}>
-              <Icon size={16} color={isSelected ? '#fff' : 'var(--text-muted)'} />
-            </div>
-            <span style={{
-              fontSize: '0.8125rem', fontWeight: isSelected ? 700 : 500,
-              color: isSelected ? 'var(--text-primary)' : 'var(--text-secondary)',
-              lineHeight: 1.3,
-            }}>{label}</span>
+            }}
+          >
+            {opt.label}
           </button>
         )
       })}
@@ -169,1029 +83,371 @@ function OptionGrid({ options, selected, onToggle, multi = false }) {
   )
 }
 
-function FormField({ label, required, children, hint }) {
-  return (
-    <div>
-      <label style={{
-        display: 'block', fontSize: '0.8125rem', fontWeight: 700,
-        color: 'var(--text-primary)', marginBottom: 6,
-      }}>
-        {label}{required && <span style={{ color: 'var(--red-primary)', marginLeft: 3 }}>*</span>}
-      </label>
-      {children}
-      {hint && <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: 5 }}>{hint}</div>}
-    </div>
-  )
-}
-
-function BackButton({ onClick }) {
-  return (
-    <button type="button" onClick={onClick} style={{
-      background: 'none', border: 'none', cursor: 'pointer',
-      color: 'var(--text-secondary)', fontSize: '0.875rem', fontWeight: 600,
-      display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 0',
-      marginBottom: 24, transition: 'color 0.15s',
-    }}
-      onMouseEnter={e => e.currentTarget.style.color = 'var(--red-primary)'}
-      onMouseLeave={e => e.currentTarget.style.color = 'var(--text-secondary)'}
-    >
-      <ArrowLeft size={15} /> Back
-    </button>
-  )
-}
-
-// ─── Success Screen ───────────────────────────────────────────────────────────
-function SuccessScreen({ result, onReset }) {
-  return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg-white)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
-      <SEO title="Request Submitted | OM Communication Works" canonical="/get-help" />
-      <motion.div initial={{ scale: 0.94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
-        style={{
-          maxWidth: 560, width: '100%', padding: '48px 40px', textAlign: 'center',
-          background: 'var(--bg-card)', borderRadius: 16,
-          border: '1px solid var(--border-color)', boxShadow: '0 4px 24px rgba(0,0,0,0.05)',
-        }}>
-        <div style={{
-          width: 72, height: 72, background: '#F0FDF4', borderRadius: '50%',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          margin: '0 auto 24px', border: '2px solid #16A34A',
-        }}>
-          <CheckCircle2 size={36} color="#16A34A" />
-        </div>
-        <h2 style={{ fontSize: '1.75rem', fontWeight: 800, margin: '0 0 12px', color: 'var(--text-primary)' }}>
-          {result.type === 'ticket' ? 'Ticket Submitted' : 'Request Received'}
-        </h2>
-        <p style={{ color: 'var(--text-secondary)', lineHeight: 1.65, margin: '0 0 28px' }}>
-          {result.type === 'ticket'
-            ? 'Your fault report has been logged. A support technician will be assigned to review your issue.'
-            : 'Your request has been received. Our team will review it and contact you within one business day.'}
-        </p>
-        {result.ticketNumber && (
-          <div style={{
-            background: 'var(--bg-blush)', border: '1px solid var(--border-red)',
-            borderRadius: 12, padding: '20px 24px', marginBottom: 28,
-          }}>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', letterSpacing: '0.07em', textTransform: 'uppercase', marginBottom: 8 }}>
-              Your Support Ticket Number
-            </div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 900, color: 'var(--red-primary)', letterSpacing: '0.05em', fontFamily: 'monospace' }}>
-              {result.ticketNumber}
-            </div>
-            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: 6 }}>
-              Save this number — use it to track your service status
-            </div>
-          </div>
-        )}
-        {result.inquiryId && (
-          <div style={{
-            background: 'var(--bg-surface)', border: '1px solid var(--border-light)',
-            borderRadius: 12, padding: '16px 20px', marginBottom: 28, textAlign: 'left',
-          }}>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', letterSpacing: '0.07em', textTransform: 'uppercase', marginBottom: 6 }}>
-              Your Reference Number
-            </div>
-            <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'monospace', wordBreak: 'break-all', marginBottom: 6 }}>
-              {result.inquiryId}
-            </div>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-              Save this reference number. Our team will contact you directly — you do not need to call us.
-            </div>
-          </div>
-        )}
-        <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-          {result.ticketNumber && (
-            <Link to="/complaint" className="btn-secondary" style={{ fontSize: '0.875rem' }}>
-              <Search size={15} /> Track This Ticket
-            </Link>
-          )}
-          {result.inquiryId && (
-            <Link to={`/complaint?track=${result.inquiryId}&type=inquiry`} className="btn-secondary" style={{ fontSize: '0.875rem' }}>
-              <Search size={15} /> Track This Request
-            </Link>
-          )}
-          <button onClick={onReset} className="btn-secondary" style={{ fontSize: '0.875rem' }}>
-            Submit Another Request
-          </button>
-          <Link to="/" className="btn-primary" style={{ fontSize: '0.875rem' }}>
-            Back to Home
-          </Link>
-        </div>
-      </motion.div>
-    </div>
-  )
-}
-
-// ─── Path A: Repair / Fault Report ────────────────────────────────────────────
-function RepairForm({ onBack, onSubmitted }) {
-  const [step, setStep] = useState(0)
-  const [category, setCategory] = useState('')
-  const [priority, setPriority] = useState('MEDIUM')
-  const [form, setForm] = useState({ clientName: '', phone: '', installationId: '', installationAddress: '', description: '' })
-  const [loading, setLoading] = useState(false)
-
-  const stepLabels = ['System', 'Details', 'Contact']
-
-  async function handleSubmit(e) {
-    e.preventDefault()
-    if (!form.clientName.trim() || !form.phone.trim() || !form.description.trim()) {
-      toast.error('Please fill in all required fields.')
-      return
-    }
-    setLoading(true)
-    try {
-      const { data } = await api.post('/public/tickets', {
-        clientName: form.clientName.trim(),
-        phone: form.phone.trim(),
-        installationId: form.installationId.trim() || undefined,
-        installationAddress: form.installationAddress.trim() || undefined,
-        issueCategory: category || 'Other',
-        priority,
-        description: form.description.trim(),
-      })
-      onSubmitted({ type: 'ticket', ticketNumber: data.ticketNumber })
-    } catch (err) {
-      toast.error(err.response?.data?.error || 'Submission failed. Please try again.')
-    } finally {
-      setLoading(false)
-    }
+function SelectorPanel({ space, system, req, setSpace, setSystem, setReq }) {
+  const stepLabel = {
+    fontSize: '0.7rem',
+    fontWeight: 700,
+    letterSpacing: '0.08em',
+    textTransform: 'uppercase',
+    color: 'var(--text-muted)',
+    marginBottom: 10,
   }
 
   return (
-    <div>
-      <BackButton onClick={onBack} />
-      <div style={{ marginBottom: 28 }}>
-        <div className="eyebrow"><Wrench size={13} /> Repair / Fault Report</div>
-        <h1 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 800, margin: '0 0 8px', letterSpacing: '-0.02em' }}>
-          Report a Problem
-        </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6, margin: 0 }}>
-          Describe the issue and we will assign a technician to review it.
-        </p>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
+      <div>
+        <div style={stepLabel}>Step 1 — Your Space</div>
+        <PillGroup options={SPACE_OPTIONS} value={space} onChange={setSpace} />
       </div>
-
-      <StepProgress current={step} total={3} labels={stepLabels} />
-
-      <AnimatePresence mode="wait">
-        {step === 0 && (
-          <motion.div key="s0" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-            <div style={{ background: 'var(--bg-card)', borderRadius: 14, border: '1px solid var(--border-color)', padding: '28px 28px 24px', boxShadow: '0 2px 12px rgba(0,0,0,0.03)' }}>
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, margin: '0 0 16px', color: 'var(--text-primary)' }}>
-                Which system has a problem?
-              </h3>
-              <OptionGrid options={FAULT_CATEGORIES} selected={category} onToggle={setCategory} />
-            </div>
-            <div style={{ marginTop: 20, display: 'flex', justifyContent: 'flex-end' }}>
-              <button type="button" className="btn-primary" onClick={() => setStep(1)}>
-                Next <ChevronRight size={16} />
-              </button>
-            </div>
-          </motion.div>
-        )}
-
-        {step === 1 && (
-          <motion.div key="s1" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-            <div style={{ background: 'var(--bg-card)', borderRadius: 14, border: '1px solid var(--border-color)', padding: '28px', boxShadow: '0 2px 12px rgba(0,0,0,0.03)' }}>
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, margin: '0 0 20px', color: 'var(--text-primary)' }}>
-                Describe the problem
-              </h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                <FormField label="Problem Description" required hint="What happened, when it started, and which devices are affected.">
-                  <textarea className="form-input" rows={4} placeholder="e.g. Camera 3 at main gate shows black screen since yesterday. Other cameras working. DVR accessible remotely." value={form.description}
-                    onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
-                    style={{ resize: 'vertical', minHeight: 110 }} />
-                </FormField>
-                <FormField label="Priority Level" hint="How urgently do you need assistance?">
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 8 }}>
-                    {PRIORITIES.map(({ id, label }) => (
-                      <button key={id} type="button" onClick={() => setPriority(id)} style={{
-                        padding: '10px 14px', borderRadius: 7, cursor: 'pointer', textAlign: 'left',
-                        border: `1.5px solid ${priority === id ? PRIORITY_COLOR[id] : 'var(--border-light)'}`,
-                        background: priority === id ? `${PRIORITY_COLOR[id]}12` : 'var(--bg-card)',
-                        transition: 'all 0.15s',
-                      }}>
-                        <div style={{ fontSize: '0.8rem', fontWeight: 700, color: priority === id ? PRIORITY_COLOR[id] : 'var(--text-secondary)' }}>{id}</div>
-                        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 2, lineHeight: 1.3 }}>{label.split('— ')[1]}</div>
-                      </button>
-                    ))}
-                  </div>
-                </FormField>
-                {priority === 'CRITICAL' && (
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, background: 'var(--bg-blush)', border: '1px solid var(--border-red)', borderRadius: 8, padding: '12px 16px' }}>
-                    <AlertCircle size={16} color="var(--red-primary)" style={{ flexShrink: 0, marginTop: 2 }} />
-                    <span style={{ color: 'var(--red-primary)', fontSize: '0.83rem', fontWeight: 600, lineHeight: 1.5 }}>
-                      Critical priority tickets receive expedited review. For urgent security emergencies, please also call our dispatch desk directly.
-                    </span>
-                  </div>
-                )}
-              </div>
-            </div>
-            <div style={{ marginTop: 20, display: 'flex', gap: 12, justifyContent: 'flex-end' }}>
-              <button type="button" className="btn-secondary" onClick={() => setStep(0)}><ChevronLeft size={16} /> Back</button>
-              <button type="button" className="btn-primary" onClick={() => { if (!form.description.trim()) { toast.error('Please describe the problem.'); return; } setStep(2) }}>
-                Next <ChevronRight size={16} />
-              </button>
-            </div>
-          </motion.div>
-        )}
-
-        {step === 2 && (
-          <motion.div key="s2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-            <form onSubmit={handleSubmit}>
-              <div style={{ background: 'var(--bg-card)', borderRadius: 14, border: '1px solid var(--border-color)', padding: '28px', boxShadow: '0 2px 12px rgba(0,0,0,0.03)' }}>
-                <h3 style={{ fontSize: '1rem', fontWeight: 700, margin: '0 0 20px', color: 'var(--text-primary)' }}>
-                  Your contact details
-                </h3>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
-                  <FormField label="Name" required>
-                    <input className="form-input" placeholder="Your full name" value={form.clientName}
-                      onChange={e => setForm(f => ({ ...f, clientName: e.target.value }))} required />
-                  </FormField>
-                  <FormField label="Phone Number" required>
-                    <input className="form-input" placeholder="+91 98765 43210" value={form.phone}
-                      onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} required />
-                  </FormField>
-                  <FormField label="Site Location / Address" hint="Society name, sector, or area">
-                    <input className="form-input" placeholder="e.g. Sector 18, Noida" value={form.installationAddress}
-                      onChange={e => setForm(f => ({ ...f, installationAddress: e.target.value }))} />
-                  </FormField>
-                  <FormField label="Installation or Invoice ID" hint="OM-INV-... or contract reference, if known">
-                    <input className="form-input" placeholder="Optional — helps us locate your record" value={form.installationId}
-                      onChange={e => setForm(f => ({ ...f, installationId: e.target.value }))} />
-                  </FormField>
-                </div>
-              </div>
-              <div style={{ marginTop: 20, display: 'flex', gap: 12, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
-                <button type="button" className="btn-secondary" onClick={() => setStep(1)}><ChevronLeft size={16} /> Back</button>
-                <button type="submit" disabled={loading} className="btn-primary">
-                  {loading ? 'Submitting…' : <><Send size={15} /> Submit Fault Report</>}
-                </button>
-              </div>
-            </form>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  )
-}
-
-// ─── Path B: Installation / Addition ──────────────────────────────────────────
-function InstallationForm({ onBack, onSubmitted }) {
-  const [step, setStep] = useState(0)
-  const [services, setServices] = useState([])
-  const [facilityType, setFacilityType] = useState('')
-  const [form, setForm] = useState({
-    clientName: '', companyName: '', phone: '', email: '',
-    siteLocation: '', estimatedScale: '', notes: ''
-  })
-  const [loading, setLoading] = useState(false)
-
-  const toggleService = id => setServices(prev => prev.includes(id) ? prev.filter(s => s !== id) : [...prev, id])
-  const stepLabels = ['Services', 'Facility', 'Contact']
-
-  async function handleSubmit(e) {
-    e.preventDefault()
-    if (!form.clientName.trim() || !form.phone.trim()) {
-      toast.error('Please enter your name and phone number.')
-      return
-    }
-    setLoading(true)
-    try {
-      const descParts = ['[Installation / Addition Request]']
-      if (services.length) descParts.push(`Services: ${services.join(', ')}.`)
-      if (facilityType) descParts.push(`Facility: ${facilityType}.`)
-      if (form.estimatedScale) descParts.push(`Approximate scale: ${form.estimatedScale}.`)
-      if (form.notes.trim()) descParts.push(form.notes.trim())
-      const { data } = await api.post('/public/inquiries', {
-        clientName: form.clientName.trim(),
-        companyName: form.companyName.trim() || undefined,
-        phone: form.phone.trim(),
-        email: form.email.trim() || undefined,
-        facilityType: facilityType || 'Not specified',
-        servicesRequired: services,
-        estimatedScale: form.estimatedScale || undefined,
-        siteLocation: form.siteLocation.trim() || undefined,
-        message: descParts.join(' '),
-      })
-      onSubmitted({ type: 'inquiry', inquiryId: data.inquiryId })
-    } catch (err) {
-      toast.error(err.response?.data?.error || 'Submission failed. Please try again.')
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  return (
-    <div>
-      <BackButton onClick={onBack} />
-      <div style={{ marginBottom: 28 }}>
-        <div className="eyebrow"><PlusCircle size={13} /> Installation &amp; Addition</div>
-        <h1 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 800, margin: '0 0 8px', letterSpacing: '-0.02em' }}>
-          Book an Installation
-        </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6, margin: 0 }}>
-          Tell us what you need. We will review the scope and follow up to confirm details.
-        </p>
+      <div>
+        <div style={stepLabel}>Step 2 — System Needed</div>
+        <PillGroup options={SYSTEM_OPTIONS} value={system} onChange={setSystem} />
       </div>
-
-      <StepProgress current={step} total={3} labels={stepLabels} />
-
-      <AnimatePresence mode="wait">
-        {step === 0 && (
-          <motion.div key="s0" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-            <div style={{ background: 'var(--bg-card)', borderRadius: 14, border: '1px solid var(--border-color)', padding: '28px', boxShadow: '0 2px 12px rgba(0,0,0,0.03)' }}>
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, margin: '0 0 8px', color: 'var(--text-primary)' }}>
-                What do you need installed or added?
-              </h3>
-              <p style={{ fontSize: '0.83rem', color: 'var(--text-muted)', margin: '0 0 16px' }}>Select all that apply.</p>
-              <OptionGrid options={SERVICES} selected={services} onToggle={toggleService} multi />
-            </div>
-            <div style={{ marginTop: 20, display: 'flex', justifyContent: 'flex-end' }}>
-              <button type="button" className="btn-primary" onClick={() => { if (!services.length) { toast.error('Please select at least one service.'); return; } setStep(1) }}>
-                Next <ChevronRight size={16} />
-              </button>
-            </div>
-          </motion.div>
-        )}
-
-        {step === 1 && (
-          <motion.div key="s1" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-            <div style={{ background: 'var(--bg-card)', borderRadius: 14, border: '1px solid var(--border-color)', padding: '28px', boxShadow: '0 2px 12px rgba(0,0,0,0.03)' }}>
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, margin: '0 0 16px', color: 'var(--text-primary)' }}>
-                About the facility
-              </h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-                <FormField label="Facility type">
-                  <OptionGrid options={FACILITY_TYPES} selected={facilityType} onToggle={setFacilityType} />
-                </FormField>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
-                  <FormField label="Approximate scale" hint="e.g. 8 cameras, 2 doors, 50-extension PBX">
-                    <input className="form-input" placeholder="Rough quantity or scope" value={form.estimatedScale}
-                      onChange={e => setForm(f => ({ ...f, estimatedScale: e.target.value }))} />
-                  </FormField>
-                  <FormField label="Site location" hint="Society, sector, or area">
-                    <input className="form-input" placeholder="e.g. DLF Phase 2, Gurugram" value={form.siteLocation}
-                      onChange={e => setForm(f => ({ ...f, siteLocation: e.target.value }))} />
-                  </FormField>
-                </div>
-                <FormField label="Additional requirements or notes">
-                  <textarea className="form-input" rows={3} placeholder="Anything specific about the installation — existing system, access constraints, preferred timeline…"
-                    value={form.notes} onChange={e => setForm(f => ({ ...f, notes: e.target.value }))}
-                    style={{ resize: 'vertical' }} />
-                </FormField>
-              </div>
-            </div>
-            <div style={{ marginTop: 20, display: 'flex', gap: 12, justifyContent: 'flex-end' }}>
-              <button type="button" className="btn-secondary" onClick={() => setStep(0)}><ChevronLeft size={16} /> Back</button>
-              <button type="button" className="btn-primary" onClick={() => setStep(2)}>Next <ChevronRight size={16} /></button>
-            </div>
-          </motion.div>
-        )}
-
-        {step === 2 && (
-          <motion.div key="s2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-            <form onSubmit={handleSubmit}>
-              <div style={{ background: 'var(--bg-card)', borderRadius: 14, border: '1px solid var(--border-color)', padding: '28px', boxShadow: '0 2px 12px rgba(0,0,0,0.03)' }}>
-                <h3 style={{ fontSize: '1rem', fontWeight: 700, margin: '0 0 20px', color: 'var(--text-primary)' }}>
-                  Your contact details
-                </h3>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
-                  <FormField label="Name" required>
-                    <input className="form-input" placeholder="Your full name" value={form.clientName}
-                      onChange={e => setForm(f => ({ ...f, clientName: e.target.value }))} required />
-                  </FormField>
-                  <FormField label="Phone Number" required>
-                    <input className="form-input" placeholder="+91 98765 43210" value={form.phone}
-                      onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} required />
-                  </FormField>
-                  <FormField label="Company or Organisation">
-                    <input className="form-input" placeholder="Optional" value={form.companyName}
-                      onChange={e => setForm(f => ({ ...f, companyName: e.target.value }))} />
-                  </FormField>
-                  <FormField label="Email Address">
-                    <input className="form-input" type="email" placeholder="Optional" value={form.email}
-                      onChange={e => setForm(f => ({ ...f, email: e.target.value }))} />
-                  </FormField>
-                </div>
-                <div style={{ marginTop: 16, padding: '14px 16px', background: 'var(--bg-surface)', borderRadius: 8, border: '1px solid var(--border-light)' }}>
-                  <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: 0, lineHeight: 1.55 }}>
-                    After reviewing your request, we will contact you to discuss the scope, visit your site if needed, and provide a confirmed price and schedule.
-                  </p>
-                </div>
-              </div>
-              <div style={{ marginTop: 20, display: 'flex', gap: 12, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
-                <button type="button" className="btn-secondary" onClick={() => setStep(1)}><ChevronLeft size={16} /> Back</button>
-                <button type="submit" disabled={loading} className="btn-primary">
-                  {loading ? 'Submitting…' : <><Send size={15} /> Send Request</>}
-                </button>
-              </div>
-            </form>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  )
-}
-
-// ─── Path C: Maintenance / AMC ────────────────────────────────────────────────
-function AmcForm({ onBack, onSubmitted }) {
-  const [step, setStep] = useState(0)
-  const [systems, setSystems] = useState([])
-  const [amcNeed, setAmcNeed] = useState('')
-  const [form, setForm] = useState({
-    clientName: '', phone: '', email: '', siteLocation: '', notes: ''
-  })
-  const [loading, setLoading] = useState(false)
-
-  const toggleSystem = id => setSystems(prev => prev.includes(id) ? prev.filter(s => s !== id) : [...prev, id])
-  const stepLabels = ['Systems', 'Requirement', 'Contact']
-
-  const AMC_NEEDS = [
-    { id: 'Routine preventive maintenance visit', label: 'Routine preventive maintenance' },
-    { id: 'System health inspection and report', label: 'System health inspection' },
-    { id: 'AMC contract enquiry for new coverage', label: 'AMC contract enquiry' },
-    { id: 'Existing AMC — breakdown support request', label: 'Existing AMC support request' },
-    { id: 'Battery or consumables replacement', label: 'Battery / consumables replacement' },
-    { id: 'System upgrade or component replacement', label: 'Upgrade / component replacement' },
-  ]
-
-  async function handleSubmit(e) {
-    e.preventDefault()
-    if (!form.clientName.trim() || !form.phone.trim()) {
-      toast.error('Please enter your name and phone number.')
-      return
-    }
-    setLoading(true)
-    try {
-      const descParts = ['[Maintenance / AMC Enquiry]']
-      if (systems.length) descParts.push(`Systems: ${systems.join(', ')}.`)
-      if (amcNeed) descParts.push(`Requirement: ${amcNeed}.`)
-      if (form.notes.trim()) descParts.push(form.notes.trim())
-      const { data } = await api.post('/public/inquiries', {
-        clientName: form.clientName.trim(),
-        phone: form.phone.trim(),
-        email: form.email.trim() || undefined,
-        facilityType: 'AMC / Maintenance Enquiry',
-        servicesRequired: systems,
-        siteLocation: form.siteLocation.trim() || undefined,
-        message: descParts.join(' '),
-      })
-      onSubmitted({ type: 'inquiry', inquiryId: data.inquiryId })
-    } catch (err) {
-      toast.error(err.response?.data?.error || 'Submission failed. Please try again.')
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  return (
-    <div>
-      <BackButton onClick={onBack} />
-      <div style={{ marginBottom: 28 }}>
-        <div className="eyebrow"><ClipboardList size={13} /> Maintenance &amp; AMC</div>
-        <h1 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 800, margin: '0 0 8px', letterSpacing: '-0.02em' }}>
-          Maintenance &amp; Service Contracts
-        </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6, margin: 0 }}>
-          Tell us what you have and what you need. We will get back to you with the available options.
-        </p>
-      </div>
-
-      <StepProgress current={step} total={3} labels={stepLabels} />
-
-      <AnimatePresence mode="wait">
-        {step === 0 && (
-          <motion.div key="s0" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-            <div style={{ background: 'var(--bg-card)', borderRadius: 14, border: '1px solid var(--border-color)', padding: '28px', boxShadow: '0 2px 12px rgba(0,0,0,0.03)' }}>
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, margin: '0 0 8px', color: 'var(--text-primary)' }}>
-                Which systems do you have on site?
-              </h3>
-              <p style={{ fontSize: '0.83rem', color: 'var(--text-muted)', margin: '0 0 16px' }}>Select all that apply.</p>
-              <OptionGrid options={SERVICES} selected={systems} onToggle={toggleSystem} multi />
-            </div>
-            <div style={{ marginTop: 20, display: 'flex', justifyContent: 'flex-end' }}>
-              <button type="button" className="btn-primary" onClick={() => { if (!systems.length) { toast.error('Please select at least one system.'); return; } setStep(1) }}>
-                Next <ChevronRight size={16} />
-              </button>
-            </div>
-          </motion.div>
-        )}
-
-        {step === 1 && (
-          <motion.div key="s1" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-            <div style={{ background: 'var(--bg-card)', borderRadius: 14, border: '1px solid var(--border-color)', padding: '28px', boxShadow: '0 2px 12px rgba(0,0,0,0.03)' }}>
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, margin: '0 0 16px', color: 'var(--text-primary)' }}>
-                What do you need?
-              </h3>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 10 }}>
-                {AMC_NEEDS.map(({ id, label }) => (
-                  <button key={id} type="button" onClick={() => setAmcNeed(id)} style={{
-                    padding: '14px 16px', borderRadius: 8, cursor: 'pointer', textAlign: 'left',
-                    border: `1.5px solid ${amcNeed === id ? 'var(--red-primary)' : 'var(--border-light)'}`,
-                    background: amcNeed === id ? 'var(--bg-blush)' : 'var(--bg-card)',
-                    transition: 'all 0.15s',
-                  }}>
-                    <span style={{ fontSize: '0.8125rem', fontWeight: amcNeed === id ? 700 : 500, color: amcNeed === id ? 'var(--text-primary)' : 'var(--text-secondary)', lineHeight: 1.4 }}>
-                      {label}
-                    </span>
-                  </button>
-                ))}
-              </div>
-              <div style={{ marginTop: 20 }}>
-                <FormField label="Additional notes">
-                  <textarea className="form-input" rows={3} placeholder="Any specific concerns, frequency needed, or existing contract details…"
-                    value={form.notes} onChange={e => setForm(f => ({ ...f, notes: e.target.value }))}
-                    style={{ resize: 'vertical' }} />
-                </FormField>
-              </div>
-            </div>
-            <div style={{ marginTop: 20, display: 'flex', gap: 12, justifyContent: 'flex-end' }}>
-              <button type="button" className="btn-secondary" onClick={() => setStep(0)}><ChevronLeft size={16} /> Back</button>
-              <button type="button" className="btn-primary" onClick={() => { if (!amcNeed) { toast.error('Please select what you need.'); return; } setStep(2) }}>
-                Next <ChevronRight size={16} />
-              </button>
-            </div>
-          </motion.div>
-        )}
-
-        {step === 2 && (
-          <motion.div key="s2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-            <form onSubmit={handleSubmit}>
-              <div style={{ background: 'var(--bg-card)', borderRadius: 14, border: '1px solid var(--border-color)', padding: '28px', boxShadow: '0 2px 12px rgba(0,0,0,0.03)' }}>
-                <h3 style={{ fontSize: '1rem', fontWeight: 700, margin: '0 0 20px', color: 'var(--text-primary)' }}>
-                  Your contact details
-                </h3>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
-                  <FormField label="Name" required>
-                    <input className="form-input" placeholder="Your name" value={form.clientName}
-                      onChange={e => setForm(f => ({ ...f, clientName: e.target.value }))} required />
-                  </FormField>
-                  <FormField label="Phone Number" required>
-                    <input className="form-input" placeholder="+91 98765 43210" value={form.phone}
-                      onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} required />
-                  </FormField>
-                  <FormField label="Email Address">
-                    <input className="form-input" type="email" placeholder="Optional" value={form.email}
-                      onChange={e => setForm(f => ({ ...f, email: e.target.value }))} />
-                  </FormField>
-                  <FormField label="Site Location">
-                    <input className="form-input" placeholder="Society / office area" value={form.siteLocation}
-                      onChange={e => setForm(f => ({ ...f, siteLocation: e.target.value }))} />
-                  </FormField>
-                </div>
-              </div>
-              <div style={{ marginTop: 20, display: 'flex', gap: 12, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
-                <button type="button" className="btn-secondary" onClick={() => setStep(1)}><ChevronLeft size={16} /> Back</button>
-                <button type="submit" disabled={loading} className="btn-primary">
-                  {loading ? 'Submitting…' : <><Send size={15} /> Send Enquiry</>}
-                </button>
-              </div>
-            </form>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  )
-}
-
-// ─── Path D: New Project / Enterprise ─────────────────────────────────────────
-function ProjectForm({ onBack, onSubmitted }) {
-  const [step, setStep] = useState(0)
-  const [orgType, setOrgType] = useState('')
-  const [systems, setSystems] = useState([])
-  const [form, setForm] = useState({
-    clientName: '', companyName: '', phone: '', email: '',
-    siteLocation: '', estimatedScale: '', numberOfSites: '', notes: ''
-  })
-  const [loading, setLoading] = useState(false)
-
-  const toggleSystem = id => setSystems(prev => prev.includes(id) ? prev.filter(s => s !== id) : [...prev, id])
-  const stepLabels = ['Organisation', 'Scope', 'Contact']
-
-  const ORG_TYPES = [
-    { id: 'Residential Society / RWA', label: 'Residential Society / RWA', Icon: Home },
-    { id: 'Commercial Office / IT Park', label: 'Office / IT Campus', Icon: Briefcase },
-    { id: 'Factory / Manufacturing', label: 'Factory / Manufacturing', Icon: Factory },
-    { id: 'School / College / Institution', label: 'School / Institution', Icon: Building2 },
-    { id: 'Retail Chain / Mall', label: 'Retail Chain / Mall', Icon: ShoppingBag },
-    { id: 'Warehouse / Logistics', label: 'Warehouse / Logistics', Icon: Building2 },
-    { id: 'Hospital / Healthcare', label: 'Hospital / Healthcare', Icon: Building2 },
-    { id: 'Other Organisation', label: 'Other Organisation', Icon: Building2 },
-  ]
-
-  async function handleSubmit(e) {
-    e.preventDefault()
-    if (!form.clientName.trim() || !form.phone.trim()) {
-      toast.error('Please enter your name and phone number.')
-      return
-    }
-    setLoading(true)
-    try {
-      const descParts = ['[New Project / Enterprise Enquiry]']
-      if (orgType) descParts.push(`Organisation type: ${orgType}.`)
-      if (systems.length) descParts.push(`Systems required: ${systems.join(', ')}.`)
-      if (form.estimatedScale) descParts.push(`Approximate scale: ${form.estimatedScale}.`)
-      if (form.numberOfSites) descParts.push(`Number of locations/sites: ${form.numberOfSites}.`)
-      if (form.notes.trim()) descParts.push(form.notes.trim())
-      const { data } = await api.post('/public/inquiries', {
-        clientName: form.clientName.trim(),
-        companyName: form.companyName.trim() || undefined,
-        phone: form.phone.trim(),
-        email: form.email.trim() || undefined,
-        facilityType: orgType || 'Enterprise / New Project',
-        servicesRequired: systems,
-        estimatedScale: form.estimatedScale || undefined,
-        siteLocation: form.siteLocation.trim() || undefined,
-        message: descParts.join(' '),
-      })
-      onSubmitted({ type: 'inquiry', inquiryId: data.inquiryId })
-    } catch (err) {
-      toast.error(err.response?.data?.error || 'Submission failed. Please try again.')
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  return (
-    <div>
-      <BackButton onClick={onBack} />
-      <div style={{ marginBottom: 28 }}>
-        <div className="eyebrow"><Building2 size={13} /> New Project</div>
-        <h1 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 800, margin: '0 0 8px', letterSpacing: '-0.02em' }}>
-          New Project or Enterprise Solution
-        </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6, margin: 0 }}>
-          Tell us about your organisation and what you need. We will arrange a site survey or consultation.
-        </p>
-      </div>
-
-      <StepProgress current={step} total={3} labels={stepLabels} />
-
-      <AnimatePresence mode="wait">
-        {step === 0 && (
-          <motion.div key="s0" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-            <div style={{ background: 'var(--bg-card)', borderRadius: 14, border: '1px solid var(--border-color)', padding: '28px', boxShadow: '0 2px 12px rgba(0,0,0,0.03)' }}>
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, margin: '0 0 16px', color: 'var(--text-primary)' }}>
-                What type of organisation or facility is this for?
-              </h3>
-              <OptionGrid options={ORG_TYPES} selected={orgType} onToggle={setOrgType} />
-            </div>
-            <div style={{ marginTop: 20, display: 'flex', justifyContent: 'flex-end' }}>
-              <button type="button" className="btn-primary" onClick={() => { if (!orgType) { toast.error('Please select your organisation type.'); return; } setStep(1) }}>
-                Next <ChevronRight size={16} />
-              </button>
-            </div>
-          </motion.div>
-        )}
-
-        {step === 1 && (
-          <motion.div key="s1" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-            <div style={{ background: 'var(--bg-card)', borderRadius: 14, border: '1px solid var(--border-color)', padding: '28px', boxShadow: '0 2px 12px rgba(0,0,0,0.03)' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-                <div>
-                  <h3 style={{ fontSize: '1rem', fontWeight: 700, margin: '0 0 8px', color: 'var(--text-primary)' }}>
-                    Which systems are required?
-                  </h3>
-                  <p style={{ fontSize: '0.83rem', color: 'var(--text-muted)', margin: '0 0 14px' }}>Select all that apply.</p>
-                  <OptionGrid options={SERVICES} selected={systems} onToggle={toggleSystem} multi />
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16 }}>
-                  <FormField label="Approximate scale" hint="e.g. 64 cameras, 200 extensions, 5 floors">
-                    <input className="form-input" placeholder="Rough size or scope" value={form.estimatedScale}
-                      onChange={e => setForm(f => ({ ...f, estimatedScale: e.target.value }))} />
-                  </FormField>
-                  <FormField label="Number of locations / sites" hint="For multi-site projects">
-                    <input className="form-input" placeholder="e.g. 1 campus, 3 branches" value={form.numberOfSites}
-                      onChange={e => setForm(f => ({ ...f, numberOfSites: e.target.value }))} />
-                  </FormField>
-                  <FormField label="Site location or area">
-                    <input className="form-input" placeholder="e.g. Noida Expressway" value={form.siteLocation}
-                      onChange={e => setForm(f => ({ ...f, siteLocation: e.target.value }))} />
-                  </FormField>
-                </div>
-                <FormField label="Project description or additional details">
-                  <textarea className="form-input" rows={4} placeholder="Describe the project — type of building, existing infrastructure, goals, any relevant timeline…"
-                    value={form.notes} onChange={e => setForm(f => ({ ...f, notes: e.target.value }))}
-                    style={{ resize: 'vertical' }} />
-                </FormField>
-              </div>
-            </div>
-            <div style={{ marginTop: 20, display: 'flex', gap: 12, justifyContent: 'flex-end' }}>
-              <button type="button" className="btn-secondary" onClick={() => setStep(0)}><ChevronLeft size={16} /> Back</button>
-              <button type="button" className="btn-primary" onClick={() => { if (!systems.length) { toast.error('Please select at least one system.'); return; } setStep(2) }}>
-                Next <ChevronRight size={16} />
-              </button>
-            </div>
-          </motion.div>
-        )}
-
-        {step === 2 && (
-          <motion.div key="s2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-            <form onSubmit={handleSubmit}>
-              <div style={{ background: 'var(--bg-card)', borderRadius: 14, border: '1px solid var(--border-color)', padding: '28px', boxShadow: '0 2px 12px rgba(0,0,0,0.03)' }}>
-                <h3 style={{ fontSize: '1rem', fontWeight: 700, margin: '0 0 20px', color: 'var(--text-primary)' }}>
-                  Your contact details
-                </h3>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
-                  <FormField label="Name" required>
-                    <input className="form-input" placeholder="Your name" value={form.clientName}
-                      onChange={e => setForm(f => ({ ...f, clientName: e.target.value }))} required />
-                  </FormField>
-                  <FormField label="Phone Number" required>
-                    <input className="form-input" placeholder="+91 98765 43210" value={form.phone}
-                      onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} required />
-                  </FormField>
-                  <FormField label="Company / Organisation Name">
-                    <input className="form-input" placeholder="Recommended for project enquiries" value={form.companyName}
-                      onChange={e => setForm(f => ({ ...f, companyName: e.target.value }))} />
-                  </FormField>
-                  <FormField label="Email Address">
-                    <input className="form-input" type="email" placeholder="Optional" value={form.email}
-                      onChange={e => setForm(f => ({ ...f, email: e.target.value }))} />
-                  </FormField>
-                </div>
-                <div style={{ marginTop: 16, padding: '14px 16px', background: 'var(--bg-surface)', borderRadius: 8, border: '1px solid var(--border-light)' }}>
-                  <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: 0, lineHeight: 1.55 }}>
-                    We will review your project requirements and arrange a site survey or consultation before any quotation is prepared.
-                  </p>
-                </div>
-              </div>
-              <div style={{ marginTop: 20, display: 'flex', gap: 12, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
-                <button type="button" className="btn-secondary" onClick={() => setStep(1)}><ChevronLeft size={16} /> Back</button>
-                <button type="submit" disabled={loading} className="btn-primary">
-                  {loading ? 'Submitting…' : <><Send size={15} /> Submit Project Enquiry</>}
-                </button>
-              </div>
-            </form>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  )
-}
-
-// ─── Getting Started Selector (Option 4 Design) ────────────────────────────────
-const SITE_TYPES = [
-  {
-    id: 'home',
-    label: 'Home / Small Office',
-    description: 'For homes, apartments, small offices and individual installations.',
-    img: imgResidential,
-  },
-  {
-    id: 'business',
-    label: 'Business / Society / School / Factory',
-    description: 'For commercial buildings, housing societies, educational institutions and industrial sites.',
-    img: imgCommercial,
-  },
-]
-
-const ACTIONS = [
-  { id: 'new-installation', Icon: PlusCircle, label: 'New Installation', description: 'Set up a brand-new CCTV or security system.' },
-  { id: 'repair', Icon: Wrench, label: 'Repair or Fix an Issue', description: 'Resolve a fault with existing equipment.' },
-  { id: 'add-upgrade', Icon: Settings, label: 'Add or Upgrade', description: 'Add cameras or expand your current system.' },
-  { id: 'annual-maintenance', Icon: ClipboardList, label: 'Annual Maintenance', description: 'Request an AMC or routine service visit.' },
-]
-
-const PROCESS_STEPS = [
-  { num: 1, title: 'Tell us your requirement', detail: 'Quick details about your space and service needs' },
-  { num: 2, title: 'Our team reviews', detail: 'We assess the requirement and may contact you for more details' },
-  { num: 3, title: 'Get a response', detail: 'We share next steps, which may include a consultation or quotation' },
-]
-
-const ACTION_TO_PATH = {
-  'new-installation': 'installation',
-  'repair': 'repair',
-  'add-upgrade': 'installation',
-  'annual-maintenance': 'amc',
-}
-
-function GettingStartedSelector({ onContinue, initialSiteType, initialAction }) {
-  const [siteType, setSiteType] = useState(initialSiteType || null)
-  const [action, setAction] = useState(initialAction || null)
-  const canContinue = siteType !== null && action !== null
-
-  return (
-    <div>
-      <div style={{ marginBottom: 28 }}>
-        <div className="eyebrow">Get Started</div>
-        <h1 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 900, margin: '6px 0 10px', letterSpacing: '-0.025em' }}>
-          Find the right solution for your space
-        </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '0.94rem', lineHeight: 1.6, maxWidth: 520, margin: 0 }}>
-          Tell us about your space and what you need. We&apos;ll guide you to the right form.
-        </p>
-      </div>
-
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 14, marginBottom: 24 }}>
-        {SITE_TYPES.map(({ id, label, description, img }) => {
-          const selected = siteType === id
-          return (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setSiteType(id)}
-              style={{
-                padding: 0, borderRadius: 12, cursor: 'pointer', textAlign: 'left', overflow: 'hidden',
-                border: `2px solid ${selected ? 'var(--red-primary)' : 'var(--border-color)'}`,
-                background: 'var(--bg-card)',
-                boxShadow: selected ? '0 0 0 3px rgba(180,35,60,0.10)' : '0 1px 6px rgba(0,0,0,0.04)',
-                transition: 'border-color 0.18s, box-shadow 0.18s',
-              }}
-            >
-              <div style={{ height: 160, overflow: 'hidden' }}>
-                <img
-                  src={img}
-                  alt={label}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', display: 'block' }}
-                />
-              </div>
-              <div style={{ padding: '13px 16px', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 }}>
-                <div>
-                  <div style={{ fontWeight: 800, fontSize: '0.9rem', color: 'var(--text-primary)', marginBottom: 3 }}>{label}</div>
-                  <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{description}</div>
-                </div>
-                <div style={{
-                  width: 28, height: 28, borderRadius: '50%', flexShrink: 0,
-                  background: selected ? 'var(--red-primary)' : 'var(--bg-surface)',
-                  border: selected ? 'none' : '1px solid var(--border-light)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  transition: 'all 0.18s',
-                }}>
-                  <ChevronRight size={14} color={selected ? '#fff' : 'var(--text-muted)'} />
-                </div>
-              </div>
-            </button>
-          )
-        })}
-      </div>
-
-      <div style={{ marginBottom: 24 }}>
-        <h2 style={{ fontSize: '0.95rem', fontWeight: 800, margin: '0 0 12px', color: 'var(--text-primary)', letterSpacing: '-0.01em' }}>
-          What do you want to do?
-        </h2>
-        <div className="gs-action-grid">
-          {ACTIONS.map(({ id, Icon, label, description }) => {
-            const selected = action === id
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setAction(id)}
-                style={{
-                  padding: '16px 14px', borderRadius: 10, cursor: 'pointer', textAlign: 'left',
-                  border: `1.5px solid ${selected ? 'var(--red-primary)' : 'var(--border-color)'}`,
-                  background: selected ? 'rgba(180,35,60,0.04)' : 'var(--bg-card)',
-                  transition: 'all 0.15s',
-                  display: 'flex', flexDirection: 'column', gap: 10,
-                }}
-              >
-                <Icon size={20} color={selected ? 'var(--red-primary)' : 'var(--text-muted)'} strokeWidth={1.6} />
-                <div>
-                  <div style={{ fontWeight: 700, fontSize: '0.82rem', color: 'var(--text-primary)', marginBottom: 2 }}>{label}</div>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>{description}</div>
-                </div>
-              </button>
-            )
-          })}
-        </div>
-      </div>
-
-      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 0, marginBottom: 24 }}>
-        {PROCESS_STEPS.map(({ num, title, detail }, i) => (
-          <Fragment key={num}>
-            <div style={{ flex: 1, display: 'flex', alignItems: 'flex-start', gap: 10, minWidth: 0 }}>
-              <div style={{
-                width: 28, height: 28, borderRadius: '50%', flexShrink: 0,
-                background: 'var(--red-primary)', color: '#fff',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: '0.78rem', fontWeight: 800,
-              }}>{num}</div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontWeight: 700, fontSize: '0.78rem', color: 'var(--text-primary)', marginBottom: 2, lineHeight: 1.3 }}>{title}</div>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{detail}</div>
-              </div>
-            </div>
-            {i < 2 && (
-              <div style={{ flexShrink: 0, padding: '4px 8px', color: 'var(--text-muted)', fontSize: '0.85rem', lineHeight: 1 }}>→</div>
-            )}
-          </Fragment>
-        ))}
-      </div>
-
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
-        <button
-          type="button"
-          className="btn-primary"
-          disabled={!canContinue}
-          onClick={() => onContinue({ siteType, action })}
-          style={{
-            padding: '13px 40px', fontSize: '0.95rem', fontWeight: 700,
-            opacity: canContinue ? 1 : 0.38, cursor: canContinue ? 'pointer' : 'default',
-            display: 'inline-flex', alignItems: 'center', gap: 8,
-          }}
-        >
-          Continue <ChevronRight size={17} />
-        </button>
-        {!canContinue && (
-          <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', margin: 0 }}>
-            Select your space type and what you need above to continue
-          </p>
-        )}
+      <div>
+        <div style={stepLabel}>Step 3 — Requirement</div>
+        <PillGroup options={REQ_OPTIONS} value={req} onChange={setReq} />
       </div>
     </div>
   )
 }
 
-// ─── Label maps for context chip ───────────────────────────────────────────────
-const SITE_TYPE_LABELS = {
-  home: 'Home / Small Office',
-  business: 'Business / Society / School / Factory',
-}
+function QuoteTag({ space, system, req }) {
+  const tags = [
+    SPACE_OPTIONS.find(o => o.id === space)?.label,
+    SYSTEM_OPTIONS.find(o => o.id === system)?.label,
+    REQ_OPTIONS.find(o => o.id === req)?.label,
+  ].filter(Boolean)
 
-const ACTION_LABELS = {
-  'new-installation': 'New Installation',
-  'repair': 'Repair or Fix an Issue',
-  'add-upgrade': 'Add or Upgrade',
-  'annual-maintenance': 'Annual Maintenance',
-}
-
-// ─── Page root ─────────────────────────────────────────────────────────────────
-export default function GetHelpPage() {
-  const [selection, setSelection] = useState({ siteType: null, action: null })
-  const [selectedPath, setSelectedPath] = useState(null)
-  const [submitted, setSubmitted] = useState(null)
-
-  function handleContinue({ siteType, action }) {
-    setSelection({ siteType, action })
-    setSelectedPath(ACTION_TO_PATH[action])
-  }
-
-  function handleBack() {
-    setSelectedPath(null)
-  }
-
-  if (submitted) {
+  if (!tags.length) {
     return (
-      <>
-        <Navbar />
-        <SuccessScreen result={submitted} onReset={() => { setSubmitted(null); setSelectedPath(null); setSelection({ siteType: null, action: null }) }} />
-        <Footer />
-      </>
+      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: 16, fontStyle: 'italic' }}>
+        Select your requirements on the left to personalize this form.
+      </div>
     )
   }
 
   return (
+    <div style={{ marginBottom: 16, padding: '10px 14px', background: 'var(--bg-blush)', border: '1px solid var(--border-red)', borderRadius: 8 }}>
+      <div style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.07em', textTransform: 'uppercase', color: 'var(--red-primary)', marginBottom: 6 }}>
+        Quote for
+      </div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+        {tags.map((t, i) => (
+          <span
+            key={i}
+            style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-primary)', background: 'var(--bg-card)', border: '1px solid var(--border-red)', borderRadius: 4, padding: '2px 8px' }}
+          >
+            {t}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function LeadForm({ space, system, req }) {
+  const [form, setForm] = useState({ name: '', phone: '', area: '' })
+  const [loading, setLoading] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
+
+  const spaceOpt = SPACE_OPTIONS.find(o => o.id === space)
+  const sysOpt = SYSTEM_OPTIONS.find(o => o.id === system)
+  const reqOpt = REQ_OPTIONS.find(o => o.id === req)
+  const tags = [spaceOpt?.label, sysOpt?.label, reqOpt?.label].filter(Boolean)
+
+  const waText = encodeURIComponent(
+    `Hi OM Communication Works,\n\nI need: ${tags.join(' · ') || 'Security service'}\nArea: ${form.area || 'Delhi-NCR'}\nName: ${form.name || '(not filled)'}\n\nPlease call me back.`
+  )
+
+  async function handleSubmit(e) {
+    e.preventDefault()
+    if (!form.name.trim() || !form.phone.trim()) {
+      toast.error('Please fill in your name and phone number.')
+      return
+    }
+    setLoading(true)
+    try {
+      const servicesRequired = sysOpt ? [sysOpt.service] : []
+      const prefix = reqOpt?.prefix || '[Installation Request]'
+      const summary = tags.join(' · ')
+      await api.post('/public/inquiries', {
+        clientName: form.name.trim(),
+        phone: form.phone.trim(),
+        facilityType: space === 'home' ? 'Residential / Home' : space === 'business' ? 'Commercial / Business' : '',
+        servicesRequired,
+        message: `${prefix} ${summary}${form.area ? ` — ${form.area}` : ''}`,
+      })
+      setSubmitted(true)
+    } catch {
+      toast.error('Could not submit. Please call us at +91 72177 15296.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  if (submitted) {
+    return (
+      <div style={{ padding: '32px 24px', textAlign: 'center' }}>
+        <CheckCircle2 size={40} color="var(--red-primary)" style={{ marginBottom: 12 }} />
+        <div style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--text-primary)', marginBottom: 8 }}>
+          We'll call you back shortly!
+        </div>
+        <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+          Our team will contact you on the number you shared during business hours.
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <QuoteTag space={space} system={system} req={req} />
+
+      <input
+        className="form-input"
+        type="text"
+        placeholder="Full Name *"
+        value={form.name}
+        onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
+        required
+        style={{ width: '100%' }}
+      />
+      <input
+        className="form-input"
+        type="tel"
+        placeholder="Phone / WhatsApp Number *"
+        value={form.phone}
+        onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
+        required
+        style={{ width: '100%' }}
+      />
+      <input
+        className="form-input"
+        type="text"
+        placeholder="Area / City in Delhi-NCR"
+        value={form.area}
+        onChange={e => setForm(f => ({ ...f, area: e.target.value }))}
+        style={{ width: '100%' }}
+      />
+
+      <button
+        type="submit"
+        className="btn-primary"
+        disabled={loading}
+        style={{ width: '100%', justifyContent: 'center', padding: '13px', fontSize: '0.95rem', fontWeight: 700, marginTop: 4, opacity: loading ? 0.6 : 1 }}
+      >
+        {loading ? 'Submitting…' : 'Get Instant Callback'}
+        {!loading && <ChevronRight size={16} />}
+      </button>
+
+      <a
+        href={`https://wa.me/${WA_NUMBER}?text=${waText}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 8,
+          padding: '11px',
+          borderRadius: 8,
+          border: '1.5px solid #25D366',
+          background: 'transparent',
+          color: '#16a34a',
+          textDecoration: 'none',
+          fontWeight: 700,
+          fontSize: '0.88rem',
+          transition: 'background 0.15s',
+        }}
+      >
+        <Phone size={15} /> Chat on WhatsApp
+      </a>
+
+      <p style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textAlign: 'center', margin: 0 }}>
+        No spam. We only contact you about your enquiry.
+      </p>
+    </form>
+  )
+}
+
+function FaqAccordion() {
+  const [open, setOpen] = useState(null)
+
+  const faqSchema = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map(f => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  })
+
+  return (
+    <div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqSchema }} />
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+        {FAQS.map((faq, i) => (
+          <div key={i} style={{ borderRadius: 8, border: '1px solid var(--border-light)', overflow: 'hidden' }}>
+            <button
+              type="button"
+              onClick={() => setOpen(open === i ? null : i)}
+              style={{
+                width: '100%',
+                textAlign: 'left',
+                padding: '14px 18px',
+                background: open === i ? 'var(--bg-surface)' : 'var(--bg-card)',
+                border: 'none',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'flex-start',
+                justifyContent: 'space-between',
+                gap: 12,
+                fontWeight: 700,
+                fontSize: '0.88rem',
+                color: 'var(--text-primary)',
+                lineHeight: 1.4,
+              }}
+            >
+              <span>{faq.q}</span>
+              <ChevronRight
+                size={16}
+                style={{ flexShrink: 0, marginTop: 2, transform: open === i ? 'rotate(90deg)' : 'none', transition: 'transform 0.2s', color: 'var(--text-muted)' }}
+              />
+            </button>
+            {open === i && (
+              <div style={{ padding: '12px 18px 16px', background: 'var(--bg-surface)', fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
+                {faq.a}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function SeoContent() {
+  return (
+    <section style={{ marginTop: 80, borderTop: '1px solid var(--border-light)', paddingTop: 56 }}>
+      <h2 style={{ fontSize: 'clamp(1.2rem, 2.5vw, 1.7rem)', fontWeight: 900, margin: '0 0 12px', letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>
+        Security &amp; Telecom Solutions for Homes and Businesses in Delhi-NCR
+      </h2>
+      <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7, maxWidth: 760, margin: '0 0 44px' }}>
+        OM Communication Works has been installing and maintaining CCTV, EPABX, biometric access control, and structured cabling systems across Delhi, Noida, Gurugram, Ghaziabad, and Faridabad for over 15 years. Our technicians handle residential, commercial, and industrial sites.
+      </p>
+
+      <div className="gf-seo-grid">
+        <div>
+          <h2 style={{ fontSize: '1.05rem', fontWeight: 800, margin: '0 0 10px', color: 'var(--text-primary)' }}>
+            For Homes &amp; Small Offices
+          </h2>
+          <p style={{ fontSize: '0.87rem', color: 'var(--text-secondary)', lineHeight: 1.7, margin: 0 }}>
+            Protect your home, apartment, or small office with a compact CCTV system, video door phone, or biometric lock. Our residential packages include HD cameras, night vision, mobile remote viewing, and cloud backup options. Installation is clean, fast, and minimally invasive. We also cover routine servicing and AMC plans to keep your system running year-round.
+          </p>
+        </div>
+        <div>
+          <h2 style={{ fontSize: '1.05rem', fontWeight: 800, margin: '0 0 10px', color: 'var(--text-primary)' }}>
+            For Businesses, Societies &amp; Industrial Sites
+          </h2>
+          <p style={{ fontSize: '0.87rem', color: 'var(--text-secondary)', lineHeight: 1.7, margin: 0 }}>
+            Secure your office, housing society, school, factory, or multi-branch setup with a scalable CCTV network, EPABX phone system, or integrated access control. We handle structured cabling, server room networking, and turnkey build-outs for large campuses. All enterprise projects include commissioning, staff training, and an optional ongoing maintenance contract.
+          </p>
+        </div>
+      </div>
+
+      <div style={{ margin: '48px 0' }}>
+        <h2 style={{ fontSize: '1rem', fontWeight: 800, margin: '0 0 14px', color: 'var(--text-primary)' }}>
+          Service Areas in Delhi-NCR
+        </h2>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          {SERVICE_AREAS.map(area => (
+            <Link
+              key={area.slug}
+              to={`/cctv-installation/${area.slug}`}
+              style={{ padding: '6px 16px', borderRadius: 20, fontSize: '0.84rem', fontWeight: 600, background: 'var(--bg-surface)', border: '1px solid var(--border-light)', color: 'var(--text-secondary)', textDecoration: 'none' }}
+            >
+              {area.name}
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h2 style={{ fontSize: '1rem', fontWeight: 800, margin: '0 0 16px', color: 'var(--text-primary)' }}>
+          Frequently Asked Questions
+        </h2>
+        <FaqAccordion />
+      </div>
+    </section>
+  )
+}
+
+const TRUST_ITEMS = [
+  { label: '15+ Years Experience' },
+  { label: 'Serving All of Delhi-NCR' },
+  { label: 'Homes & Businesses' },
+]
+
+export default function GetHelpPage() {
+  const [space, setSpace] = useState(null)
+  const [system, setSystem] = useState(null)
+  const [req, setReq] = useState(null)
+
+  return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-white)', color: 'var(--text-primary)' }}>
       <SEO
-        title="Get Help | OM Communication Works"
-        description="Report a fault, book an installation, enquire about maintenance, or start a new project with OM Communication Works."
+        title="CCTV, EPABX & Security Installation in Delhi-NCR | OM Communication Works"
+        description="Book CCTV installation, EPABX system, biometric access control, or security maintenance in Delhi, Noida, Gurugram & NCR. Get a free callback in 30 minutes."
         canonical="/get-help"
       />
       <Navbar />
 
-      <div style={{ maxWidth: 900, margin: '0 auto', padding: 'clamp(96px, 14vw, 120px) 20px 80px' }}>
-        <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Get Help' }]} />
+      <div style={{ maxWidth: 1100, margin: '0 auto', padding: 'clamp(96px, 14vw, 120px) 20px 100px' }}>
+        <div className="eyebrow">Book a Service</div>
+        <h1 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.3rem)', fontWeight: 900, margin: '8px 0 10px', letterSpacing: '-0.025em', color: 'var(--text-primary)', maxWidth: 680, lineHeight: 1.2 }}>
+          CCTV, EPABX &amp; Security System Services in Delhi-NCR
+        </h1>
 
-        {selectedPath && selection.siteType && (
-          <div style={{
-            display: 'inline-flex', alignItems: 'center', gap: 6,
-            background: 'var(--bg-surface)', border: '1px solid var(--border-light)',
-            borderRadius: 20, padding: '5px 12px', marginBottom: 20,
-            fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-secondary)',
-          }}>
-            <span>{SITE_TYPE_LABELS[selection.siteType]}</span>
-            <ChevronRight size={11} />
-            <span style={{ color: 'var(--text-primary)' }}>{ACTION_LABELS[selection.action]}</span>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '0 0 12px' }}>
+          {TRUST_ITEMS.map(t => (
+            <span key={t.label} style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--red-primary)', background: 'var(--bg-blush)', border: '1px solid var(--border-red)', borderRadius: 4, padding: '3px 9px' }}>
+              {t.label}
+            </span>
+          ))}
+        </div>
+
+        <p style={{ fontSize: '0.94rem', color: 'var(--text-secondary)', lineHeight: 1.6, maxWidth: 580, margin: '0 0 40px' }}>
+          Tell us what you need and our team will call you back.
+        </p>
+
+        <div className="gf-layout">
+          <SelectorPanel
+            space={space}
+            system={system}
+            req={req}
+            setSpace={setSpace}
+            setSystem={setSystem}
+            setReq={setReq}
+          />
+
+          <div style={{ position: 'sticky', top: 100 }} id="gf-form-card">
+            <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-light)', borderRadius: 14, padding: 24, boxShadow: '0 4px 24px rgba(0,0,0,0.06)' }}>
+              <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-primary)', marginBottom: 4 }}>
+                Get Instant Callback
+              </div>
+              <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', marginBottom: 16 }}>
+                or call us directly:{' '}
+                <a href="tel:+917217715296" style={{ color: 'var(--red-primary)', fontWeight: 700, textDecoration: 'none' }}>
+                  +91 72177 15296
+                </a>
+              </div>
+              <LeadForm space={space} system={system} req={req} />
+            </div>
           </div>
-        )}
+        </div>
 
-        <AnimatePresence mode="wait">
-          {!selectedPath ? (
-            <motion.div key="selector" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }}>
-              <GettingStartedSelector
-                onContinue={handleContinue}
-                initialSiteType={selection.siteType}
-                initialAction={selection.action}
-              />
-            </motion.div>
-          ) : selectedPath === 'repair' ? (
-            <motion.div key="repair" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }}>
-              <RepairForm onBack={handleBack} onSubmitted={setSubmitted} />
-            </motion.div>
-          ) : selectedPath === 'installation' ? (
-            <motion.div key="installation" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }}>
-              <InstallationForm onBack={handleBack} onSubmitted={setSubmitted} />
-            </motion.div>
-          ) : selectedPath === 'amc' ? (
-            <motion.div key="amc" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }}>
-              <AmcForm onBack={handleBack} onSubmitted={setSubmitted} />
-            </motion.div>
-          ) : (
-            <motion.div key="project" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }}>
-              <ProjectForm onBack={handleBack} onSubmitted={setSubmitted} />
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <SeoContent />
       </div>
 
       <Footer />
