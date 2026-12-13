@@ -14,15 +14,26 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 import java.time.Duration;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicLong;
 
 @Component
 public class RateLimitingFilter extends OncePerRequestFilter {
 
+    // Buckets idle this long have fully refilled under every policy below, so
+    // dropping them is invisible to clients and keeps memory bounded.
+    private static final long IDLE_EVICT_MS = Duration.ofMinutes(20).toMillis();
+    private static final long SWEEP_EVERY_MS = Duration.ofMinutes(5).toMillis();
+
+    private record Entry(Bucket bucket, AtomicLong lastSeen) {}
+
     // Separate caches for different rate limit policies
-    private final Map<String, Bucket> publicApiCache = new ConcurrentHashMap<>();
-    private final Map<String, Bucket> loginCache = new ConcurrentHashMap<>();
+    private final Map<String, Entry> publicApiCache = new ConcurrentHashMap<>();
+    private final Map<String, Entry> loginCache = new ConcurrentHashMap<>();
+    private final Map<String, Entry> trackingCache = new ConcurrentHashMap<>();
+    private final AtomicLong lastSweep = new AtomicLong(System.currentTimeMillis());
 
     /**
      * Number of trusted reverse proxies between the client and this app.
@@ -54,22 +65,29 @@ public class RateLimitingFilter extends OncePerRequestFilter {
         return request.getRemoteAddr();
     }
 
-    /** Public API bucket: 5 requests per minute per IP */
-    private Bucket resolvePublicBucket(String ip) {
-        return publicApiCache.computeIfAbsent(ip, k -> {
-            Refill refill = Refill.intervally(5, Duration.ofMinutes(1));
-            Bandwidth limit = Bandwidth.classic(5, refill);
-            return Bucket.builder().addLimit(limit).build();
-        });
+    private static Bucket newBucket(int tokens, Duration period) {
+        Bandwidth limit = Bandwidth.classic(tokens, Refill.intervally(tokens, period));
+        return Bucket.builder().addLimit(limit).build();
     }
 
-    /** Login bucket: 15 attempts per 15 minutes per IP (brute-force protection) */
-    private Bucket resolveLoginBucket(String ip) {
-        return loginCache.computeIfAbsent(ip, k -> {
-            Refill refill = Refill.intervally(15, Duration.ofMinutes(15));
-            Bandwidth limit = Bandwidth.classic(15, refill);
-            return Bucket.builder().addLimit(limit).build();
-        });
+    private Bucket resolve(Map<String, Entry> cache, String ip, int tokens, Duration period) {
+        Entry entry = cache.computeIfAbsent(ip, k -> new Entry(newBucket(tokens, period), new AtomicLong()));
+        entry.lastSeen().set(System.currentTimeMillis());
+        return entry.bucket();
+    }
+
+    private void sweepIdleBuckets() {
+        long now = System.currentTimeMillis();
+        long last = lastSweep.get();
+        if (now - last < SWEEP_EVERY_MS || !lastSweep.compareAndSet(last, now)) return;
+        for (Map<String, Entry> cache : List.of(publicApiCache, loginCache, trackingCache)) {
+            cache.values().removeIf(e -> now - e.lastSeen().get() > IDLE_EVICT_MS);
+        }
+    }
+
+    private static boolean isTrackingLookup(String uri, String method) {
+        return "GET".equalsIgnoreCase(method)
+                && (uri.startsWith("/api/public/tickets/track/") || uri.startsWith("/api/public/inquiries/track/"));
     }
 
     @Override
@@ -87,29 +105,37 @@ public class RateLimitingFilter extends OncePerRequestFilter {
                 (uri.startsWith("/api/public") || uri.startsWith("/api/v1/public"))
                 && ("POST".equalsIgnoreCase(method) || "PUT".equalsIgnoreCase(method));
 
+        sweepIdleBuckets();
+
         if (isLoginEndpoint) {
-            String ip = extractClientIp(request);
-            Bucket bucket = resolveLoginBucket(ip);
-            if (bucket.tryConsume(1)) {
-                filterChain.doFilter(request, response);
-            } else {
-                sendRateLimitResponse(response, "Too many login attempts. Please wait 15 minutes before trying again.");
+            // Login: 15 attempts per 15 minutes per IP (brute-force protection)
+            Bucket bucket = resolve(loginCache, extractClientIp(request), 15, Duration.ofMinutes(15));
+            if (!bucket.tryConsume(1)) {
+                sendRateLimitResponse(response, 900, "Too many login attempts. Please wait 15 minutes before trying again.");
+                return;
             }
         } else if (isPublicMutatingEndpoint) {
-            String ip = extractClientIp(request);
-            Bucket bucket = resolvePublicBucket(ip);
-            if (bucket.tryConsume(1)) {
-                filterChain.doFilter(request, response);
-            } else {
-                sendRateLimitResponse(response, "Too many requests. Please wait a moment before trying again.");
+            // Public form submissions: 5 per minute per IP
+            Bucket bucket = resolve(publicApiCache, extractClientIp(request), 5, Duration.ofMinutes(1));
+            if (!bucket.tryConsume(1)) {
+                sendRateLimitResponse(response, 60, "Too many requests. Please wait a moment before trying again.");
+                return;
             }
-        } else {
-            filterChain.doFilter(request, response);
+        } else if (isTrackingLookup(uri, method)) {
+            // Ticket / request status lookups: 20 per minute per IP (stops number guessing)
+            Bucket bucket = resolve(trackingCache, extractClientIp(request), 20, Duration.ofMinutes(1));
+            if (!bucket.tryConsume(1)) {
+                sendRateLimitResponse(response, 60, "Too many lookups. Please wait a minute and try again.");
+                return;
+            }
         }
+        filterChain.doFilter(request, response);
     }
 
-    private void sendRateLimitResponse(HttpServletResponse response, String message) throws IOException {
+    private void sendRateLimitResponse(HttpServletResponse response, int retryAfterSeconds, String message)
+            throws IOException {
         response.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
+        response.setHeader("Retry-After", String.valueOf(retryAfterSeconds));
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
         response.getWriter().write("{\"error\": \"" + message + "\"}");

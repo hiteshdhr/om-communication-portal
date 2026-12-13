@@ -1,0 +1,41 @@
+name: Uptime check
+
+# Runs every 5 minutes on GitHub's servers. When a check fails the run goes red
+# and GitHub emails the repo owner (Settings > Notifications > Actions must be on).
+# Override the URLs in repo Settings > Secrets and variables > Actions > Variables.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE_URL: ${{ vars.UPTIME_SITE_URL || 'https://om-communication-portal.hiteshdheer155.workers.dev' }}
+      API_URL: ${{ vars.UPTIME_API_URL || 'https://om-communication-portal-production.up.railway.app' }}
+    steps:
+      - name: Website loads
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 --retry 2 --retry-delay 10 "$SITE_URL/")
+          echo "Website $SITE_URL -> HTTP $code"
+          test "$code" = "200"
+
+      - name: Book Service page loads
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 --retry 2 --retry-delay 10 "$SITE_URL/get-help")
+          echo "Book Service page -> HTTP $code"
+          test "$code" = "200"
+
+      - name: API and database answer (forms can be saved)
+        run: |
+          body=$(curl -s --max-time 20 --retry 2 --retry-delay 10 -w '\n%{http_code}' "$API_URL/api/public/health/deep")
+          code=$(echo "$body" | tail -n1)
+          echo "API $API_URL/api/public/health/deep -> HTTP $code"
+          echo "$body" | head -n1
+          test "$code" = "200"
+          echo "$body" | head -n1 | grep -q '"database":"UP"'

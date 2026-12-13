@@ -2,15 +2,20 @@ package com.omcommunication.portal.service;
 
 import com.omcommunication.portal.model.Ticket;
 import com.omcommunication.portal.repository.TicketRepository;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import java.security.SecureRandom;
+import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Random;
 import java.util.UUID;
 
 @Service
 public class TicketService {
+
+    private static final SecureRandom RANDOM = new SecureRandom();
+    private static final int MAX_NUMBER_ATTEMPTS = 5;
 
     private final TicketRepository ticketRepository;
 
@@ -18,15 +23,34 @@ public class TicketService {
         this.ticketRepository = ticketRepository;
     }
 
+    // 8 digits (90M combinations) so numbers neither collide under load nor can be
+    // walked by a bot. Older 4-5 digit tickets still track normally.
     private String generateTicketNumber() {
-        int num = 1000 + new Random().nextInt(90000);
+        int num = 10_000_000 + RANDOM.nextInt(90_000_000);
         return "OM-TICK-" + num;
     }
 
-    public Ticket createTicket(Ticket ticket) {
-        ticket.setTicketNumber(generateTicketNumber());
+    public Ticket createTicket(Ticket submitted) {
+        Ticket ticket = new Ticket();
+        ticket.setClientName(submitted.getClientName());
+        ticket.setPhone(submitted.getPhone());
+        ticket.setInstallationAddress(submitted.getInstallationAddress());
+        ticket.setIssueCategory(submitted.getIssueCategory());
+        ticket.setDescription(submitted.getDescription());
+        ticket.setInstallationId(submitted.getInstallationId());
+        if (submitted.getPriority() != null) ticket.setPriority(submitted.getPriority());
         ticket.setStatus(Ticket.Status.OPEN);
-        return ticketRepository.save(ticket);
+        ticket.setCreatedAt(LocalDateTime.now());
+
+        for (int attempt = 1; ; attempt++) {
+            ticket.setTicketNumber(generateTicketNumber());
+            try {
+                return ticketRepository.saveAndFlush(ticket);
+            } catch (DataIntegrityViolationException e) {
+                if (attempt >= MAX_NUMBER_ATTEMPTS) throw e;
+                ticket.setId(null);
+            }
+        }
     }
 
     public Ticket getByTicketNumber(String ticketNumber) {

@@ -5,6 +5,8 @@ import com.omcommunication.portal.repository.InquiryRepository;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -17,8 +19,22 @@ public class InquiryService {
         this.inquiryRepository = inquiryRepository;
     }
 
-    public Inquiry submitInquiry(Inquiry inquiry) {
+    // Copy only customer-entered fields into a fresh entity. Saving the request body
+    // directly let a submitted "id" overwrite an existing lead.
+    public Inquiry submitInquiry(Inquiry submitted) {
+        Inquiry inquiry = new Inquiry();
+        inquiry.setClientName(submitted.getClientName());
+        inquiry.setCompanyName(submitted.getCompanyName());
+        inquiry.setPhone(submitted.getPhone());
+        inquiry.setEmail(submitted.getEmail());
+        inquiry.setFacilityType(submitted.getFacilityType());
+        inquiry.setServicesRequired(submitted.getServicesRequired() != null
+                ? new ArrayList<>(submitted.getServicesRequired()) : new ArrayList<>());
+        inquiry.setEstimatedScale(submitted.getEstimatedScale());
+        inquiry.setSiteLocation(submitted.getSiteLocation());
+        inquiry.setMessage(submitted.getMessage());
         inquiry.setStatus(Inquiry.Status.NEW);
+        inquiry.setCreatedAt(LocalDateTime.now());
         return inquiryRepository.save(inquiry);
     }
 
