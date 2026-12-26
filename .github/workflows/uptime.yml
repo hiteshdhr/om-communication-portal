@@ -33,9 +33,9 @@ jobs:
 
       - name: API and database answer (forms can be saved)
         run: |
-          body=$(curl -s --max-time 20 --retry 2 --retry-delay 10 -w '\n%{http_code}' "$API_URL/api/public/health/deep")
+          body=$(curl -s --max-time 20 --retry 2 --retry-delay 10 -w '\n%{http_code}' "$API_URL/api/health")
           code=$(echo "$body" | tail -n1)
-          echo "API $API_URL/api/public/health/deep -> HTTP $code"
+          echo "API $API_URL/api/health -> HTTP $code"
           echo "$body" | head -n1
           test "$code" = "200"
           echo "$body" | head -n1 | grep -q '"database":"UP"'
