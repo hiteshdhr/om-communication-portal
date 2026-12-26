@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SERVICE_AREAS } from '../data/serviceAreas'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { Check, CheckCircle2, ChevronRight, MessageCircle } from 'lucide-react'
+import { Cctv, Check, CheckCircle2, ChevronRight, FingerprintPattern, MessageCircle, PhoneCall, ShieldCheck } from 'lucide-react'
 import toast from 'react-hot-toast'
 import api from '../api'
 import Navbar from '../components/Navbar'
@@ -15,10 +15,10 @@ const SPACE_OPTIONS = [
 ]
 
 const SYSTEM_OPTIONS = [
-  { id: 'cctv', label: 'CCTV Surveillance', service: 'CCTV Surveillance' },
-  { id: 'biometric', label: 'Biometric / Access Control', service: 'Biometric Access Control' },
-  { id: 'epabx', label: 'EPABX / Intercom', service: 'EPABX & Telecom' },
-  { id: 'complete', label: 'Complete Security Setup', service: 'Complete Security Setup' },
+  { id: 'cctv', label: 'CCTV Surveillance', service: 'CCTV Surveillance', icon: Cctv, hint: 'IP, HD, Dome & Night-Vision Cameras' },
+  { id: 'biometric', label: 'Biometric / Access Control', service: 'Biometric Access Control', icon: FingerprintPattern, hint: 'Face, Fingerprint & Door Locks' },
+  { id: 'epabx', label: 'EPABX / Intercom', service: 'EPABX & Telecom', icon: PhoneCall, hint: 'Office Extensions & Society Intercoms' },
+  { id: 'complete', label: 'Complete Security Setup', service: 'Complete Security Setup', icon: ShieldCheck, hint: 'Full Site Survey & Multi-System Install' },
 ]
 
 const REQ_OPTIONS = [
@@ -39,7 +39,7 @@ const FAQS = [
   },
   {
     q: 'What areas in Delhi-NCR do you serve?',
-    a: 'We serve Delhi (all areas), Noida, Greater Noida, Gurugram, Ghaziabad, and Faridabad.',
+    a: 'We serve all of Delhi, including East Delhi and Shahdara, along with Noida, Greater Noida, Gurugram, Ghaziabad, and Faridabad.',
   },
   {
     q: 'Can you service systems installed by another company?',
@@ -53,34 +53,62 @@ const FAQS = [
 
 const WA_NUMBER = '917217715296'
 
+function StepLabel({ id, title, done }) {
+  return (
+    <div id={id} className={`gf-step-label${done ? ' is-done' : ''}`}>
+      <span className="gf-step-dot" aria-hidden="true">
+        {done && <Check size={10} strokeWidth={3.5} />}
+      </span>
+      {title}
+    </div>
+  )
+}
+
 function PillGroup({ id, title, options, value, onChange }) {
-  const done = Boolean(value)
   return (
     <div role="group" aria-labelledby={id}>
-      <div id={id} className={`gf-step-label${done ? ' is-done' : ''}`}>
-        <span className="gf-step-dot" aria-hidden="true">
-          {done && <Check size={10} strokeWidth={3.5} />}
-        </span>
-        {title}
-      </div>
+      <StepLabel id={id} title={title} done={Boolean(value)} />
       <div className="gf-pill-row">
-        {options.map(opt => {
-          const active = value === opt.id
-          return (
-            <button
-              key={opt.id}
-              type="button"
-              aria-pressed={active}
-              className="gf-pill"
-              onClick={() => onChange(active ? null : opt.id)}
-            >
-              <span className="gf-pill-check" aria-hidden="true">
-                <Check size={12} strokeWidth={3} />
-              </span>
-              {opt.label}
-            </button>
-          )
-        })}
+        {options.map(opt => (
+          <button
+            key={opt.id}
+            type="button"
+            aria-pressed={value === opt.id}
+            className="gf-pill"
+            onClick={() => onChange(value === opt.id ? null : opt.id)}
+          >
+            <span className="gf-pill-check" aria-hidden="true">
+              <Check size={12} strokeWidth={3} />
+            </span>
+            {opt.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+// Step 2: a 2x2 grid of equal-height cards, each with an icon and one line of detail.
+function SystemCards({ id, title, value, onChange }) {
+  return (
+    <div role="group" aria-labelledby={id}>
+      <StepLabel id={id} title={title} done={Boolean(value)} />
+      <div className="gf-card-grid">
+        {SYSTEM_OPTIONS.map(opt => (
+          <button
+            key={opt.id}
+            type="button"
+            aria-pressed={value === opt.id}
+            className="gf-card"
+            onClick={() => onChange(value === opt.id ? null : opt.id)}
+          >
+            <span className="gf-card-icon" aria-hidden="true"><opt.icon size={18} /></span>
+            <span className="gf-card-text">
+              <span className="gf-card-title">{opt.label}</span>
+              <span className="gf-card-hint">{opt.hint}</span>
+            </span>
+          </button>
+        ))}
       </div>
     </div>
   )
@@ -88,9 +116,9 @@ function PillGroup({ id, title, options, value, onChange }) {
 
 function SelectorPanel({ space, system, req, setSpace, setSystem, setReq }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
+    <div className="gf-steps">
       <PillGroup id="gf-step-space" title="Step 1 — Your Space" options={SPACE_OPTIONS} value={space} onChange={setSpace} />
-      <PillGroup id="gf-step-system" title="Step 2 — System Needed" options={SYSTEM_OPTIONS} value={system} onChange={setSystem} />
+      <SystemCards id="gf-step-system" title="Step 2 — System Needed" value={system} onChange={setSystem} />
       <PillGroup id="gf-step-req" title="Step 3 — Requirement" options={REQ_OPTIONS} value={req} onChange={setReq} />
     </div>
   )
@@ -183,7 +211,7 @@ function LeadForm({ space, system, req }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <form onSubmit={handleSubmit} className="gf-form">
       <QuoteTag space={space} system={system} req={req} />
 
       <div>
@@ -235,9 +263,7 @@ function LeadForm({ space, system, req }) {
         <MessageCircle size={16} /> Chat on WhatsApp
       </a>
 
-      <p style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textAlign: 'center', margin: 0 }}>
-        No spam. We only contact you about your enquiry.
-      </p>
+      <p className="gf-form-note">No spam. We only contact you about your enquiry.</p>
     </form>
   )
 }
@@ -301,56 +327,114 @@ function FaqAccordion() {
   )
 }
 
+const SOLUTIONS = [
+  {
+    title: 'CCTV Camera Installation in Delhi-NCR',
+    body: 'We supply, install and service IP and HD CCTV systems: dome and bullet cameras, night-vision cameras for gates and parking, DVR and NVR recording, and live viewing on your phone. Every job starts with a site visit so camera positions, cabling routes and storage are planned before work begins.',
+    to: '/services/cctv',
+    link: 'CCTV surveillance services',
+  },
+  {
+    title: 'Biometric Attendance & Access Control',
+    body: 'Face and fingerprint attendance machines, RFID card readers and electronic door locks for offices, factories and society gates. We set up the door hardware, the attendance software and staff enrolment, and connect it with your existing door or boom barrier where possible.',
+    to: '/services/biometrics',
+    link: 'Biometric and access control systems',
+  },
+  {
+    title: 'EPABX & Intercom Systems',
+    body: 'Office EPABX with extensions for every desk, reception consoles and call transfer, plus intercom networks that connect flats, guard rooms and society offices. We install new systems, extend existing ones and repair faulty lines and exchanges.',
+    to: '/services/epabx',
+    link: 'EPABX and intercom solutions',
+  },
+]
+
+const SITE_TYPES = [
+  {
+    title: 'Homes & Apartments',
+    body: 'Gate, parking and staircase cameras, video door phones and smart door locks, with viewing on your mobile.',
+    to: '/industries/residential',
+    link: 'Residential security',
+  },
+  {
+    title: 'Offices',
+    body: 'Reception and floor cameras, biometric attendance, door access control, EPABX extensions and network cabling.',
+    to: '/industries/offices',
+    link: 'Office solutions',
+  },
+  {
+    title: 'Factories & Warehouses',
+    body: 'Perimeter and shop-floor cameras, night-vision coverage of gates and loading bays, and shift attendance terminals.',
+    to: '/industries/factories',
+    link: 'Factory solutions',
+  },
+  {
+    title: 'Housing Societies',
+    body: 'Gate, perimeter and basement CCTV with a guard-room monitor, plus intercom between flats and the main gate.',
+    to: '/industries/residential',
+    link: 'Society security',
+  },
+]
+
+const MORE_LINKS = [
+  { to: '/services/vdp', label: 'Video Door Phones' },
+  { to: '/services/networking', label: 'Networking & Structured Cabling' },
+  { to: '/services/amc', label: 'Annual Maintenance (AMC)' },
+  { to: '/services', label: 'All Services' },
+  { to: '/projects', label: 'Completed Projects' },
+]
+
+function InfoCards({ items, heading: Heading }) {
+  return (
+    <div className="gf-seo-grid">
+      {items.map(item => (
+        <article key={item.title} className="gf-seo-card">
+          <Heading>{item.title}</Heading>
+          <p>{item.body}</p>
+          <Link to={item.to}>{item.link} <ChevronRight size={14} aria-hidden="true" /></Link>
+        </article>
+      ))}
+    </div>
+  )
+}
+
+function CoverageSection() {
+  return (
+    <div className="gf-seo-block">
+      <h2>Areas We Cover in Delhi-NCR</h2>
+      <p className="gf-seo-lead">
+        We take bookings across Delhi, including East Delhi and Shahdara, and in Noida, Gurugram, Ghaziabad and Faridabad. Pick your city to see the work we do there.
+      </p>
+      <div className="gf-link-row">
+        {SERVICE_AREAS.map(area => (
+          <Link key={area.slug} to={`/cctv-installation/${area.slug}`}>CCTV Installation in {area.name}</Link>
+        ))}
+      </div>
+      <h3>More from OM Communication Works</h3>
+      <div className="gf-link-row">
+        {MORE_LINKS.map(l => <Link key={l.to} to={l.to}>{l.label}</Link>)}
+      </div>
+    </div>
+  )
+}
+
 function SeoContent() {
   return (
-    <section style={{ marginTop: 80, borderTop: '1px solid var(--border-light)', paddingTop: 56 }}>
-      <h2 style={{ fontSize: 'clamp(1.2rem, 2.5vw, 1.7rem)', fontWeight: 900, margin: '0 0 12px', letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>
-        Security &amp; Telecom Solutions for Homes and Businesses in Delhi-NCR
-      </h2>
-      <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7, maxWidth: 760, margin: '0 0 44px' }}>
+    <section className="gf-seo">
+      <h2 className="gf-seo-title">CCTV, Biometric &amp; EPABX Solutions for Homes and Businesses in Delhi-NCR</h2>
+      <p className="gf-seo-lead">
         OM Communication Works has been installing and maintaining CCTV, EPABX, biometric access control, and structured cabling systems across Delhi, Noida, Gurugram, Ghaziabad, and Faridabad for over 15 years. Our technicians handle residential, commercial, and industrial sites.
       </p>
+      <InfoCards items={SOLUTIONS} heading="h2" />
 
-      <div className="gf-seo-grid">
-        <div>
-          <h2 style={{ fontSize: '1.05rem', fontWeight: 800, margin: '0 0 10px', color: 'var(--text-primary)' }}>
-            For Homes &amp; Small Offices
-          </h2>
-          <p style={{ fontSize: '0.87rem', color: 'var(--text-secondary)', lineHeight: 1.7, margin: 0 }}>
-            Protect your home, apartment, or small office with a compact CCTV system, video door phone, or biometric lock. Our residential packages include HD cameras, night vision, mobile remote viewing, and cloud backup options. Installation is clean, fast, and minimally invasive. We also cover routine servicing and AMC plans to keep your system running year-round.
-          </p>
-        </div>
-        <div>
-          <h2 style={{ fontSize: '1.05rem', fontWeight: 800, margin: '0 0 10px', color: 'var(--text-primary)' }}>
-            For Businesses, Societies &amp; Industrial Sites
-          </h2>
-          <p style={{ fontSize: '0.87rem', color: 'var(--text-secondary)', lineHeight: 1.7, margin: 0 }}>
-            Secure your office, housing society, school, factory, or multi-branch setup with a scalable CCTV network, EPABX phone system, or integrated access control. We handle structured cabling, server room networking, and turnkey build-outs for large campuses. All enterprise projects include commissioning, staff training, and an optional ongoing maintenance contract.
-          </p>
-        </div>
+      <div className="gf-seo-block">
+        <h2>Security Systems for Homes, Offices, Factories &amp; Societies</h2>
+        <InfoCards items={SITE_TYPES} heading="h3" />
       </div>
 
-      <div style={{ margin: '48px 0' }}>
-        <h2 style={{ fontSize: '1rem', fontWeight: 800, margin: '0 0 14px', color: 'var(--text-primary)' }}>
-          Service Areas in Delhi-NCR
-        </h2>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-          {SERVICE_AREAS.map(area => (
-            <Link
-              key={area.slug}
-              to={`/cctv-installation/${area.slug}`}
-              style={{ padding: '6px 16px', borderRadius: 20, fontSize: '0.84rem', fontWeight: 600, background: 'var(--bg-surface)', border: '1px solid var(--border-light)', color: 'var(--text-secondary)', textDecoration: 'none' }}
-            >
-              {area.name}
-            </Link>
-          ))}
-        </div>
-      </div>
+      <CoverageSection />
 
-      <div>
-        <h2 style={{ fontSize: '1rem', fontWeight: 800, margin: '0 0 16px', color: 'var(--text-primary)' }}>
-          Frequently Asked Questions
-        </h2>
+      <div className="gf-seo-block">
+        <h2>Frequently Asked Questions</h2>
         <FaqAccordion />
       </div>
     </section>
@@ -364,9 +448,10 @@ const TRUST_ITEMS = [
 ]
 
 export default function GetHelpPage() {
-  const [space, setSpace] = useState(null)
-  const [system, setSystem] = useState(null)
-  const [req, setReq] = useState(null)
+  // The most common request is pre-selected so the summary is never empty.
+  const [space, setSpace] = useState('home')
+  const [system, setSystem] = useState('cctv')
+  const [req, setReq] = useState('install')
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-white)', color: 'var(--text-primary)' }}>
@@ -380,12 +465,12 @@ export default function GetHelpPage() {
       <div className="gf-page">
         <div className="gf-layout">
           <div style={{ minWidth: 0 }}>
-            <div className="eyebrow">Book a Service</div>
-            <h1 style={{ fontSize: 'clamp(1.6rem, 3.2vw, 2.3rem)', fontWeight: 900, margin: '4px 0 12px', letterSpacing: '-0.025em', maxWidth: 640, lineHeight: 1.2, textWrap: 'balance' }}>
+            <div className="eyebrow gf-eyebrow">Book a Service</div>
+            <h1 className="gf-h1">
               CCTV, EPABX &amp; Security System Services in Delhi-NCR
             </h1>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '0 0 12px' }}>
+            <div className="gf-trust-row">
               {TRUST_ITEMS.map(t => (
                 <span key={t.label} style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--red-primary)', background: 'var(--bg-blush)', border: '1px solid var(--border-red)', borderRadius: 4, padding: '3px 9px' }}>
                   {t.label}
@@ -393,7 +478,7 @@ export default function GetHelpPage() {
               ))}
             </div>
 
-            <p style={{ fontSize: '0.94rem', color: 'var(--text-secondary)', lineHeight: 1.6, maxWidth: 560, margin: '0 0 32px' }}>
+            <p className="gf-intro">
               Tell us what you need and our team will call you back.
             </p>
 
@@ -412,7 +497,7 @@ export default function GetHelpPage() {
               <h2 style={{ fontWeight: 800, fontSize: '1.05rem', margin: '0 0 4px' }}>
                 Get Instant Callback
               </h2>
-              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: 16 }}>
+              <div className="gf-form-sub">
                 or call us directly:{' '}
                 <a href="tel:+917217715296" style={{ color: 'var(--red-primary)', fontWeight: 700, textDecoration: 'none' }}>
                   +91 72177 15296
