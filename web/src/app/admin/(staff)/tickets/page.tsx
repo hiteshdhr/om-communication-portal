@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { api, shortDate } from "@/components/admin/api";
+import { EmptyState, LoadMore, SearchBox, SkeletonRows } from "@/components/admin/ListParts";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 import { useList } from "@/components/admin/useList";
 
@@ -14,16 +15,22 @@ const STATUSES = ["Open", "Assigned", "In Progress", "Resolved"];
 const PRIORITIES = ["Low", "Medium", "High", "Critical"];
 const FILTERS = ["Active", "All", ...STATUSES];
 
-function TicketRow({ ticket, onSaved }: { ticket: Ticket; onSaved: (t: Ticket) => void }) {
+function TicketRow({ ticket, onChange }: { ticket: Ticket; onChange: (t: Ticket) => void }) {
   const [tech, setTech] = useState(ticket.assigned_technician ?? "");
   const [error, setError] = useState("");
 
+  // Optimistic: show the change at once, then save. On failure put the old
+  // values back and say why.
   async function patch(changes: Partial<Ticket>) {
+    const before = ticket;
     setError("");
+    onChange({ ...ticket, ...changes });
     try {
-      onSaved(await api<Ticket>(`/tickets/${ticket.ticket_id}`, { method: "PATCH", body: JSON.stringify(changes) }));
+      onChange(await api<Ticket>(`/tickets/${ticket.ticket_id}`, { method: "PATCH", body: JSON.stringify(changes) }));
     } catch (e) {
-      setError((e as Error).message);
+      onChange(before);
+      setTech(before.assigned_technician ?? "");
+      setError(`Not saved: ${(e as Error).message}`);
     }
   }
 
@@ -33,22 +40,26 @@ function TicketRow({ ticket, onSaved }: { ticket: Ticket; onSaved: (t: Ticket) =
       <td>{ticket.customer_name}<div><a href={`tel:${ticket.phone}`}>{ticket.phone}</a></div><div className="sub">{ticket.address}</div></td>
       <td className="clip"><strong>{ticket.service_category}</strong>{"\n"}{ticket.issue_description}</td>
       <td>
-        <select value={ticket.priority} onChange={(e) => patch({ priority: e.target.value })}>
+        <select value={ticket.priority} aria-label="Priority" onChange={(e) => patch({ priority: e.target.value })}>
           {PRIORITIES.map((p) => <option key={p}>{p}</option>)}
         </select>
       </td>
       <td>
         <div className="row" style={{ flexWrap: "nowrap" }}>
-          <input value={tech} placeholder="Technician" onChange={(e) => setTech(e.target.value)} style={{ minWidth: 120 }} />
-          {tech !== (ticket.assigned_technician ?? "") && (
-            <button className="btn small" onClick={() => patch({ assigned_technician: tech || null })}>Save</button>
-          )}
+          <input value={tech} placeholder="Technician" aria-label="Technician" onChange={(e) => setTech(e.target.value)} style={{ minWidth: 120 }} />
+          <button
+            className="btn small"
+            style={{ visibility: tech !== (ticket.assigned_technician ?? "") ? "visible" : "hidden" }}
+            onClick={() => patch({ assigned_technician: tech || null })}
+          >
+            Save
+          </button>
         </div>
         {error && <div className="error" style={{ marginTop: 6 }}>{error}</div>}
       </td>
       <td>
         <StatusBadge value={ticket.status} />
-        <select value={ticket.status} onChange={(e) => patch({ status: e.target.value })} style={{ marginTop: 6 }}>
+        <select value={ticket.status} aria-label="Status" onChange={(e) => patch({ status: e.target.value })} style={{ marginTop: 6 }}>
           {STATUSES.map((s) => <option key={s}>{s}</option>)}
         </select>
       </td>
@@ -58,8 +69,14 @@ function TicketRow({ ticket, onSaved }: { ticket: Ticket; onSaved: (t: Ticket) =
 
 export default function TicketsPage() {
   const [filter, setFilter] = useState("Active");
-  const { rows, setRows, error } = useList<Ticket>(STATUSES.includes(filter) ? `/tickets?status=${encodeURIComponent(filter)}` : "/tickets");
-  const visible = filter === "Active" ? rows?.filter((t) => t.status !== "Resolved") : rows;
+  const [search, setSearch] = useState("");
+  const path = filter === "All" ? "/tickets" : `/tickets?status=${encodeURIComponent(filter)}`;
+  const { rows, setRows, error, hasMore, loadMore, loadingMore, searching } = useList<Ticket>(path, search);
+
+  // A ticket resolved while "Active" is showing drops out of the list.
+  function replace(updated: Ticket) {
+    setRows((r) => r?.map((x) => (x.id === updated.id ? updated : x)).filter((x) => filter !== "Active" || x.status !== "Resolved") ?? null);
+  }
 
   return (
     <>
@@ -74,18 +91,25 @@ export default function TicketsPage() {
           ))}
         </div>
       </div>
+      <div className="toolbar">
+        <SearchBox value={search} onChange={setSearch} placeholder="Search ticket no., name, phone or address" />
+      </div>
       {error && <div className="error">{error}</div>}
       <div className="table-wrap">
         <table>
           <thead><tr><th>Ticket</th><th>Customer</th><th>Issue</th><th>Priority</th><th>Technician</th><th>Status</th></tr></thead>
           <tbody>
-            {visible?.map((t) => (
-              <TicketRow key={t.id} ticket={t} onSaved={(u) => setRows((r) => r?.map((x) => (x.id === u.id ? u : x)) ?? null)} />
-            ))}
+            {rows ? rows.map((t) => <TicketRow key={t.id} ticket={t} onChange={replace} />) : !error && <SkeletonRows columns={6} />}
           </tbody>
         </table>
-        {visible?.length === 0 && <div className="empty">No tickets here.</div>}
-        {!rows && !error && <div className="empty">Loading...</div>}
+        {rows?.length === 0 && (
+          <EmptyState
+            searching={searching}
+            title={filter === "Active" ? "No open tickets. All caught up." : "No tickets here."}
+            hint="New complaints from the website's Book Service and Complaint forms appear here."
+          />
+        )}
+        <LoadMore hasMore={hasMore} loading={loadingMore} onClick={loadMore} />
       </div>
     </>
   );

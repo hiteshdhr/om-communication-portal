@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 import { adminDb } from "@/lib/supabase/admin";
 import { json, preflight, rateLimit, readJson, requireStaff, serverError } from "@/lib/http";
+import { listParams, searchFilter } from "@/lib/list";
 import { legacyTicketValue, nextNumber } from "@/lib/records";
 import { firstError, ticketInput } from "@/lib/validation";
 
@@ -32,14 +33,17 @@ export async function POST(req: NextRequest) {
   }
 }
 
-// Admin: list tickets, optional ?status=Open
+// Admin: list tickets. ?status=Open or Active (not Resolved), ?q= search, ?limit=&offset=
 export async function GET(req: NextRequest) {
   const { denied } = await requireStaff(req);
   if (denied) return denied;
 
-  let query = adminDb().from("tickets").select("*").order("created_at", { ascending: false }).limit(500);
+  const { from, to, q } = listParams(req);
+  let query = adminDb().from("tickets").select("*").order("created_at", { ascending: false }).range(from, to);
   const status = req.nextUrl.searchParams.get("status");
-  if (status) query = query.eq("status", status);
+  if (status === "Active") query = query.neq("status", "Resolved");
+  else if (status) query = query.eq("status", status);
+  if (q) query = query.or(searchFilter(q, ["ticket_id", "customer_name", "phone", "address"]));
 
   const { data, error } = await query;
   if (error) return serverError(req, "tickets.list", error.message);

@@ -2,24 +2,27 @@ import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { adminDb } from "@/lib/supabase/admin";
 import { json, readJson, requireStaff, serverError } from "@/lib/http";
+import { listParams, searchFilter } from "@/lib/list";
 import { DEFAULT_TERMS, nextNumber, withTotals } from "@/lib/records";
 import { firstError, quoteInput } from "@/lib/validation";
 
-// Admin: list leads and quotes, optional ?status=New or ?kind=quotes|leads
+// Admin: list leads and quotes. ?status=New, ?kind=quotes|leads, ?q= search, ?limit=&offset=
 export async function GET(req: NextRequest) {
   const { denied } = await requireStaff(req);
   if (denied) return denied;
 
   const params = req.nextUrl.searchParams;
+  const { from, to, q } = listParams(req);
   let query = adminDb()
     .from("leads_quotes")
     .select("id, quote_number, customer_name, company_name, phone, city, space_type, service_type, status, total_amount, source, created_at, updated_at")
     .order("created_at", { ascending: false })
-    .limit(500);
+    .range(from, to);
   const status = params.get("status");
   if (status) query = query.eq("status", status);
   if (params.get("kind") === "quotes") query = query.not("quote_number", "is", null);
   if (params.get("kind") === "leads") query = query.is("quote_number", null);
+  if (q) query = query.or(searchFilter(q, ["quote_number", "customer_name", "company_name", "phone", "city"]));
 
   const { data, error } = await query;
   if (error) return serverError(req, "quotes.list", error.message);

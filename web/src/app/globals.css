@@ -102,3 +102,34 @@ textarea { resize: vertical; min-height: 70px; }
 /* ─── Login ─────────────────────────────────────────────────────────── */
 .login { max-width: 380px; margin: 12vh auto 0; padding: 0 16px; }
 .login .card { display: grid; gap: 14px; }
+
+/* ─── Search, paging, loading and empty states ──────────────────────── */
+.toolbar { margin-bottom: 12px; }
+.search { max-width: 360px; }
+.load-more { display: flex; justify-content: center; padding: 14px; border-top: 1px solid var(--line); }
+.empty strong { display: block; color: var(--ink); margin-bottom: 4px; }
+.empty p { margin: 0 0 12px; }
+.skeleton {
+  display: block; height: 14px; border-radius: 4px;
+  background: linear-gradient(90deg, #eceef1 25%, #f5f6f8 50%, #eceef1 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s ease-in-out infinite;
+}
+.skeleton.inline { display: inline-block; width: 90px; vertical-align: middle; }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* ─── Page transition ───────────────────────────────────────────────── */
+.page-enter { animation: page-in 180ms ease-out; }
+@keyframes page-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter, .skeleton { animation: none; }
+}
+
+/* ─── Phones: tables scroll sideways, controls stay usable ──────────── */
+@media (max-width: 600px) {
+  .main { padding: 16px 12px; }
+  .search { max-width: none; }
+  .page-head .row { width: 100%; }
+  th, td { padding: 8px; }
+}
