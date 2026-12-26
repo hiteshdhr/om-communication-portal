@@ -2,7 +2,10 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SERVICE_AREAS } from '../data/serviceAreas'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { Cctv, Check, CheckCircle2, ChevronRight, FingerprintPattern, MessageCircle, PhoneCall, ShieldCheck } from 'lucide-react'
+import {
+  ArrowRight, Building, Building2, Cctv, Check, CheckCircle2, ChevronRight, ClipboardCheck, Factory,
+  FileText, FingerprintPattern, House, MapPin, MessageCircle, Phone, PhoneCall, ShieldCheck, Wrench, Zap,
+} from 'lucide-react'
 import toast from 'react-hot-toast'
 import api from '../api'
 import Navbar from '../components/Navbar'
@@ -329,50 +332,42 @@ function FaqAccordion() {
 
 const SOLUTIONS = [
   {
+    icon: Cctv,
     title: 'CCTV Camera Installation in Delhi-NCR',
-    body: 'We supply, install and service IP and HD CCTV systems: dome and bullet cameras, night-vision cameras for gates and parking, DVR and NVR recording, and live viewing on your phone. Every job starts with a site visit so camera positions, cabling routes and storage are planned before work begins.',
+    summary: 'IP and HD camera systems for homes, shops, offices and factories.',
+    points: ['IP & HD Night-Vision Cameras', 'Mobile Live View & NVR Setup', 'Free Site Survey & Wiring Plan'],
     to: '/services/cctv',
     link: 'CCTV surveillance services',
   },
   {
+    icon: FingerprintPattern,
     title: 'Biometric Attendance & Access Control',
-    body: 'Face and fingerprint attendance machines, RFID card readers and electronic door locks for offices, factories and society gates. We set up the door hardware, the attendance software and staff enrolment, and connect it with your existing door or boom barrier where possible.',
+    summary: 'Attendance and door access for offices, factories and society gates.',
+    points: ['Face & Fingerprint Attendance', 'RFID Cards & Electronic Door Locks', 'Software Setup & Staff Enrolment'],
     to: '/services/biometrics',
     link: 'Biometric and access control systems',
   },
   {
+    icon: PhoneCall,
     title: 'EPABX & Intercom Systems',
-    body: 'Office EPABX with extensions for every desk, reception consoles and call transfer, plus intercom networks that connect flats, guard rooms and society offices. We install new systems, extend existing ones and repair faulty lines and exchanges.',
+    summary: 'Office phone extensions and society intercoms, installed and repaired.',
+    points: ['Desk Extensions & Reception Console', 'Flat-to-Gate Society Intercom', 'Line Repair & System Expansion'],
     to: '/services/epabx',
     link: 'EPABX and intercom solutions',
   },
 ]
 
+const STEPS = [
+  { icon: ClipboardCheck, title: 'Free Site Survey', text: 'We visit, measure and note what you need.' },
+  { icon: FileText, title: 'Transparent Quote', text: 'Itemised pricing with GST. No hidden charges.' },
+  { icon: Wrench, title: 'Same-Day Clean Installation', text: 'Neat wiring, tested and handed over.' },
+]
+
 const SITE_TYPES = [
-  {
-    title: 'Homes & Apartments',
-    body: 'Gate, parking and staircase cameras, video door phones and smart door locks, with viewing on your mobile.',
-    to: '/industries/residential',
-    link: 'Residential security',
-  },
-  {
-    title: 'Offices',
-    body: 'Reception and floor cameras, biometric attendance, door access control, EPABX extensions and network cabling.',
-    to: '/industries/offices',
-    link: 'Office solutions',
-  },
-  {
-    title: 'Factories & Warehouses',
-    body: 'Perimeter and shop-floor cameras, night-vision coverage of gates and loading bays, and shift attendance terminals.',
-    to: '/industries/factories',
-    link: 'Factory solutions',
-  },
-  {
-    title: 'Housing Societies',
-    body: 'Gate, perimeter and basement CCTV with a guard-room monitor, plus intercom between flats and the main gate.',
-    to: '/industries/residential',
-    link: 'Society security',
-  },
+  { icon: House, title: 'Homes & Apartments', text: 'Gate cameras, video door phones and smart locks.', to: '/industries/residential' },
+  { icon: Building2, title: 'Offices', text: 'CCTV, biometric attendance, door access and EPABX.', to: '/industries/offices' },
+  { icon: Factory, title: 'Factories & Warehouses', text: 'Perimeter night-vision cameras and shift attendance.', to: '/industries/factories' },
+  { icon: Building, title: 'Housing Societies', text: 'Gate and basement CCTV with flat-to-gate intercom.', to: '/industries/residential' },
 ]
 
 const MORE_LINKS = [
@@ -383,61 +378,141 @@ const MORE_LINKS = [
   { to: '/projects', label: 'Completed Projects' },
 ]
 
-function InfoCards({ items, heading: Heading }) {
+// A full-width coloured band with the page's content width inside it.
+function Band({ tone = 'white', children }) {
   return (
-    <div className="gf-seo-grid">
-      {items.map(item => (
-        <article key={item.title} className="gf-seo-card">
-          <Heading>{item.title}</Heading>
-          <p>{item.body}</p>
-          <Link to={item.to}>{item.link} <ChevronRight size={14} aria-hidden="true" /></Link>
-        </article>
-      ))}
-    </div>
+    <section className={`gf-band gf-band--${tone}`}>
+      <div className="gf-band-inner">{children}</div>
+    </section>
+  )
+}
+
+function SolutionCard({ item }) {
+  return (
+    <article className="gf-sol-card">
+      <div>
+        <span className="gf-icon-badge" aria-hidden="true"><item.icon size={20} /></span>
+        <h2>{item.title}</h2>
+        <p>{item.summary}</p>
+        <ul>
+          {item.points.map(point => (
+            <li key={point}><Check size={14} strokeWidth={3} aria-hidden="true" />{point}</li>
+          ))}
+        </ul>
+      </div>
+      <Link to={item.to}>{item.link} <ChevronRight size={14} aria-hidden="true" /></Link>
+    </article>
+  )
+}
+
+function HowItWorks() {
+  return (
+    <Band tone="soft">
+      <h2 className="gf-band-title">How It Works</h2>
+      <ol className="gf-steps-strip">
+        {STEPS.map((step, index) => (
+          <li key={step.title}>
+            <span className="gf-step-num">0{index + 1}</span>
+            <span className="gf-icon-badge" aria-hidden="true"><step.icon size={18} /></span>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+            <ArrowRight className="gf-step-arrow" size={18} aria-hidden="true" />
+          </li>
+        ))}
+      </ol>
+    </Band>
+  )
+}
+
+function SiteTypes() {
+  return (
+    <Band>
+      <h2 className="gf-band-title">Security Systems for Homes, Offices, Factories &amp; Societies</h2>
+      <div className="gf-type-grid">
+        {SITE_TYPES.map(type => (
+          <Link key={type.title} to={type.to} className="gf-type-card">
+            <span className="gf-icon-badge" aria-hidden="true"><type.icon size={18} /></span>
+            <span>
+              <h3>{type.title}</h3>
+              <p>{type.text}</p>
+            </span>
+          </Link>
+        ))}
+      </div>
+    </Band>
   )
 }
 
 function CoverageSection() {
   return (
-    <div className="gf-seo-block">
-      <h2>Areas We Cover in Delhi-NCR</h2>
-      <p className="gf-seo-lead">
-        We take bookings across Delhi, including East Delhi and Shahdara, and in Noida, Gurugram, Ghaziabad and Faridabad. Pick your city to see the work we do there.
-      </p>
-      <div className="gf-link-row">
+    <Band tone="soft">
+      <div className="gf-band-head">
+        <div>
+          <h2 className="gf-band-title">Areas We Cover in Delhi-NCR</h2>
+          <p className="gf-band-lead">Across Delhi, including East Delhi and Shahdara, and all major NCR cities.</p>
+        </div>
+        <span className="gf-dispatch-badge"><Zap size={14} aria-hidden="true" /> Same-Day Technician Dispatch</span>
+      </div>
+      <div className="gf-city-grid">
         {SERVICE_AREAS.map(area => (
-          <Link key={area.slug} to={`/cctv-installation/${area.slug}`}>CCTV Installation in {area.name}</Link>
+          <Link key={area.slug} to={`/cctv-installation/${area.slug}`} className="gf-city-card">
+            <MapPin size={18} aria-hidden="true" />
+            <span>
+              <strong>{area.name}</strong>
+              <small>CCTV Installation in {area.name}</small>
+            </span>
+            <ChevronRight size={16} aria-hidden="true" />
+          </Link>
         ))}
       </div>
-      <h3>More from OM Communication Works</h3>
-      <div className="gf-link-row">
+      <nav className="gf-more-strip" aria-label="More from OM Communication Works">
+        <span>More from OM Communication Works</span>
         {MORE_LINKS.map(l => <Link key={l.to} to={l.to}>{l.label}</Link>)}
+      </nav>
+    </Band>
+  )
+}
+
+function CtaBanner() {
+  return (
+    <Band tone="dark">
+      <div className="gf-cta">
+        <div>
+          <h2>Need a CCTV, biometric or EPABX technician in Delhi-NCR?</h2>
+          <p>Tell us what you need and our team will call you back.</p>
+        </div>
+        <div className="gf-cta-actions">
+          <a className="btn-primary" href="#gf-form-card">Book a Service <ChevronRight size={16} aria-hidden="true" /></a>
+          <a className="gf-cta-call" href="tel:+917217715296"><Phone size={16} aria-hidden="true" /> +91 72177 15296</a>
+        </div>
       </div>
-    </div>
+    </Band>
   )
 }
 
 function SeoContent() {
   return (
-    <section className="gf-seo">
-      <h2 className="gf-seo-title">CCTV, Biometric &amp; EPABX Solutions for Homes and Businesses in Delhi-NCR</h2>
-      <p className="gf-seo-lead">
-        OM Communication Works has been installing and maintaining CCTV, EPABX, biometric access control, and structured cabling systems across Delhi, Noida, Gurugram, Ghaziabad, and Faridabad for over 15 years. Our technicians handle residential, commercial, and industrial sites.
-      </p>
-      <InfoCards items={SOLUTIONS} heading="h2" />
-
-      <div className="gf-seo-block">
-        <h2>Security Systems for Homes, Offices, Factories &amp; Societies</h2>
-        <InfoCards items={SITE_TYPES} heading="h3" />
-      </div>
-
+    <>
+      <Band>
+        <h2 className="gf-seo-title">CCTV, Biometric &amp; EPABX Solutions for Homes and Businesses in Delhi-NCR</h2>
+        <p className="gf-band-lead">
+          Installing and maintaining security and telecom systems across Delhi, Noida, Gurugram, Ghaziabad and Faridabad for over 15 years.
+        </p>
+        <div className="gf-sol-grid">
+          {SOLUTIONS.map(item => <SolutionCard key={item.title} item={item} />)}
+        </div>
+      </Band>
+      <HowItWorks />
+      <SiteTypes />
       <CoverageSection />
-
-      <div className="gf-seo-block">
-        <h2>Frequently Asked Questions</h2>
+      <Band>
+        <h2 className="gf-band-title">Frequently Asked Questions</h2>
         <FaqAccordion />
-      </div>
-    </section>
+      </Band>
+      <CtaBanner />
+    </>
   )
 }
 
@@ -508,9 +583,9 @@ export default function GetHelpPage() {
           </div>
         </div>
 
-        <SeoContent />
       </div>
 
+      <SeoContent />
       <Footer />
     </div>
   )
