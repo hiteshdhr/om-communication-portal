@@ -1,38 +1,40 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
+import PageSkeleton from './components/PageSkeleton'
 
-// Existing working pages
+// The home page ships in the main bundle; every other page loads on demand.
 import LandingPage from './pages/LandingPage'
-import QuoteEstimator from './pages/QuoteEstimator'
-import ComplaintDesk from './pages/ComplaintDesk'
-import InvoicePayment from './pages/InvoicePayment'
-import AdminLogin from './pages/AdminLogin'
-import AdminDashboard from './pages/AdminDashboard'
+const QuoteEstimator = lazy(() => import('./pages/QuoteEstimator'))
+const ComplaintDesk = lazy(() => import('./pages/ComplaintDesk'))
+const InvoicePayment = lazy(() => import('./pages/InvoicePayment'))
+const AdminLogin = lazy(() => import('./pages/AdminLogin'))
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'))
 
 // New dedicated multi-page routes
-import AboutPage from './pages/AboutPage'
-import ServicesOverviewPage from './pages/ServicesOverviewPage'
-import CctvPage from './pages/services/CctvPage'
-import EpabxPage from './pages/services/EpabxPage'
-import VdpPage from './pages/services/VdpPage'
-import BiometricsPage from './pages/services/BiometricsPage'
-import AmcPage from './pages/services/AmcPage'
-import NetworkingPage from './pages/services/NetworkingPage'
+const AboutPage = lazy(() => import('./pages/AboutPage'))
+const ServicesOverviewPage = lazy(() => import('./pages/ServicesOverviewPage'))
+const CctvPage = lazy(() => import('./pages/services/CctvPage'))
+const EpabxPage = lazy(() => import('./pages/services/EpabxPage'))
+const VdpPage = lazy(() => import('./pages/services/VdpPage'))
+const BiometricsPage = lazy(() => import('./pages/services/BiometricsPage'))
+const AmcPage = lazy(() => import('./pages/services/AmcPage'))
+const NetworkingPage = lazy(() => import('./pages/services/NetworkingPage'))
 
-import IndustriesOverviewPage from './pages/IndustriesOverviewPage'
-import ResidentialPage from './pages/industries/ResidentialPage'
-import FactoriesPage from './pages/industries/FactoriesPage'
-import OfficesPage from './pages/industries/OfficesPage'
-import RetailPage from './pages/industries/RetailPage'
-import SchoolsPage from './pages/industries/SchoolsPage'
-import CityPage from './pages/locations/CityPage'
+const IndustriesOverviewPage = lazy(() => import('./pages/IndustriesOverviewPage'))
+const ResidentialPage = lazy(() => import('./pages/industries/ResidentialPage'))
+const FactoriesPage = lazy(() => import('./pages/industries/FactoriesPage'))
+const OfficesPage = lazy(() => import('./pages/industries/OfficesPage'))
+const RetailPage = lazy(() => import('./pages/industries/RetailPage'))
+const SchoolsPage = lazy(() => import('./pages/industries/SchoolsPage'))
+const CityPage = lazy(() => import('./pages/locations/CityPage'))
 
-import SolutionsPage from './pages/SolutionsPage'
-import InstallationPage from './pages/InstallationPage'
-import ProjectsPage from './pages/ProjectsPage'
-import ContactPage from './pages/ContactPage'
-import LLMInfoPage from './pages/LLMInfoPage'
-import GetHelpPage from './pages/GetHelpPage'
+const SolutionsPage = lazy(() => import('./pages/SolutionsPage'))
+const InstallationPage = lazy(() => import('./pages/InstallationPage'))
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage'))
+const ContactPage = lazy(() => import('./pages/ContactPage'))
+const LLMInfoPage = lazy(() => import('./pages/LLMInfoPage'))
+const GetHelpPage = lazy(() => import('./pages/GetHelpPage'))
 
 // When VITE_ADMIN_URL points at the new Next.js staff portal, the old admin
 // routes forward there; unset, the existing admin pages keep working as before.
@@ -67,6 +69,7 @@ export default function App() {
           error: { iconTheme: { primary: '#ef4444', secondary: '#0f2035' } },
         }}
       />
+      <Suspense fallback={<PageSkeleton />}>
       <Routes>
         {/* Core Public Pages */}
         <Route path="/" element={<LandingPage />} />
@@ -116,6 +119,7 @@ export default function App() {
         <Route path="/llm" element={<LLMInfoPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </Suspense>
     </BrowserRouter>
   )
 }

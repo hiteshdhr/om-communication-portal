@@ -37,6 +37,8 @@ export default function SecondaryFeature() {
             <img
               src={images.services.cctv.technician2}
               alt="Certified security technicians performing professional CCTV installation and alignment"
+              loading="lazy"
+              decoding="async"
               style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%', display: 'block' }}
             />
             <div style={{

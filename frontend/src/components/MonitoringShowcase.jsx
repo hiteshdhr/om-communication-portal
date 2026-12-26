@@ -71,6 +71,8 @@ export default function MonitoringShowcase() {
                 <img
                   src={feed.img}
                   alt={feed.label}
+                  loading="lazy"
+                  decoding="async"
                   style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: feed.pos }}
                 />
                 <div style={{ position: 'absolute', top: 10, left: 10, background: 'rgba(0,0,0,0.7)', padding: '3px 8px', borderRadius: 4, color: '#FFF', fontSize: '0.72rem', fontWeight: 600 }}>

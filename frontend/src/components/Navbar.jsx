@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, ChevronDown, Phone, Camera, PhoneCall, DoorOpen, Fingerprint, Wrench, Network, Shield, ArrowRight, Sun, Moon } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
-import logo from '../assets/ocw-logo.png'
+import logo from '../assets/ocw-logo.webp'
 import { useTheme } from '../utils/theme.jsx'
 
 // ─── Navigation Data ─────────────────────────────────────────────────────────

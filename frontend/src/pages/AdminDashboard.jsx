@@ -11,7 +11,7 @@ import {
   Shield, Key, Eye, EyeOff, ChevronRight, UserCircle, Search, Filter, Edit3
 } from 'lucide-react'
 import api from '../api'
-import logo from '../assets/ocw-logo.png'
+import logo from '../assets/ocw-logo.webp'
 import { useTheme } from '../utils/theme.jsx'
 import CreateDocumentModal from '../components/CreateDocumentModal'
 

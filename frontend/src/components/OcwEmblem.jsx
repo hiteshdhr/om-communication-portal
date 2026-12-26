@@ -1,4 +1,4 @@
-import ocwLogo from '../assets/ocw-logo.png'
+import ocwLogo from '../assets/ocw-logo.webp'
 
 /**
  * OcwEmblem — Official OCW brand logo asset.

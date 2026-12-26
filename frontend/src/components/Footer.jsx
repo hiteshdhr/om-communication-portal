@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Phone, MapPin, Shield, ArrowRight } from 'lucide-react'
-import logo from '../assets/ocw-logo.png'
+import logo from '../assets/ocw-logo.webp'
 import StickyMobileBar from './StickyMobileBar'
 import { SERVICE_AREAS } from '../data/serviceAreas'
 
@@ -26,6 +26,10 @@ export default function Footer() {
               <img
                 src={logo}
                 alt="Om Communication Work"
+                width={36}
+                height={36}
+                loading="lazy"
+                decoding="async"
                 style={{ width: 36, height: 36, objectFit: 'contain' }}
               />
               <div>
