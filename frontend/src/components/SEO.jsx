@@ -5,7 +5,7 @@ export default function SEO({
   description = 'Enterprise-grade security, CCTV surveillance, EPABX telecom, biometric access control, and turnkey infrastructure solutions across Delhi-NCR and India.',
   canonical,
   ogType = 'website',
-  ogImage = '/assets/ocw-logo.png',
+  ogImage = '/og-image.png',
   schema
 }) {
   const siteUrl = window.location.origin
