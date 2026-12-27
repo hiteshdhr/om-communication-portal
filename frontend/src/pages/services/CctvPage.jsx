@@ -183,7 +183,6 @@ export default function CctvPage() {
       ]}
       ctaHeadline="Need Professional CCTV Installation or Upgrades?"
       ctaSub="Our certified surveillance engineers will survey your premises in Delhi-NCR, assess optical coverage requirements, and deliver a detailed, transparent proposal."
-      ctaText="Plan My CCTV System →"
     />
   )
 }

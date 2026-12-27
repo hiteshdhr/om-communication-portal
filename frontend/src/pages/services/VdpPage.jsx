@@ -183,7 +183,6 @@ export default function VdpPage() {
       ]}
       ctaHeadline="Upgrade Your Entryway with a Video Door Phone"
       ctaSub="Schedule an on-site demonstration and quotation in Delhi, Noida, Gurgaon, or Ghaziabad. Our technicians will inspect your door structure and recommend the ideal VDP system."
-      ctaText="Plan My Access System →"
     />
   )
 }

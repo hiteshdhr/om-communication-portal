@@ -106,7 +106,7 @@ export default function QuoteEstimator() {
     try {
       await api.post('/leads', payload)
       setSubmitted(true)
-      toast.success('Site survey request received! An engineer will contact you.')
+      toast.success('Site visit requested. An engineer will call you to fix a time.')
     } catch (err) {
       toast.error(err.response?.data?.error || 'Submission failed. Please call us directly.')
     } finally {
@@ -555,7 +555,7 @@ export default function QuoteEstimator() {
               disabled={loading || !canProceed()}
               className="btn-primary"
             >
-              {loading ? 'Submitting Requirement...' : <><Send size={15} /> Request Site Survey & Quotation</>}
+              {loading ? 'Submitting Requirement...' : <><Send size={15} /> Book a site visit</>}
             </button>
           )}
         </div>

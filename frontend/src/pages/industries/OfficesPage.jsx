@@ -162,8 +162,8 @@ export default function OfficesPage() {
             Our technical team will visit your office to design a clean, concealed cabling and communication layout.
           </p>
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/quote" className="btn-primary" style={{ padding: '12px 28px' }}>
-              Request Office Site Survey <ChevronRight size={16} />
+            <Link to="/get-help" className="btn-primary" style={{ padding: '12px 28px' }}>
+              Book a site visit <ChevronRight size={16} />
             </Link>
             <a href="tel:+917217715296" className="btn-secondary" style={{ padding: '12px 24px' }}>
               <PhoneCall size={15} /> Call +91 72177 15296

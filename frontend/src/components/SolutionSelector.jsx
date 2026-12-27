@@ -77,10 +77,6 @@ export default function SolutionSelector() {
       <div style={{ maxWidth: 1240, margin: '0 auto', padding: '0 clamp(16px, 4vw, 32px)' }}>
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.55, ease: [0.2, 0.8, 0.2, 1] }}
           style={{ marginBottom: 40 }}
         >
           <div className="eyebrow">Direct Solution Finder</div>
@@ -288,11 +284,11 @@ export default function SolutionSelector() {
                   View System Details <ArrowRight size={15} />
                 </Link>
                 <Link
-                  to="/quote"
+                  to="/get-help"
                   className="btn-secondary"
                   style={{ flex: '1 1 120px' }}
                 >
-                  Get a Quote
+                  Book a site visit
                 </Link>
               </div>
             </motion.div>

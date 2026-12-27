@@ -613,16 +613,17 @@ export default function Navbar() {
             </a>
 
             <Link
-              to="/get-help"
-              className={`nav-cta-service desktop-book${isTransparent ? ' is-transparent' : ''}${location.pathname === '/get-help' ? ' is-active' : ''}`}
-              aria-current={location.pathname === '/get-help' ? 'page' : undefined}
+              to="/complaint"
+              className={`nav-cta-service desktop-book${isTransparent ? ' is-transparent' : ''}${location.pathname === '/complaint' ? ' is-active' : ''}`}
+              aria-current={location.pathname === '/complaint' ? 'page' : undefined}
             >
               <Wrench size={14} style={{ flexShrink: 0 }} />
-              Book Service
+              Report a fault
             </Link>
 
             <Link
-              to="/quote"
+              to="/get-help"
+              aria-current={location.pathname === '/get-help' ? 'page' : undefined}
               className="btn-primary desktop-quote"
               style={{
                 fontSize: '0.875rem',
@@ -635,7 +636,7 @@ export default function Navbar() {
                 } : {}),
               }}
             >
-              Get a Quote
+              Book a site visit
             </Link>
 
             {/* Mobile Call CTA — visible only on mobile (≤860px), hidden on desktop */}
@@ -781,7 +782,7 @@ export default function Navbar() {
                   >
                     <Phone size={15} color="var(--red-primary)" /> Call +91 72177 15296
                   </a>
-                  <Link to="/get-help" style={{
+                  <Link to="/complaint" style={{
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     gap: 8, padding: '10px 16px', borderRadius: 6,
                     border: '1px solid var(--border-red)',
@@ -789,10 +790,10 @@ export default function Navbar() {
                     textDecoration: 'none', color: 'var(--red-primary)',
                     fontWeight: 700, fontSize: '0.9rem',
                   }}>
-                    Book Service
+                    Report a fault
                   </Link>
-                  <Link to="/quote" className="btn-primary" style={{ justifyContent: 'center' }}>
-                    Get a Quotation
+                  <Link to="/get-help" className="btn-primary" style={{ justifyContent: 'center' }}>
+                    Book a site visit
                   </Link>
                 </div>
               </div>

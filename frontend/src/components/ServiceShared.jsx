@@ -87,7 +87,7 @@ function FAQItem({ q, a, index }) {
 }
 
 // ─── Reusable Contextual Service CTA ──────────────────────────────────────────
-export function ServiceCTA({ headline, sub, ctaText = 'Plan My System →', serviceName = 'Security System' }) {
+export function ServiceCTA({ headline, sub, ctaText = 'Book a site visit', serviceName = 'Security System' }) {
   return (
     <section
       aria-label="Service consultation request"
@@ -136,7 +136,7 @@ export function ServiceCTA({ headline, sub, ctaText = 'Plan My System →', serv
 
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link
-              to="/quote"
+              to="/get-help"
               className="btn-primary"
               style={{ fontSize: '0.9375rem', padding: '12px 28px' }}
             >
@@ -284,8 +284,8 @@ export default function ServicePageLayout({
                 {hero.sub}
               </p>
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                <Link to="/quote" className="btn-primary" style={{ fontSize: '0.9375rem', padding: '11px 24px' }}>
-                  {ctaText || 'Request Site Assessment →'}
+                <Link to="/get-help" className="btn-primary" style={{ fontSize: '0.9375rem', padding: '11px 24px' }}>
+                  {ctaText || 'Book a site visit'}
                 </Link>
                 <a href="tel:+917217715296" className="btn-secondary" style={{ fontSize: '0.9375rem', padding: '11px 20px' }}>
                   <Phone size={14} color="var(--red-primary)" /> Call +91 72177 15296

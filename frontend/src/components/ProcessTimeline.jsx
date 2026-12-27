@@ -55,10 +55,6 @@ export default function ProcessTimeline() {
       <div style={{ maxWidth: 1240, margin: '0 auto', padding: '0 clamp(16px, 4vw, 32px)' }}>
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.5 }}
           style={{ marginBottom: 44 }}
         >
           <div className="eyebrow-numbered">03 / HOW WE EXECUTE</div>
@@ -91,10 +87,6 @@ export default function ProcessTimeline() {
           {PROCESS_STEPS.map((step, idx) => (
             <motion.div
               key={step.step}
-              initial={{ opacity: 0, y: 20, scale: 0.98 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, margin: '-30px' }}
-              transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
               whileHover={{ y: -4 }}
               style={{
                 background: 'var(--bg-surface)',

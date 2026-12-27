@@ -47,10 +47,6 @@ export default function TrustMetrics() {
           {METRICS.map((m, i) => (
             <motion.div
               key={m.label}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
               style={{
                 display: 'flex',
                 flexDirection: 'column',

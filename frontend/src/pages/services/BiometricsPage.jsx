@@ -183,7 +183,6 @@ export default function BiometricsPage() {
       ]}
       ctaHeadline="Secure Your Facility with Biometric Access Control"
       ctaSub="Schedule an on-site survey in Delhi-NCR. Our security engineers will inspect your doors, evaluate access control requirements, and provide an all-inclusive technical quotation."
-      ctaText="Plan My Attendance System →"
     />
   )
 }

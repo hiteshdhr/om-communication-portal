@@ -1,10 +1,9 @@
-import { motion } from 'framer-motion'
-import { Link } from 'react-router-dom'
-import { CheckCircle2, ChevronRight, PhoneCall, ShieldCheck, Wrench } from 'lucide-react'
+import { CheckCircle2 } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
-import Breadcrumbs from '../components/Breadcrumbs'
+import PageHeader from '../components/PageHeader'
+import ClosingCTA from '../components/ClosingCTA'
 import { images } from '../assets/imageMap'
 
 const installationStages = [
@@ -34,25 +33,12 @@ export default function InstallationPage() {
       />
       <Navbar />
 
-      {/* ── Page Hero ── */}
-      <section style={{ background: 'var(--bg-surface)', borderBottom: '1px solid var(--border-light)', padding: 'clamp(32px, 5vw, 56px) 0' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 clamp(16px, 4vw, 32px)' }}>
-          <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Installation Standards' }]} />
-          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} style={{ marginTop: 16 }}>
-            <div style={{ color: '#B4233C', fontWeight: 800, fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8 }}>
-              Engineering Standards
-            </div>
-            <h1 style={{ fontSize: 'clamp(2rem, 3.8vw, 3rem)', fontWeight: 900, margin: '0 0 12px', color: 'var(--text-primary)', letterSpacing: '-0.03em', lineHeight: 1.1 }}>
-              Turnkey Installation &amp; Project Execution
-            </h1>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', maxWidth: 720, lineHeight: 1.65, margin: 0 }}>
-              Professional installation is the foundation of system reliability. We follow a strict 6-stage engineering process to ensure maximum uptime, clean cable aesthetics, and zero structural compromises.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '48px clamp(16px, 4vw, 32px) 80px' }}>
+      <div className="inner-page">
+        <PageHeader
+          crumbs={[{ label: "Installation Standards" }]}
+          title="Turnkey Installation & Project Execution"
+          lede="Professional installation is the foundation of system reliability. We follow a strict 6-stage engineering process to ensure maximum uptime, clean cable aesthetics, and zero structural compromises."
+        />
 
         {/* Hero Visual */}
         <div style={{
@@ -93,11 +79,8 @@ export default function InstallationPage() {
         {/* 6 Stages Grid */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 24, marginBottom: 48 }}>
           {installationStages.map(st => (
-            <motion.div
+            <div
               key={st.num}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
               style={{
                 background: 'var(--bg-card)',
                 borderRadius: 14,
@@ -115,7 +98,7 @@ export default function InstallationPage() {
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', lineHeight: 1.65, margin: 0 }}>
                 {st.desc}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
 
@@ -145,29 +128,10 @@ export default function InstallationPage() {
           </div>
         </div>
 
-        {/* CTA */}
-        <div style={{
-          background: 'var(--bg-blush)',
-          border: '1px solid var(--border-red)',
-          borderRadius: 14,
-          padding: 40,
-          textAlign: 'center'
-        }}>
-          <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: 10 }}>
-            Schedule an Installation Site Assessment
-          </h3>
-          <p style={{ color: 'var(--text-secondary)', maxWidth: 540, margin: '0 auto 24px', fontSize: '0.95rem', lineHeight: 1.6 }}>
-            Book a site survey with our engineers to evaluate conduit pathways and power requirements for your property.
-          </p>
-          <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/quote" className="btn-primary" style={{ padding: '12px 28px' }}>
-              Book a Site Survey <ChevronRight size={16} />
-            </Link>
-            <a href="tel:+917217715296" className="btn-secondary" style={{ padding: '12px 24px' }}>
-              <PhoneCall size={15} /> Call +91 72177 15296
-            </a>
-          </div>
-        </div>
+        <ClosingCTA
+          title="Planning an installation?"
+          text="Our engineers will visit to check conduit routes and power requirements for your property."
+        />
       </div>
 
       <Footer />

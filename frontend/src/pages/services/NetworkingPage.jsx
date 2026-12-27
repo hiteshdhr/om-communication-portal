@@ -183,7 +183,6 @@ export default function NetworkingPage() {
       ]}
       ctaHeadline="Plan Your Structured Cabling or Network Setup"
       ctaSub="Schedule a technical site survey with our network engineers in Delhi-NCR. We will assess your node count, design optimal conduit routes, and provide a clear, itemized proposal."
-      ctaText="Plan My Network →"
     />
   )
 }

@@ -1,10 +1,9 @@
-import { motion } from 'framer-motion'
-import { Link } from 'react-router-dom'
-import { Building2, Factory, Home, ShoppingBag, CheckCircle2, ChevronRight, PhoneCall, ShieldCheck } from 'lucide-react'
+import { Building2, Factory, Home, ShoppingBag, CheckCircle2 } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
-import Breadcrumbs from '../components/Breadcrumbs'
+import PageHeader from '../components/PageHeader'
+import ClosingCTA from '../components/ClosingCTA'
 import { images } from '../assets/imageMap'
 
 const projects = [
@@ -88,25 +87,12 @@ export default function ProjectsPage() {
       />
       <Navbar />
 
-      {/* ── Page Hero ── */}
-      <section style={{ background: 'var(--bg-surface)', borderBottom: '1px solid var(--border-light)', padding: 'clamp(32px, 5vw, 56px) 0' }}>
-        <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 clamp(16px, 4vw, 32px)' }}>
-          <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Projects' }]} />
-          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} style={{ marginTop: 16 }}>
-            <div style={{ color: 'var(--red-primary)', fontWeight: 800, fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8 }}>
-              Proven Execution Track Record
-            </div>
-            <h1 style={{ fontSize: 'clamp(2rem, 3.8vw, 3rem)', fontWeight: 900, margin: '0 0 12px', color: 'var(--text-primary)', letterSpacing: '-0.03em', lineHeight: 1.1 }}>
-              Featured Deployments &amp; Field Case Studies
-            </h1>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', maxWidth: 720, lineHeight: 1.65, margin: 0 }}>
-              Verified on-site engineering projects demonstrating how OM Communication delivers turnkey surveillance, intercom overhauls, biometric access, and structured cabling across Delhi-NCR.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      <div style={{ maxWidth: 1280, margin: '0 auto', padding: '48px clamp(16px, 4vw, 32px) 80px' }}>
+      <div className="inner-page">
+        <PageHeader
+          crumbs={[{ label: "Projects" }]}
+          title="Featured Deployments & Field Case Studies"
+          lede="Verified on-site engineering projects demonstrating how OM Communication delivers turnkey surveillance, intercom overhauls, biometric access, and structured cabling across Delhi-NCR."
+        />
 
         {/* Turnkey Project Team Primary Showcase */}
         <div style={{
@@ -141,9 +127,6 @@ export default function ProjectsPage() {
             gap: 16
           }}>
             <div>
-              <div style={{ color: '#E04864', fontWeight: 700, fontSize: '0.78rem', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 4 }}>
-                Turnkey Engineering Standards
-              </div>
               <div style={{ color: '#FFFFFF', fontWeight: 800, fontSize: '1.3rem' }}>
                 End-to-End Survey, System Design, Conduit Installation, Commissioning & Handover
               </div>
@@ -166,12 +149,8 @@ export default function ProjectsPage() {
         {/* Project Cards */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 32, marginBottom: 60 }}>
           {projects.map((p, idx) => (
-            <motion.div
+            <div
               key={p.title}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.06 }}
               style={{
                 background: 'var(--bg-card)',
                 borderRadius: 14,
@@ -265,33 +244,14 @@ export default function ProjectsPage() {
                   <CheckCircle2 size={16} color="#059669" /> {p.outcome}
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
-        {/* CTA */}
-        <div style={{
-          background: 'var(--bg-blush)',
-          border: '1px solid var(--border-red)',
-          borderRadius: 14,
-          padding: 40,
-          textAlign: 'center'
-        }}>
-          <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: 10, letterSpacing: '-0.01em' }}>
-            Have a Similar Infrastructure Requirement?
-          </h3>
-          <p style={{ color: 'var(--text-secondary)', maxWidth: 560, margin: '0 auto 24px', fontSize: '0.95rem', lineHeight: 1.6 }}>
-            Our engineering team will assess your site layout, identify conduit pathways, and prepare an engineered proposal with verified pricing.
-          </p>
-          <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/quote" className="btn-primary" style={{ padding: '12px 28px' }}>
-              Book On-Site Project Survey <ChevronRight size={16} />
-            </Link>
-            <a href="tel:+917217715296" className="btn-secondary" style={{ padding: '12px 24px' }}>
-              <PhoneCall size={15} /> Call +91 72177 15296
-            </a>
-          </div>
-        </div>
+        <ClosingCTA
+          title="Have a similar requirement?"
+          text="Our engineers will look at your site layout and cable routes, then send a proposal with clear pricing."
+        />
       </div>
 
       <Footer />

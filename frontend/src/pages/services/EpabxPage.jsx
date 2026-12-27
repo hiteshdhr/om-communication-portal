@@ -183,7 +183,6 @@ export default function EpabxPage() {
       ]}
       ctaHeadline="Need EPABX or Intercom Installation in Delhi-NCR?"
       ctaSub="Schedule a technical site consultation with our telecommunication engineers to evaluate extension capacity, cable routes, and get a complete turnkey proposal."
-      ctaText="Plan My Office Communication →"
     />
   )
 }

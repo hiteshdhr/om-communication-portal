@@ -86,7 +86,7 @@ export default function CityPage() {
         </p>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', margin: '24px 0 56px' }}>
           <Link to="/get-help" className="btn-primary" style={{ padding: '12px 24px' }}>
-            Get Instant Callback <ChevronRight size={16} />
+            Book a site visit <ChevronRight size={16} />
           </Link>
           <a href="tel:+917217715296" className="btn-secondary" style={{ padding: '12px 22px' }}>
             <PhoneCall size={15} /> Call +91 72177 15296
@@ -163,7 +163,7 @@ export default function CityPage() {
             Tell us your site type and requirement. Our team will call you back.
           </p>
           <Link to="/get-help" className="btn-primary" style={{ padding: '12px 28px' }}>
-            Get Instant Callback <ChevronRight size={16} />
+            Book a site visit <ChevronRight size={16} />
           </Link>
         </div>
       </div>

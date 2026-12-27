@@ -29,10 +29,6 @@ export default function ServiceShowcase({ image, imageAlt, eyebrow, heading, bod
     >
       {/* Image Panel */}
       <motion.div
-        initial={{ opacity: 0, x: reverse ? 30 : -30 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, margin: '-80px' }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         className="img-hover-zoom"
         style={{
           position: 'relative',
@@ -59,10 +55,6 @@ export default function ServiceShowcase({ image, imageAlt, eyebrow, heading, bod
 
       {/* Content Panel */}
       <motion.div
-        initial={{ opacity: 0, x: reverse ? -20 : 20 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, margin: '-80px' }}
-        transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         style={{
           background: 'linear-gradient(135deg, rgba(7,18,40,0.98) 0%, rgba(4,12,26,0.99) 100%)',
           padding: 'clamp(40px, 6vw, 64px)',

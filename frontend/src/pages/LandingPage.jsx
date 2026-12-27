@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, AnimatePresence, useScroll, useTransform, useInView } from 'framer-motion'
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import { ChevronRight, Phone, MessageCircle } from 'lucide-react'
 
 import Navbar from '../components/Navbar'
@@ -13,7 +13,6 @@ import RealProjectsSection from '../components/RealProjectsSection'
 import ProcessTimeline from '../components/ProcessTimeline'
 import StickyMobileBar from '../components/StickyMobileBar'
 import { images } from '../assets/imageMap'
-import { EASE_STANDARD } from '../utils/motion'
 
 // ─── Data: Editorial Problem → Solution ───────────────────────────────────────
 const EDITORIAL_STORIES = [
@@ -74,17 +73,9 @@ const EDITORIAL_STORIES = [
   },
 ]
 
-// Single Story Item with Viewport Reveal
 function StoryItem({ story, idx, prefersReducedMotion }) {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-60px' })
-
   return (
-    <motion.div
-      ref={ref}
-      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-      transition={{ duration: prefersReducedMotion ? 0.15 : 0.5, delay: prefersReducedMotion ? 0 : 0.1 }}
+    <div
       style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
@@ -108,10 +99,7 @@ function StoryItem({ story, idx, prefersReducedMotion }) {
         }}
         className="story-image-box"
       >
-        <motion.img
-          initial={prefersReducedMotion ? {} : { scale: 1.03 }}
-          animate={isInView ? { scale: 1 } : { scale: 1.03 }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
+        <img
           src={story.image}
           alt={story.alt}
           loading="lazy"
@@ -185,7 +173,7 @@ function StoryItem({ story, idx, prefersReducedMotion }) {
           {story.cta}
         </Link>
       </div>
-    </motion.div>
+    </div>
   )
 }
 
@@ -221,13 +209,7 @@ function EditorialProblemStories() {
       <div style={{ maxWidth: 1240, margin: '0 auto', padding: '0 clamp(16px, 4vw, 32px)', position: 'relative' }}>
         
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.55, ease: [0.2, 0.8, 0.2, 1] }}
-          style={{ marginBottom: 48 }}
-        >
+        <div style={{ marginBottom: 48 }}>
           <div className="eyebrow">The Challenges We Solve</div>
           <h2
             id="stories-heading"
@@ -245,7 +227,7 @@ function EditorialProblemStories() {
           <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', margin: 0, maxWidth: 620 }}>
             Real-world security and telecommunication challenges solved with site-engineered hardware and clean installation.
           </p>
-        </motion.div>
+        </div>
 
         {/* Vertical Timeline Progress Bar Container */}
         <div style={{ position: 'relative' }}>
@@ -301,18 +283,6 @@ function EditorialProblemStories() {
 
 // ─── Component: AMC Section (Editorial 2-Column Split) ────────────────────────
 function AMCSection() {
-  const sectionRef   = useRef(null)
-  const headerInView = useInView(sectionRef, { once: true, margin: '-60px' })
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    setPrefersReducedMotion(mq.matches)
-    const h = (e) => setPrefersReducedMotion(e.matches)
-    mq.addEventListener('change', h)
-    return () => mq.removeEventListener('change', h)
-  }, [])
-
   const AMC_COVERAGE = [
     {
       service: 'PREVENTIVE AUDIT',
@@ -334,7 +304,6 @@ function AMCSection() {
 
   return (
     <section
-      ref={sectionRef}
       aria-labelledby="amc-heading"
       style={{
         padding: 'clamp(56px, 7vw, 88px) 0',
@@ -352,11 +321,7 @@ function AMCSection() {
         }}>
 
           {/* Left: Editorial header + CTA */}
-          <motion.div
-            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
-            animate={headerInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: prefersReducedMotion ? 0.15 : 0.55, ease: EASE_STANDARD }}
-          >
+          <div>
             <div className="eyebrow">Annual Maintenance Contracts</div>
             <h2
               id="amc-heading"
@@ -381,20 +346,13 @@ function AMCSection() {
             >
               Discuss Maintenance Support →
             </Link>
-          </motion.div>
+          </div>
 
           {/* Right: Coverage rows — thin rule table */}
           <div>
             {AMC_COVERAGE.map((item, i) => (
-              <motion.div
+              <div
                 key={item.service}
-                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 16 }}
-                animate={headerInView ? { opacity: 1, x: 0 } : {}}
-                transition={{
-                  duration: prefersReducedMotion ? 0.15 : 0.45,
-                  delay: prefersReducedMotion ? 0 : 0.1 + i * 0.09,
-                  ease: EASE_STANDARD,
-                }}
                 style={{
                   borderTop: '1px solid var(--border-color)',
                   borderBottom: i === AMC_COVERAGE.length - 1 ? '1px solid var(--border-color)' : 'none',
@@ -418,7 +376,7 @@ function AMCSection() {
                 }}>
                   {item.detail}
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 
@@ -431,17 +389,6 @@ function AMCSection() {
 // ─── Component: FAQ Section ───────────────────────────────────────────────────
 function FAQSection() {
   const [openIdx, setOpenIdx] = useState(null)
-  const sectionRef = useRef(null)
-  const headerInView = useInView(sectionRef, { once: true, margin: '-60px' })
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    setPrefersReducedMotion(mq.matches)
-    const h = (e) => setPrefersReducedMotion(e.matches)
-    mq.addEventListener('change', h)
-    return () => mq.removeEventListener('change', h)
-  }, [])
 
   const FAQS = [
     {
@@ -468,7 +415,6 @@ function FAQSection() {
 
   return (
     <section
-      ref={sectionRef}
       aria-labelledby="faq-heading"
       style={{
         padding: 'clamp(56px, 7vw, 88px) 0',
@@ -479,12 +425,7 @@ function FAQSection() {
     >
       <div style={{ maxWidth: 880, margin: '0 auto', padding: '0 clamp(16px, 4vw, 32px)' }}>
         {/* Section heading */}
-        <motion.div
-          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
-          animate={headerInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: prefersReducedMotion ? 0.15 : 0.55, ease: EASE_STANDARD }}
-          style={{ textAlign: 'center', marginBottom: 40 }}
-        >
+        <div style={{ textAlign: 'center', marginBottom: 40 }}>
           <div className="eyebrow" style={{ justifyContent: 'center' }}>Practical Guidance</div>
           <h2
             id="faq-heading"
@@ -499,22 +440,14 @@ function FAQSection() {
           >
             Frequently Asked Questions
           </h2>
-        </motion.div>
+        </div>
 
-        {/* FAQ items — staggered */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {FAQS.map((faq, idx) => {
             const isOpen = openIdx === idx
             return (
-              <motion.div
+              <div
                 key={idx}
-                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
-                animate={headerInView ? { opacity: 1, y: 0 } : {}}
-                transition={{
-                  duration: prefersReducedMotion ? 0.12 : 0.45,
-                  delay: prefersReducedMotion ? 0 : 0.1 + idx * 0.065,
-                  ease: EASE_STANDARD,
-                }}
                 style={{
                   border: '1px solid var(--border-light)',
                   borderRadius: 8,
@@ -575,7 +508,7 @@ function FAQSection() {
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </motion.div>
+              </div>
             )
           })}
         </div>
@@ -586,12 +519,8 @@ function FAQSection() {
 
 // ─── Component: Final CTA ─────────────────────────────────────────────────────
 function FinalCTA() {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-60px' })
-
   return (
     <section
-      ref={ref}
       aria-labelledby="cta-heading"
       style={{
         padding: 'clamp(56px, 7vw, 96px) 0',
@@ -599,10 +528,7 @@ function FinalCTA() {
       }}
     >
       <div style={{ maxWidth: 960, margin: '0 auto', padding: '0 clamp(16px, 4vw, 32px)' }}>
-        <motion.div
-          initial={{ opacity: 0, y: 24, scale: 0.99 }}
-          animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
-          transition={{ duration: 0.6, ease: EASE_STANDARD }}
+        <div
           style={{
             background: 'var(--bg-card)',
             border: '1px solid rgba(180, 35, 60, 0.22)',
@@ -641,13 +567,13 @@ function FinalCTA() {
 
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link to="/quote" className="btn-primary" style={{ fontSize: '0.9375rem', padding: '12px 28px' }}>
-              Request Site Assessment →
+              Book a site visit
             </Link>
             <a href="tel:+917217715296" className="btn-secondary" style={{ fontSize: '0.9375rem', padding: '12px 24px' }}>
               <Phone size={14} color="#B4233C" /> Call +91 72177 15296
             </a>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

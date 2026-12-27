@@ -1,8 +1,25 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight, Shield, CheckCircle2, MapPin, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowRight, Shield, CheckCircle2, MapPin, ChevronLeft, ChevronRight, Phone } from 'lucide-react'
 import { images } from '../assets/imageMap'
+
+const HERO_GHOST_CTA = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: 6,
+  padding: '10px 20px',
+  borderRadius: 8,
+  border: '1px solid rgba(255,255,255,0.35)',
+  background: 'rgba(255,255,255,0.10)',
+  backdropFilter: 'blur(8px)',
+  color: '#FFFFFF',
+  fontWeight: 700,
+  fontSize: '0.9rem',
+  textDecoration: 'none',
+  transition: 'background 0.2s ease, border-color 0.2s ease',
+  minHeight: 42,
+}
 
 const SLIDES = [
   {
@@ -14,7 +31,7 @@ const SLIDES = [
     imageAlt: 'Corporate security control room and CCTV monitoring installation by Om Communication Work',
     imageLabel: 'Integrated Control Room Installation',
     primaryCta: { label: 'Explore Solutions', path: '/services' },
-    secondaryCta: { label: 'Talk to an Expert →', path: '/quote' },
+    secondaryCta: { label: 'Call +91 72177 15296', tel: 'tel:+917217715296' },
     badges: ['Turnkey Project Execution', 'Delhi-NCR Field Teams', 'Preventive Maintenance Support'],
   },
   {
@@ -26,7 +43,7 @@ const SLIDES = [
     imageAlt: 'EPABX office telephone console and intercom network installation',
     imageLabel: 'EPABX & Office Intercom Infrastructure',
     primaryCta: { label: 'View EPABX Solutions', path: '/services/epabx' },
-    secondaryCta: { label: 'Request Site Survey →', path: '/quote' },
+    secondaryCta: { label: 'Book a site visit', path: '/get-help' },
     badges: ['Multi-Line PBX Systems', 'Society Riser Cabling', 'Direct Field Installation'],
   },
   {
@@ -38,7 +55,7 @@ const SLIDES = [
     imageAlt: 'Security system maintenance technician inspecting server rack during preventive AMC visit',
     imageLabel: 'Preventive Maintenance & Servicing',
     primaryCta: { label: 'Explore AMC Plans', path: '/services/amc' },
-    secondaryCta: { label: 'Contact Engineering Desk →', path: '/contact' },
+    secondaryCta: { label: 'Report a fault', path: '/complaint' },
     badges: ['Quarterly Servicing Audits', 'Emergency Breakdown Visits', 'Delhi-NCR Support Coverage'],
   },
 ]
@@ -385,27 +402,15 @@ export default function Hero() {
                     <Link to={slide.primaryCta.path} className="btn-primary">
                       {slide.primaryCta.label} <ArrowRight size={16} />
                     </Link>
-                    <Link
-                      to={slide.secondaryCta.path}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 6,
-                        padding: '10px 20px',
-                        borderRadius: 8,
-                        border: '1px solid rgba(255,255,255,0.35)',
-                        background: 'rgba(255,255,255,0.10)',
-                        backdropFilter: 'blur(8px)',
-                        color: '#FFFFFF',
-                        fontWeight: 700,
-                        fontSize: '0.9rem',
-                        textDecoration: 'none',
-                        transition: 'background 0.2s ease, border-color 0.2s ease',
-                        minHeight: 42,
-                      }}
-                    >
-                      {slide.secondaryCta.label}
-                    </Link>
+                    {slide.secondaryCta.tel ? (
+                      <a href={slide.secondaryCta.tel} style={HERO_GHOST_CTA}>
+                        <Phone size={15} aria-hidden="true" /> {slide.secondaryCta.label}
+                      </a>
+                    ) : (
+                      <Link to={slide.secondaryCta.path} style={HERO_GHOST_CTA}>
+                        {slide.secondaryCta.label}
+                      </Link>
+                    )}
                   </div>
 
                   {/* Technical Capability Badges */}

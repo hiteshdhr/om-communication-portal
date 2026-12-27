@@ -1,10 +1,10 @@
-import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { CheckCircle2, ChevronRight, PhoneCall, Building2, Factory, Home, Store, ShieldCheck } from 'lucide-react'
+import { CheckCircle2, ChevronRight, Building2, Factory, Home, Store } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
-import Breadcrumbs from '../components/Breadcrumbs'
+import PageHeader from '../components/PageHeader'
+import ClosingCTA from '../components/ClosingCTA'
 import { images } from '../assets/imageMap'
 
 const bundles = [
@@ -56,25 +56,12 @@ export default function SolutionsPage() {
       />
       <Navbar />
 
-      {/* ── Page Hero ── */}
-      <section style={{ background: 'var(--bg-surface)', borderBottom: '1px solid var(--border-light)', padding: 'clamp(32px, 5vw, 56px) 0' }}>
-        <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 clamp(16px, 4vw, 32px)' }}>
-          <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Solutions' }]} />
-          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} style={{ marginTop: 16 }}>
-            <div style={{ color: 'var(--red-primary)', fontWeight: 800, fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8 }}>
-              Turnkey Integration
-            </div>
-            <h1 style={{ fontSize: 'clamp(2rem, 3.8vw, 3rem)', fontWeight: 900, margin: '0 0 12px', color: 'var(--text-primary)', letterSpacing: '-0.03em', lineHeight: 1.1 }}>
-              Integrated Security &amp; Telecom Solutions
-            </h1>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', maxWidth: 720, lineHeight: 1.65, margin: 0 }}>
-              Consolidate your security, surveillance, telecom, and structured cabling under one engineering partner with end-to-end design, deployment, and ongoing AMC warranty across Delhi-NCR.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      <div style={{ maxWidth: 1280, margin: '0 auto', padding: '48px clamp(16px, 4vw, 32px) 80px' }}>
+      <div className="inner-page">
+        <PageHeader
+          crumbs={[{ label: "Solutions" }]}
+          title="Integrated Security & Telecom Solutions"
+          lede="Consolidate your security, surveillance, telecom, and structured cabling under one engineering partner with end-to-end design, deployment, and ongoing AMC warranty across Delhi-NCR."
+        />
 
         {/* Supporting Solutions Visual Banner */}
         <div style={{
@@ -96,11 +83,8 @@ export default function SolutionsPage() {
         {/* Bundles Grid */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 28, marginBottom: 56 }}>
           {bundles.map(b => (
-            <motion.div
+            <div
               key={b.title}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
               style={{
                 background: 'var(--bg-card)',
                 borderRadius: 14,
@@ -152,13 +136,13 @@ export default function SolutionsPage() {
               </div>
 
               <Link
-                to="/quote"
-                className="btn-primary"
+                to="/get-help"
+                className="btn-secondary"
                 style={{ justifyContent: 'center', width: '100%', padding: '10px 16px' }}
               >
-                Request Solution Proposal <ChevronRight size={14} />
+                Book a site visit <ChevronRight size={14} />
               </Link>
-            </motion.div>
+            </div>
           ))}
         </div>
 
@@ -189,29 +173,10 @@ export default function SolutionsPage() {
           </div>
         </div>
 
-        {/* CTA */}
-        <div style={{
-          background: 'var(--bg-blush)',
-          border: '1px solid var(--border-red)',
-          borderRadius: 14,
-          padding: 40,
-          textAlign: 'center'
-        }}>
-          <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: 10, letterSpacing: '-0.01em' }}>
-            Have an Engineered Requirement for Your Site?
-          </h3>
-          <p style={{ color: 'var(--text-secondary)', maxWidth: 540, margin: '0 auto 24px', fontSize: '0.95rem', lineHeight: 1.6 }}>
-            Book a site survey with our engineers to configure a custom integrated solution package.
-          </p>
-          <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/quote" className="btn-primary" style={{ padding: '12px 28px' }}>
-              Request Solution Site Survey <ChevronRight size={16} />
-            </Link>
-            <a href="tel:+917217715296" className="btn-secondary" style={{ padding: '12px 24px' }}>
-              <PhoneCall size={15} /> Call +91 72177 15296
-            </a>
-          </div>
-        </div>
+        <ClosingCTA
+          title="Have a requirement for your site?"
+          text="Book a site visit and our engineers will put together a package that fits your building."
+        />
       </div>
 
       <Footer />

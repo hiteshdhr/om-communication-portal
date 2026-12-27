@@ -74,10 +74,10 @@ export default function StickyMobileBar() {
         <span>WhatsApp</span>
       </a>
 
-      {/* Get Quote */}
+      {/* Book a site visit */}
       <Link
-        to="/quote"
-        aria-label="Get a quote from Om Communication Work"
+        to="/get-help"
+        aria-label="Book a site visit with Om Communication Work"
         style={{
           flex: 1.4,
           display: 'flex',
@@ -97,7 +97,7 @@ export default function StickyMobileBar() {
         }}
       >
         <ChevronRight size={16} color="#FFFFFF" />
-        <span>Get Quote</span>
+        <span>Book a site visit</span>
       </Link>
     </div>
   )

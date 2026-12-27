@@ -162,8 +162,8 @@ export default function FactoriesPage() {
             Our industrial security engineers will assess cable pathways, power distribution, and blindspot coverage across your plant.
           </p>
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/quote" className="btn-primary" style={{ padding: '12px 28px' }}>
-              Request Plant Site Survey <ChevronRight size={16} />
+            <Link to="/get-help" className="btn-primary" style={{ padding: '12px 28px' }}>
+              Book a site visit <ChevronRight size={16} />
             </Link>
             <a href="tel:+917217715296" className="btn-secondary" style={{ padding: '12px 24px' }}>
               <PhoneCall size={15} /> Call +91 72177 15296

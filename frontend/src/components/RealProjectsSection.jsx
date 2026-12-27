@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useInView } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ArrowRight, MapPin } from 'lucide-react'
 import { images } from '../assets/imageMap'
 
@@ -40,15 +40,8 @@ const REAL_INSTALLATIONS = [
 ]
 
 function ProjectCard({ project, index, prefersReducedMotion }) {
-  const cardRef = useRef(null)
-  const isInView = useInView(cardRef, { once: true, margin: '-40px' })
-
   return (
     <motion.div
-      ref={cardRef}
-      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-      transition={{ duration: prefersReducedMotion ? 0.15 : 0.45, delay: prefersReducedMotion ? 0 : index * 0.1 }}
       whileHover={prefersReducedMotion ? {} : { y: -5 }}
       style={{
         background: 'var(--bg-card)',
@@ -121,8 +114,6 @@ function ProjectCard({ project, index, prefersReducedMotion }) {
 }
 
 export default function RealProjectsSection() {
-  const sectionRef = useRef(null)
-  const headerInView = useInView(sectionRef, { once: true, margin: '-60px' })
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
 
   useEffect(() => {
@@ -132,7 +123,6 @@ export default function RealProjectsSection() {
 
   return (
     <section
-      ref={sectionRef}
       aria-labelledby="projects-showcase-heading"
       style={{
         padding: 'clamp(56px, 7vw, 88px) 0',
@@ -143,11 +133,7 @@ export default function RealProjectsSection() {
     >
       <div style={{ maxWidth: 1240, margin: '0 auto', padding: '0 clamp(16px, 4vw, 32px)' }}>
         
-        {/* Header with entrance animation */}
-        <motion.div
-          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
-          animate={headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-          transition={{ duration: prefersReducedMotion ? 0.15 : 0.5 }}
+        <div
           style={{
             display: 'flex',
             justifyContent: 'space-between',
@@ -184,7 +170,7 @@ export default function RealProjectsSection() {
           >
             View Full Project Gallery <ArrowRight size={14} />
           </Link>
-        </motion.div>
+        </div>
 
         {/* Real Projects Grid */}
         <div style={{

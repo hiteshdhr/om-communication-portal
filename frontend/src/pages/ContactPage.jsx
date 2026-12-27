@@ -1,11 +1,10 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
 import { Phone, MapPin, MessageCircle, Send, CheckCircle2, Clock } from 'lucide-react'
 import toast from 'react-hot-toast'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
-import Breadcrumbs from '../components/Breadcrumbs'
+import PageHeader from '../components/PageHeader'
 import api from '../api'
 
 export default function ContactPage() {
@@ -63,27 +62,14 @@ export default function ContactPage() {
       />
       <Navbar />
 
-      {/* ── Page Hero ── */}
-      <section style={{ background: 'var(--bg-surface)', borderBottom: '1px solid var(--border-light)', padding: 'clamp(32px, 5vw, 56px) 0' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 clamp(16px, 4vw, 32px)' }}>
-          <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Contact & Survey' }]} />
-          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} style={{ marginTop: 16 }}>
-            <div style={{ color: 'var(--red-primary)', fontWeight: 800, fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8 }}>
-              Direct Engineering Contact
-            </div>
-            <h1 style={{ fontSize: 'clamp(2rem, 3.8vw, 3rem)', fontWeight: 900, margin: '0 0 12px', color: 'var(--text-primary)', letterSpacing: '-0.03em', lineHeight: 1.1 }}>
-              Get in Touch &amp; Book a Site Survey
-            </h1>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', maxWidth: 720, lineHeight: 1.65, margin: 0 }}>
-              Speak directly with our technical team to schedule an on-site inspection or request an engineered proposal for your property in Delhi-NCR.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <div className="inner-page">
+        <PageHeader
+          crumbs={[{ label: 'Contact' }]}
+          title="Get in touch or book a site visit"
+          lede="Speak directly with our technical team to schedule an on-site inspection or request an engineered proposal for your property in Delhi-NCR."
+        />
 
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '48px clamp(16px, 4vw, 32px) 80px' }}>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 32, marginBottom: 56 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 32 }}>
           {/* Left Column: Direct Contact Details */}
           <div>
             <div style={{
@@ -200,7 +186,7 @@ export default function ContactPage() {
             ) : (
               <form onSubmit={handleSubmit}>
                 <h2 style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: 6, letterSpacing: '-0.01em' }}>
-                  Request an On-Site Survey
+                  Book a site visit
                 </h2>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginBottom: 24 }}>
                   Fill out the form below and an engineer will schedule a site visit.
@@ -312,7 +298,7 @@ export default function ContactPage() {
                   className="btn-primary"
                   style={{ width: '100%', justifyContent: 'center', padding: '12px' }}
                 >
-                  <Send size={16} /> {loading ? 'Submitting Requirement...' : 'Request On-Site Technical Assessment'}
+                  <Send size={16} /> {loading ? 'Submitting…' : 'Book a site visit'}
                 </button>
               </form>
             )}

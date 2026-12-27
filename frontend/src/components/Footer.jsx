@@ -201,7 +201,7 @@ export default function Footer() {
                     textDecoration: 'none',
                   }}
                 >
-                  Online Complaint Desk <ArrowRight size={12} />
+                  Report a fault <ArrowRight size={12} />
                 </Link>
               </div>
             </div>

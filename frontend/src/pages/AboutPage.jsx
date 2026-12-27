@@ -1,10 +1,9 @@
-import { motion } from 'framer-motion'
-import { Link } from 'react-router-dom'
-import { Shield, Users, CheckCircle2, MapPin, PhoneCall, ArrowRight } from 'lucide-react'
+import { Shield, Users, CheckCircle2 } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
-import Breadcrumbs from '../components/Breadcrumbs'
+import PageHeader from '../components/PageHeader'
+import ClosingCTA from '../components/ClosingCTA'
 import { images } from '../assets/imageMap'
 
 export default function AboutPage() {
@@ -17,27 +16,12 @@ export default function AboutPage() {
       />
       <Navbar />
 
-      <div style={{ maxWidth: 1140, margin: '0 auto', padding: '36px clamp(16px, 4vw, 32px) 80px' }}>
-        <Breadcrumbs items={[{ label: 'About Us' }]} light={true} />
-
-        {/* Hero Section */}
-        <div style={{ marginBottom: 40 }}>
-          <div className="eyebrow">About Om Communication Work</div>
-          <h1 style={{
-            fontFamily: "'Manrope', 'Inter', sans-serif",
-            fontSize: 'clamp(2rem, 4vw, 3.2rem)',
-            fontWeight: 900,
-            letterSpacing: '-0.03em',
-            color: 'var(--text-primary)',
-            margin: '0 0 14px',
-            lineHeight: 1.1,
-          }}>
-            Security &amp; Communication Infrastructure
-          </h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', maxWidth: 720, margin: 0, lineHeight: 1.65 }}>
-            Om Communication Work is a full-lifecycle turnkey engineering provider specializing in on-site security assessment, system design, hardware installation, and long-term AMC maintenance across Delhi-NCR.
-          </p>
-        </div>
+      <div className="inner-page">
+        <PageHeader
+          crumbs={[{ label: 'About Us' }]}
+          title="Security & Communication Infrastructure"
+          lede="Om Communication Work is a full-lifecycle turnkey engineering provider specializing in on-site security assessment, system design, hardware installation, and long-term AMC maintenance across Delhi-NCR."
+        />
 
         {/* Real Consultation Showcase Visual */}
         <div style={{
@@ -72,7 +56,7 @@ export default function AboutPage() {
             color: '#FFFFFF',
           }}>
             <div>
-              <div style={{ color: '#B4233C', fontWeight: 800, fontSize: '0.72rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+              <div style={{ color: 'var(--text-on-dark-sub)', fontWeight: 700, fontSize: '0.8rem' }}>
                 Engineering Focus
               </div>
               <div style={{ fontWeight: 800, fontSize: '1.05rem' }}>
@@ -168,29 +152,10 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* CTA Box */}
-        <div style={{
-          background: 'var(--accent-subtle)',
-          border: '1px solid rgba(180, 35, 60, 0.2)',
-          borderRadius: 12,
-          padding: '32px 28px',
-          textAlign: 'center',
-        }}>
-          <h2 style={{ fontSize: '1.4rem', fontWeight: 900, marginBottom: 8, color: 'var(--text-primary)' }}>
-            Ready to plan your security or telecom installation?
-          </h2>
-          <p style={{ color: 'var(--text-secondary)', maxWidth: 500, margin: '0 auto 20px', fontSize: '0.95rem' }}>
-            Contact our engineering team to schedule a physical site inspection anywhere in Delhi-NCR.
-          </p>
-          <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/quote" className="btn-primary">
-              Request Site Survey <ArrowRight size={15} />
-            </Link>
-            <a href="tel:+917217715296" className="btn-secondary">
-              <PhoneCall size={14} color="#B4233C" /> Call +91 72177 15296
-            </a>
-          </div>
-        </div>
+        <ClosingCTA
+          title="Ready to plan your security or telecom installation?"
+          text="Contact our engineering team to schedule a physical site inspection anywhere in Delhi-NCR."
+        />
       </div>
 
       <Footer />

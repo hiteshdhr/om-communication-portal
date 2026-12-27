@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
+import { MotionConfig } from 'framer-motion'
 import PageSkeleton from './components/PageSkeleton'
 
 // The home page ships in the main bundle; every other page loads on demand.
@@ -55,6 +56,7 @@ function ProtectedRoute({ children }) {
 
 export default function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <BrowserRouter>
       <Toaster
         position="top-center"
@@ -121,5 +123,6 @@ export default function App() {
       </Routes>
       </Suspense>
     </BrowserRouter>
+    </MotionConfig>
   )
 }

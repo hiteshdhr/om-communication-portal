@@ -1,10 +1,10 @@
-import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { Camera, Phone, DoorOpen, Fingerprint, Network, Wrench, ArrowRight, CheckCircle2, ChevronRight } from 'lucide-react'
+import { Camera, Phone, DoorOpen, Fingerprint, Network, Wrench, ArrowRight, CheckCircle2 } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
-import Breadcrumbs from '../components/Breadcrumbs'
+import PageHeader from '../components/PageHeader'
+import ClosingCTA from '../components/ClosingCTA'
 import { images } from '../assets/imageMap'
 
 const services = [
@@ -82,40 +82,18 @@ export default function ServicesOverviewPage() {
       />
       <Navbar />
 
-      {/* ── Page Hero ── */}
-      <section style={{ background: 'var(--bg-surface)', borderBottom: '1px solid var(--border-light)', padding: 'clamp(32px, 5vw, 56px) 0' }}>
-        <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 clamp(16px, 4vw, 32px)' }}>
-          <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Services' }]} />
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            style={{ marginTop: 16 }}
-          >
-            <div style={{ color: 'var(--red-primary)', fontWeight: 800, fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8 }}>
-              Engineered Capabilities
-            </div>
-            <h1 style={{ fontSize: 'clamp(2rem, 3.8vw, 3rem)', fontWeight: 900, margin: '0 0 12px', color: 'var(--text-primary)', letterSpacing: '-0.03em', lineHeight: 1.1 }}>
-              Enterprise Services &amp; Infrastructure Solutions
-            </h1>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', maxWidth: 720, lineHeight: 1.65, margin: 0 }}>
-              OM Communication designs, installs, and maintains mission-critical security and communication infrastructure across residential societies, factories, and corporate offices in Delhi-NCR.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      <div style={{ maxWidth: 1280, margin: '0 auto', padding: '48px clamp(16px, 4vw, 32px) 80px' }}>
+      <div className="inner-page">
+        <PageHeader
+          crumbs={[{ label: "Services" }]}
+          title="Enterprise Services & Infrastructure Solutions"
+          lede="OM Communication designs, installs, and maintains mission-critical security and communication infrastructure across residential societies, factories, and corporate offices in Delhi-NCR."
+        />
 
         {/* Services List */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 28, marginBottom: 56 }}>
           {services.map((s, index) => (
-            <motion.div
+            <div
               key={s.title}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.06 }}
               style={{
                 background: 'var(--bg-card)',
                 border: '1px solid var(--border-color)',
@@ -167,28 +145,14 @@ export default function ServicesOverviewPage() {
                   </div>
                 )}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
-        {/* Bottom CTA */}
-        <div style={{
-          background: 'var(--bg-blush)',
-          border: '1px solid var(--border-red)',
-          borderRadius: 14,
-          padding: 40,
-          textAlign: 'center'
-        }}>
-          <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: 10 }}>
-            Need a Multi-Service Security Solution?
-          </h3>
-          <p style={{ color: 'var(--text-secondary)', maxWidth: 540, margin: '0 auto 24px', fontSize: '0.95rem', lineHeight: 1.6 }}>
-            We bundle CCTV, Intercoms, Access Control, and Structured Cabling into unified turnkey packages with single-vendor accountability.
-          </p>
-          <Link to="/quote" className="btn-primary" style={{ padding: '12px 28px' }}>
-            Request Site Survey / Quote <ChevronRight size={16} />
-          </Link>
-        </div>
+        <ClosingCTA
+          title="Need more than one system?"
+          text="We install CCTV, intercoms, access control and cabling together, so one team is answerable for all of it."
+        />
       </div>
 
       <Footer />

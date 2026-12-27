@@ -86,7 +86,7 @@ const DEFAULT_FAQS = [
   },
   {
     q: 'How can I request a quotation or site survey?',
-    a: 'You can request a site survey directly through our website using the "Get a Quote" button, or call us at +91 72177 15296. Our engineering team will visit your facility, assess requirements, and prepare a detailed technical proposal.',
+    a: 'You can request a site survey directly through our website using the "Book a site visit" button, or call us at +91 72177 15296. Our engineering team will visit your facility, assess requirements, and prepare a detailed technical proposal.',
   },
 ]
 
@@ -105,10 +105,6 @@ export default function FAQSection({ faqs = DEFAULT_FAQS, heading = 'Frequently 
 
           {/* Left: heading */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
             style={{ position: 'sticky', top: 100 }}
           >
             {eyebrow && <div className="eyebrow">{eyebrow}</div>}
@@ -129,10 +125,6 @@ export default function FAQSection({ faqs = DEFAULT_FAQS, heading = 'Frequently 
 
           {/* Right: accordion */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
           >
             {faqs.map((faq, i) => (
               <FAQItem key={i} q={faq.q} a={faq.a} index={i} />

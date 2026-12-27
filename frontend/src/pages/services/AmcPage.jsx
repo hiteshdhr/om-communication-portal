@@ -129,7 +129,7 @@ const faqs = [
   },
   {
     q: 'How do we log a service complaint under an active AMC contract?',
-    a: 'AMC clients can log service requests 24/7 through our Online Complaint Desk portal, by calling our dedicated service desk at +91 72177 15296, or directly via WhatsApp. Every ticket receives an immediate tracking reference and status updates until technician resolution.',
+    a: 'AMC clients can log service requests 24/7 through the "Report a fault" page on this site, by calling our dedicated service desk at +91 72177 15296, or directly via WhatsApp. Every ticket receives an immediate tracking reference and status updates until technician resolution.',
   },
 ]
 

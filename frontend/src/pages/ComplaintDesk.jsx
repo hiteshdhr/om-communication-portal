@@ -303,7 +303,7 @@ function SupportAside() {
         <p className="cd-call-hours">Monday to Saturday, 9:00 AM to 7:30 PM</p>
       </div>
       <p className="cd-aside-foot">
-        Want a new installation instead? <Link to="/get-help">Book a service</Link>
+        Want a new installation instead? <Link to="/get-help">Book a site visit</Link>
       </p>
     </aside>
   )

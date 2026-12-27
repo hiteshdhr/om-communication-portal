@@ -110,7 +110,7 @@ export default function SchoolsPage() {
           </p>
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link to="/get-help" className="btn-primary" style={{ padding: '12px 28px' }}>
-              Get Instant Callback <ChevronRight size={16} />
+              Book a site visit <ChevronRight size={16} />
             </Link>
             <a href="tel:+917217715296" className="btn-secondary" style={{ padding: '12px 24px' }}>
               <PhoneCall size={15} /> Call +91 72177 15296

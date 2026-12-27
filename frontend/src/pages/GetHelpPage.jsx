@@ -204,10 +204,10 @@ function LeadForm({ space, system, req }) {
       <div style={{ padding: '32px 24px', textAlign: 'center' }}>
         <CheckCircle2 size={40} color="var(--red-primary)" style={{ marginBottom: 12 }} />
         <div style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--text-primary)', marginBottom: 8 }}>
-          We'll call you back shortly!
+          Site visit requested
         </div>
         <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-          Our team will contact you on the number you shared during business hours.
+          Our team will call you on the number you shared to fix a time, during business hours.
         </div>
       </div>
     )
@@ -258,7 +258,7 @@ function LeadForm({ space, system, req }) {
       </div>
 
       <button type="submit" className="btn-primary gf-submit" disabled={loading}>
-        {loading ? 'Submitting…' : 'Get Instant Callback'}
+        {loading ? 'Submitting…' : 'Book a site visit'}
         {!loading && <ChevronRight size={16} />}
       </button>
 
@@ -484,7 +484,7 @@ function CtaBanner() {
           <p>Tell us what you need and our team will call you back.</p>
         </div>
         <div className="gf-cta-actions">
-          <a className="btn-primary" href="#gf-form-card">Book a Service <ChevronRight size={16} aria-hidden="true" /></a>
+          <a className="btn-primary" href="#gf-form-card">Book a site visit <ChevronRight size={16} aria-hidden="true" /></a>
           <a className="gf-cta-call" href="tel:+917217715296"><Phone size={16} aria-hidden="true" /> +91 72177 15296</a>
         </div>
       </div>
@@ -540,7 +540,7 @@ export default function GetHelpPage() {
       <div className="gf-page">
         <div className="gf-layout">
           <div style={{ minWidth: 0 }}>
-            <div className="eyebrow gf-eyebrow">Book a Service</div>
+            <div className="eyebrow gf-eyebrow">Book a site visit</div>
             <h1 className="gf-h1">
               CCTV, EPABX &amp; Security System Services in Delhi-NCR
             </h1>
@@ -570,7 +570,7 @@ export default function GetHelpPage() {
           <div className="gf-form-col" id="gf-form-card">
             <div className="gf-form-card">
               <h2 style={{ fontWeight: 800, fontSize: '1.05rem', margin: '0 0 4px' }}>
-                Get Instant Callback
+                Book a site visit
               </h2>
               <div className="gf-form-sub">
                 or call us directly:{' '}

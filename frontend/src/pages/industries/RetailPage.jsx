@@ -162,8 +162,8 @@ export default function RetailPage() {
             Our security technicians will evaluate billing counter angles, aisle sightlines, and remote network setup.
           </p>
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/quote" className="btn-primary" style={{ padding: '12px 28px' }}>
-              Request Store Site Survey <ChevronRight size={16} />
+            <Link to="/get-help" className="btn-primary" style={{ padding: '12px 28px' }}>
+              Book a site visit <ChevronRight size={16} />
             </Link>
             <a href="tel:+917217715296" className="btn-secondary" style={{ padding: '12px 24px' }}>
               <PhoneCall size={15} /> Call +91 72177 15296
