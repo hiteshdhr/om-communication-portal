@@ -165,7 +165,7 @@ export default function AmcPage() {
       }}
       benefits={benefits}
       capabilities={capabilities}
-      process={process}
+      customProcess={process}
       considerations={considerations}
       applications={applications}
       faqs={faqs}

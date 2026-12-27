@@ -50,34 +50,6 @@ const capabilities = [
   'Annual Maintenance Contracts (AMC), Sensor Calibration & Access Software Support',
 ]
 
-const process = [
-  {
-    step: '01',
-    title: 'Door Structure & Egress Assessment',
-    desc: 'We inspect door frame materials (frameless glass, aluminum, wood, fire-rated steel), pedestrian traffic volume, and emergency exit routes.',
-  },
-  {
-    step: '02',
-    title: 'Access Controller & Lock Specification',
-    desc: 'We select matching electromagnetic locks, U-brackets/L-brackets for glass doors, biometric reader specifications, and power supply sizing.',
-  },
-  {
-    step: '03',
-    title: 'Concealed Cabling & Conduit Installation',
-    desc: 'CAT6 network cables and multi-core access control power lines are run through concealed conduit from door frames to controller panels.',
-  },
-  {
-    step: '04',
-    title: 'Hardware Mounting & Lock Calibration',
-    desc: 'Biometric terminals, EM locks, exit switches, and power supplies with battery backup are mounted and calibrated with millimeter precision.',
-  },
-  {
-    step: '05',
-    title: 'Software Setup, Enrollment & Handover',
-    desc: 'We install the attendance software, configure shift timings, enroll initial employee biometrics, test emergency door release, and train HR staff.',
-  },
-]
-
 const considerations = [
   {
     title: 'Door Type & Bracket Hardware',
@@ -165,7 +137,6 @@ export default function BiometricsPage() {
       }}
       benefits={benefits}
       capabilities={capabilities}
-      process={process}
       considerations={considerations}
       maintenanceInfo={{
         title: 'Access Control & Biometrics AMC Plans',

@@ -90,8 +90,8 @@ export default function ProjectsPage() {
       <div className="inner-page">
         <PageHeader
           crumbs={[{ label: "Projects" }]}
-          title="Featured Deployments & Field Case Studies"
-          lede="Verified on-site engineering projects demonstrating how OM Communication delivers turnkey surveillance, intercom overhauls, biometric access, and structured cabling across Delhi-NCR."
+          title="Recent installations across Delhi-NCR"
+          lede="A selection of real jobs: what the site needed, what we installed, and how it turned out."
         />
 
         {/* Turnkey Project Team Primary Showcase */}

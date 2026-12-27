@@ -195,9 +195,9 @@ export default function Footer() {
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 4,
-                    fontSize: '0.78rem',
+                    fontSize: '0.85rem',
                     fontWeight: 700,
-                    color: '#B4233C',
+                    color: '#F4A3B0',
                     textDecoration: 'none',
                   }}
                 >

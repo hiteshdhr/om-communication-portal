@@ -50,34 +50,6 @@ const capabilities = [
   'Preventive Maintenance, Lens Calibration & Camera Realignment Services',
 ]
 
-const process = [
-  {
-    step: '01',
-    title: 'Site Survey & Lighting Assessment',
-    desc: 'Our engineers inspect your facility layout, light levels, entrance points, perimeter perimeters, and identify optical focal angles.',
-  },
-  {
-    step: '02',
-    title: 'System Architecture & Storage Design',
-    desc: 'We map camera positions, calculate bitrate requirements, size hard drive storage for required retention days, and plan cable pathways.',
-  },
-  {
-    step: '03',
-    title: 'Structured Cabling & Conduit Laying',
-    desc: 'CAT6 copper or coaxial cabling is pulled through heavy-duty conduit, safely separated from high-voltage electrical lines.',
-  },
-  {
-    step: '04',
-    title: 'Mounting, NVR Config & Network Setup',
-    desc: 'Cameras are securely fastened, aligned, focused, assigned static IPs, connected to the NVR, and paired with mobile client software.',
-  },
-  {
-    step: '05',
-    title: 'Field Verification, Handover & AMC',
-    desc: 'We verify day/night clarity across all channels, conduct user training for footage retrieval, and initiate ongoing maintenance contracts.',
-  },
-]
-
 const considerations = [
   {
     title: 'Resolution vs. Storage Retention',
@@ -165,7 +137,6 @@ export default function CctvPage() {
       }}
       benefits={benefits}
       capabilities={capabilities}
-      process={process}
       considerations={considerations}
       maintenanceInfo={{
         title: 'CCTV Maintenance & Preventive Health Checks',

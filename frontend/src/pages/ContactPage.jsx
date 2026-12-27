@@ -7,6 +7,9 @@ import SEO from '../components/SEO'
 import PageHeader from '../components/PageHeader'
 import api from '../api'
 
+const WHATSAPP_URL = 'https://wa.me/917217715296?text=Hello%20OM%20Communication,%20I%20would%20like%20to%20book%20a%20site%20visit.'
+const MAP_URL = 'https://www.google.com/maps/search/?api=1&query=1%2F4007%20Ram%20Nagar%20Shahdara%20Delhi%20110032'
+
 export default function ContactPage() {
   const [form, setForm] = useState({
     clientName: '',
@@ -39,7 +42,7 @@ export default function ContactPage() {
     try {
       await api.post('/leads', form)
       setSubmitted(true)
-      toast.success('Inquiry received! Our team will contact you shortly.')
+      toast.success('Site visit requested. An engineer will call you to fix a time.')
     } catch (err) {
       toast.error(err.response?.data?.error || 'Submission failed. Please call us directly.')
     } finally {
@@ -69,95 +72,42 @@ export default function ContactPage() {
           lede="Speak directly with our technical team to schedule an on-site inspection or request an engineered proposal for your property in Delhi-NCR."
         />
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 32 }}>
-          {/* Left Column: Direct Contact Details */}
-          <div>
-            <div style={{
-              background: 'var(--bg-card)',
-              borderRadius: 14,
-              border: '1px solid var(--border-color)',
-              boxShadow: '0 4px 16px rgba(0,0,0,0.03)',
-              padding: 32,
-              marginBottom: 24
-            }}>
-              <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: 20, letterSpacing: '-0.01em' }}>
-                Direct Communication Channels
-              </h2>
+        <div className="ct-grid">
+          <aside className="ct-side" aria-label="Phone, WhatsApp and office address">
+            <a href="tel:+917217715296" className="ct-channel ct-channel--phone">
+              <span className="ct-icon"><Phone size={20} aria-hidden="true" /></span>
+              <span>
+                <span className="ct-label">Call us</span>
+                <span className="ct-value">+91 72177 15296</span>
+              </span>
+            </a>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="ct-channel ct-channel--wa">
+              <span className="ct-icon"><MessageCircle size={20} aria-hidden="true" /></span>
+              <span>
+                <span className="ct-label">Message on WhatsApp</span>
+                <span className="ct-value">+91 72177 15296</span>
+              </span>
+            </a>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                <a
-                  href="tel:+917217715296"
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 14,
-                    padding: '16px',
-                    borderRadius: 10,
-                    background: 'var(--bg-blush)',
-                    border: '1px solid var(--border-red)',
-                    color: 'var(--text-primary)',
-                    textDecoration: 'none',
-                    transition: 'transform 0.2s'
-                  }}
-                >
-                  <div style={{ width: 44, height: 44, borderRadius: 8, background: 'var(--red-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <Phone size={20} color="#FFFFFF" />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--red-primary)', fontWeight: 700, textTransform: 'uppercase' }}>Direct Phone / Dispatch</div>
-                    <div style={{ fontSize: '1.15rem', fontWeight: 800 }}>+91 72177 15296</div>
-                  </div>
-                </a>
-
-                <a
-                  href="https://wa.me/917217715296?text=Hello%20OM%20Communication,%20I%20would%20like%20to%20inquire%20about%20a%20site%20survey%20for%20our%20facility."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 14,
-                    padding: '16px',
-                    borderRadius: 10,
-                    background: 'var(--bg-card)',
-                    border: '1px solid var(--border-color)',
-                    color: 'var(--text-primary)',
-                    textDecoration: 'none',
-                    transition: 'transform 0.2s'
-                  }}
-                >
-                  <div style={{ width: 44, height: 44, borderRadius: 8, background: '#16A34A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <MessageCircle size={22} color="#FFFFFF" />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '0.75rem', color: '#16A34A', fontWeight: 700, textTransform: 'uppercase' }}>WhatsApp Direct</div>
-                    <div style={{ fontSize: '1.05rem', fontWeight: 800 }}>Chat on WhatsApp</div>
-                  </div>
-                </a>
+            <section className="ct-office" aria-labelledby="ct-office-title">
+              <a href={MAP_URL} target="_blank" rel="noopener noreferrer" className="ct-map" aria-label="Open our office location in Google Maps">
+                <MapPin size={28} aria-hidden="true" />
+                <span>Open in Google Maps</span>
+              </a>
+              <div className="ct-office-body">
+                <h2 id="ct-office-title" className="ct-h2">Our office</h2>
+                <address className="ct-address">
+                  Om Communication Work<br />
+                  1/4007, Ram Nagar, Shahdara<br />
+                  Delhi 110032
+                </address>
+                <h3 className="ct-h3"><Clock size={15} aria-hidden="true" /> Working hours</h3>
+                <p className="ct-text">Monday to Saturday, 9:00 AM to 7:30 PM. Sites on an AMC get emergency support outside these hours.</p>
+                <h3 className="ct-h3">Areas we cover</h3>
+                <p className="ct-text">Delhi, Noida, Greater Noida, Ghaziabad (Indirapuram, Vaishali, Vasundhara), Gurugram and Faridabad.</p>
               </div>
-            </div>
-
-            <div style={{
-              background: 'var(--bg-surface)',
-              borderRadius: 14,
-              border: '1px solid var(--border-light)',
-              padding: 28
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12, color: 'var(--red-primary)', fontWeight: 700, fontSize: '0.9rem' }}>
-                <MapPin size={18} /> Service Locations & Coverage
-              </div>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', lineHeight: 1.6, marginBottom: 16 }}>
-                <strong>Primary Operations Hub:</strong> Delhi, Noida, Greater Noida, Ghaziabad (Indirapuram, Vaishali, Vasundhara), Gurugram, and Faridabad.
-              </p>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8, color: 'var(--text-primary)', fontWeight: 700, fontSize: '0.88rem' }}>
-                <Clock size={16} color="var(--red-primary)" /> Working Hours
-              </div>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', lineHeight: 1.6, margin: 0 }}>
-                Monday – Saturday: 9:00 AM – 7:30 PM<br />
-                Emergency AMC support available for contracted sites.
-              </p>
-            </div>
-          </div>
+            </section>
+          </aside>
 
           {/* Right Column: Contact / Site Survey Form */}
           <div style={{
@@ -172,15 +122,15 @@ export default function ContactPage() {
                 <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'rgba(22, 163, 74, 0.1)', border: '2px solid #16A34A', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
                   <CheckCircle2 size={32} color="#16A34A" />
                 </div>
-                <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: 10 }}>Inquiry Submitted!</h3>
+                <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: 10 }}>Site visit requested</h3>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: 24 }}>
-                  Thank you, <strong>{form.clientName}</strong>. Our engineering team will review your requirement and reach out to you within 24 hours.
+                  Thank you, <strong>{form.clientName}</strong>. An engineer will call you within one working day to fix a time for the visit.
                 </p>
                 <button
                   onClick={() => setSubmitted(false)}
                   className="btn-secondary"
                 >
-                  Submit Another Inquiry
+                  Book another visit
                 </button>
               </div>
             ) : (

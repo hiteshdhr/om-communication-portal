@@ -50,34 +50,6 @@ const capabilities = [
   'Annual Maintenance Contracts (AMC), Port Audits & Network Expansion Support',
 ]
 
-const process = [
-  {
-    step: '01',
-    title: 'Floor Plan & Bandwidth Assessment',
-    desc: 'We survey room layouts, count required data/voice drops, locate server rack locations, and identify shortest optimal cable pathways.',
-  },
-  {
-    step: '02',
-    title: 'Network Topology & Rack Design',
-    desc: 'We design the structured layout including patch panel port allocation, switch bandwidth capacity, cable trays, and conduit raceways.',
-  },
-  {
-    step: '03',
-    title: 'Conduit & Cable Tray Laying',
-    desc: 'Heavy-duty PVC or GI conduit and ceiling cable trays are installed, maintaining strict physical separation from electrical wiring.',
-  },
-  {
-    step: '04',
-    title: 'Cable Pulling, Termination & Dressing',
-    desc: 'CAT6 cables are pulled without stretching, terminated cleanly onto patch panels and I/O keystone jacks, and neatly dressed inside server racks.',
-  },
-  {
-    step: '05',
-    title: 'Certification Testing & Handover',
-    desc: 'Every single port is tested for continuity, speed, and cross-talk; ports are labeled, and complete network schematic documentation is delivered.',
-  },
-]
-
 const considerations = [
   {
     title: 'Separation from Electrical Lines',
@@ -165,7 +137,6 @@ export default function NetworkingPage() {
       }}
       benefits={benefits}
       capabilities={capabilities}
-      process={process}
       considerations={considerations}
       maintenanceInfo={{
         title: 'Networking & Structured Cabling AMC Support',

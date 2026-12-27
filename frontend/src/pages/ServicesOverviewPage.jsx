@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Camera, Phone, DoorOpen, Fingerprint, Network, Wrench, ArrowRight, CheckCircle2 } from 'lucide-react'
+import { Camera, Phone, DoorOpen, Fingerprint, Network, Wrench, CheckCircle2 } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
@@ -12,6 +12,7 @@ const services = [
     icon: Camera,
     title: 'CCTV Surveillance Systems',
     href: '/services/cctv',
+    cta: 'See CCTV options',
     desc: 'High-definition IP and analog video surveillance solutions engineered for 24/7 security monitoring, perimeter protection, and high-capacity recording.',
     features: ['IP, Dome, Bullet & PTZ Cameras', 'NVR/DVR Configuration & Storage Planning', 'Remote Mobile & Central Monitor Feeds', 'Preventative AMC Health Checks'],
     photo: images.services.cctv.dome,
@@ -21,6 +22,7 @@ const services = [
     icon: Phone,
     title: 'EPABX & Telecom Intercoms',
     href: '/services/epabx',
+    cta: 'See EPABX options',
     desc: 'Enterprise PABX systems, multi-line intercoms, Krone module distributions, and riser shaft cabling for high-rises, offices, and factories.',
     features: ['Multi-Line & Auto-Attendant Setup', 'Society Riser Shaft & Krone Overhaul', 'Beetel Standard & Display Extensions', 'Seamless Flat-to-Gate Communication'],
     photo: images.services.epabx.hero,
@@ -30,6 +32,7 @@ const services = [
     icon: DoorOpen,
     title: 'Video Door Phone (VDP) Systems',
     href: '/services/vdp',
+    cta: 'See video door phone options',
     desc: 'Multi-apartment and villa VDP solutions with high-clarity video panels, two-way audio, and automated door latch integration.',
     features: ['Multi-Apartment IP Video Networks', 'Villa Entry Kits with 7-Inch Screens', 'Night-Vision Outdoor Calling Stations', 'Access Control Integration'],
     photo: images.services.vdp.hero,
@@ -39,6 +42,7 @@ const services = [
     icon: Fingerprint,
     title: 'Biometric Access Control',
     href: '/services/biometrics',
+    cta: 'See biometric options',
     desc: 'Multi-modal access control and time-attendance terminals utilizing biometric fingerprint, RFID cards, and verification logs.',
     features: ['Face Recognition & Fingerprint Readers', 'Automated Time & Attendance Logging', 'Magnetic Lock & Turnstile Integration', 'Audit Trail & Entry Permission Sets'],
     photo: images.services.biometrics.hero,
@@ -48,6 +52,7 @@ const services = [
     icon: Network,
     title: 'Networking & Structured Cabling',
     href: '/services/networking',
+    cta: 'See networking options',
     desc: 'Enterprise CAT6 / CAT6A data & voice cabling, server rack assembly, patch panel dressing, and PoE network infrastructure.',
     features: ['D-Link / Schneider Certified Cabling', 'Server Rack & Patch Panel Dressing', 'PoE Switch & Managed Distribution', 'Fluke / Continuity Certified Testing'],
     photo: images.services.networking.rack,
@@ -57,6 +62,7 @@ const services = [
     icon: Wrench,
     title: 'AMC & Maintenance Contracts',
     href: '/services/amc',
+    cta: 'See AMC plans',
     desc: 'Comprehensive Annual Maintenance Contracts (AMC) with scheduled preventative audits, priority technician dispatch, and cabling health care.',
     features: ['Scheduled Preventative Audits', 'Prompt Technician Dispatch', 'Camera, NVR & PSU Health Diagnostics', 'Emergency Breakdown Repair'],
     photo: images.services.amc.rackMaintenance,
@@ -85,67 +91,25 @@ export default function ServicesOverviewPage() {
       <div className="inner-page">
         <PageHeader
           crumbs={[{ label: "Services" }]}
-          title="Enterprise Services & Infrastructure Solutions"
-          lede="OM Communication designs, installs, and maintains mission-critical security and communication infrastructure across residential societies, factories, and corporate offices in Delhi-NCR."
+          title="Security, phone and network systems for your site"
+          lede="We design, install and maintain CCTV, intercoms, access control and cabling for homes, housing societies, offices and factories across Delhi-NCR."
         />
 
-        {/* Services List */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 28, marginBottom: 56 }}>
-          {services.map((s, index) => (
-            <div
-              key={s.title}
-              style={{
-                background: 'var(--bg-card)',
-                border: '1px solid var(--border-color)',
-                boxShadow: '0 4px 16px rgba(0,0,0,0.03)',
-                padding: 32,
-                overflow: 'hidden'
-              }}
-            >
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 32, alignItems: 'center' }}>
-                <div>
-                  <div style={{
-                    width: 48, height: 48, background: 'var(--bg-blush)',
-                    border: '1px solid var(--border-red)', borderRadius: 10,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16
-                  }}>
-                    <s.icon size={24} color="var(--red-primary)" />
-                  </div>
-                  <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: 10, letterSpacing: '-0.01em' }}>
-                    {s.title}
-                  </h2>
-                  <p style={{ color: 'var(--text-secondary)', lineHeight: 1.65, fontSize: '0.92rem', marginBottom: 18 }}>
-                    {s.desc}
-                  </p>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 10, marginBottom: 24 }}>
-                    {s.features.map(f => (
-                      <div key={f} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.84rem', color: 'var(--text-primary)', fontWeight: 500 }}>
-                        <CheckCircle2 size={15} color="var(--red-primary)" style={{ flexShrink: 0 }} />
-                        <span>{f}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <Link
-                    to={s.href}
-                    className="btn-primary"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '10px 20px', fontSize: '0.875rem' }}
-                  >
-                    View Complete Solution <ArrowRight size={14} />
-                  </Link>
-                </div>
-
-                {s.photo && (
-                  <div style={{ position: 'relative', borderRadius: 12, overflow: 'hidden', height: 240, border: '1px solid var(--border-light)' }}>
-                    <img
-                      src={s.photo}
-                      alt={s.alt}
-                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                      loading="lazy"
-                    />
-                  </div>
-                )}
+        <div className="sg ov-grid" data-count={services.length}>
+          {services.map(s => (
+            <article key={s.title} className="ov-card">
+              {s.photo && <img className="ov-img" src={s.photo} alt={s.alt} loading="lazy" />}
+              <div className="ov-body">
+                <h2 className="ov-title"><s.icon size={18} aria-hidden="true" />{s.title}</h2>
+                <p className="ov-desc">{s.desc}</p>
+                <ul className="ov-list">
+                  {s.features.map(f => (
+                    <li key={f}><CheckCircle2 size={14} aria-hidden="true" />{f}</li>
+                  ))}
+                </ul>
+                <Link to={s.href} className="btn-secondary ov-cta">{s.cta}</Link>
               </div>
-            </div>
+            </article>
           ))}
         </div>
 

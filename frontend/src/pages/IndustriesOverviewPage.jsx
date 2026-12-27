@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Building2, Factory, Home, ShoppingBag, GraduationCap, ArrowRight, CheckCircle2 } from 'lucide-react'
+import { CheckCircle2 } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
@@ -9,45 +9,45 @@ import { images } from '../assets/imageMap'
 
 const industries = [
   {
-    icon: Home,
     title: 'Residential Societies & High-Rise Apartments',
     href: '/industries/residential',
+    cta: 'Systems for housing societies',
     photo: images.industries.residential.cctv,
     alt: 'High-rise residential society perimeter CCTV security and intercom wiring',
     desc: 'Complete security and intercom infrastructure for gated complexes, multi-tower RWAs, and condominium towers.',
     solutions: ['Perimeter & Gate CCTV Coverage', 'Multi-Floor Riser Shaft Intercom Networks', 'Video Door Phones & Boom Barrier Integration', 'Long-Term Preventative Society AMC'],
   },
   {
-    icon: Factory,
     title: 'Factories, Industrial Plants & Warehouses',
     href: '/industries/factories',
+    cta: 'Systems for factories and warehouses',
     photo: images.industries.industrial.factory,
     alt: 'Industrial manufacturing factory long-range perimeter CCTV monitoring',
     desc: 'Heavy-duty surveillance, perimeter breach detection, loading bay monitoring, and shift-based biometric attendance.',
     solutions: ['Industrial PTZ & Long-Range Night Vision', 'Shift-Based Biometric Access & Attendance', 'Conduit Wiring for Demanding Areas', 'Loading Bay & Machinery Monitoring'],
   },
   {
-    icon: Building2,
     title: 'Commercial & Corporate Offices',
     href: '/industries/offices',
+    cta: 'Systems for offices',
     photo: images.industries.commercial.controlRoom,
     alt: 'Modern corporate office facility central security control room',
     desc: 'Integrated office communication, biometric glass-door entry, visitor screening, and structured network cabling.',
     solutions: ['Executive PABX & Multi-Line Extension Setup', 'Biometric Access on Glass Doors', 'Visitor Screening & Video Verification', 'Server Rack & Structured CAT6 Wiring'],
   },
   {
-    icon: ShoppingBag,
     title: 'Retail Chains & Commercial Outlets',
     href: '/industries/retail',
+    cta: 'Systems for shops and showrooms',
     photo: images.industries.commercial.monitoring,
     alt: 'Multi-store retail chain centralized CCTV surveillance and transaction monitoring',
     desc: 'Loss prevention surveillance, cash counter monitoring, employee attendance logging, and multi-store central view.',
     solutions: ['Cash Counter & POS Detail CCTV', 'Multi-Store Remote Monitoring Feeds', 'Staff Attendance & Store Entry Control', 'Preventative Maintenance AMC Support'],
   },
   {
-    icon: GraduationCap,
     title: 'Schools, Colleges & Coaching Institutes',
     href: '/industries/schools',
+    cta: 'Systems for schools and institutes',
     photo: images.services.cctv.dome,
     alt: 'Dome CCTV camera for indoor school corridor surveillance',
     desc: 'Campus surveillance, gate visitor control, staff attendance, and intercom between the office, staff rooms, and gate.',
@@ -76,70 +76,25 @@ export default function IndustriesOverviewPage() {
       <div className="inner-page">
         <PageHeader
           crumbs={[{ label: "Industries" }]}
-          title="Industry-Specific Security Engineering"
-          lede="Tailored surveillance, access control, and intercom configurations designed for the specific operational demands of factories, offices, residential RWAs, and retail chains."
+          title="The right security setup for the kind of site you run"
+          lede="A housing society, a factory and a school each need different cameras, access control and intercoms. Pick yours to see what we usually install."
         />
 
-        {/* Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 28, marginBottom: 56 }}>
+        <div className="sg ov-grid" data-count={industries.length}>
           {industries.map(ind => (
-            <div
-              key={ind.title}
-              style={{
-                background: 'var(--bg-card)',
-                borderRadius: 14,
-                border: '1px solid var(--border-color)',
-                boxShadow: '0 4px 16px rgba(0,0,0,0.03)',
-                overflow: 'hidden',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                transition: 'all 0.2s ease'
-              }}
-            >
-              {/* Card Image Banner */}
-              <div style={{ position: 'relative', height: 190, overflow: 'hidden' }}>
-                <img
-                  src={ind.photo}
-                  alt={ind.alt}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
-                  loading="lazy"
-                />
+            <article key={ind.title} className="ov-card">
+              <img className="ov-img" src={ind.photo} alt={ind.alt} loading="lazy" />
+              <div className="ov-body">
+                <h2 className="ov-title">{ind.title}</h2>
+                <p className="ov-desc">{ind.desc}</p>
+                <ul className="ov-list">
+                  {ind.solutions.map(sol => (
+                    <li key={sol}><CheckCircle2 size={14} aria-hidden="true" />{sol}</li>
+                  ))}
+                </ul>
+                <Link to={ind.href} className="btn-secondary ov-cta">{ind.cta}</Link>
               </div>
-
-              <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', flex: 1, justifyContent: 'space-between' }}>
-                <div>
-                  <div style={{
-                    display: 'inline-flex', alignItems: 'center', gap: 6,
-                    color: 'var(--red-primary)', fontWeight: 700, fontSize: '0.8125rem', marginBottom: 8
-                  }}>
-                    <ind.icon size={16} /> Industry Sector
-                  </div>
-                  <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: 10, letterSpacing: '-0.01em' }}>
-                    {ind.title}
-                  </h2>
-                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', lineHeight: 1.6, marginBottom: 18 }}>
-                    {ind.desc}
-                  </p>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 24 }}>
-                    {ind.solutions.map(sol => (
-                      <div key={sol} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.82rem', color: 'var(--text-primary)', fontWeight: 500 }}>
-                        <CheckCircle2 size={14} color="var(--red-primary)" style={{ flexShrink: 0 }} />
-                        <span>{sol}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <Link
-                  to={ind.href}
-                  className="btn-secondary"
-                  style={{ justifyContent: 'center', width: '100%', padding: '10px 16px' }}
-                >
-                  Explore Sector Solutions <ArrowRight size={14} />
-                </Link>
-              </div>
-            </div>
+            </article>
           ))}
         </div>
 

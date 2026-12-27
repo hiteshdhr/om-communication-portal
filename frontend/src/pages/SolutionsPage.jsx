@@ -59,8 +59,8 @@ export default function SolutionsPage() {
       <div className="inner-page">
         <PageHeader
           crumbs={[{ label: "Solutions" }]}
-          title="Integrated Security & Telecom Solutions"
-          lede="Consolidate your security, surveillance, telecom, and structured cabling under one engineering partner with end-to-end design, deployment, and ongoing AMC warranty across Delhi-NCR."
+          title="Ready-made system bundles for common sites"
+          lede="Cameras, intercoms, access control and cabling planned together for a society, factory, office or shop, so one team installs and maintains all of it."
         />
 
         {/* Supporting Solutions Visual Banner */}

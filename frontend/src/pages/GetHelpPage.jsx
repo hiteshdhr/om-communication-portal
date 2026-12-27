@@ -3,14 +3,15 @@ import { Link } from 'react-router-dom'
 import { SERVICE_AREAS } from '../data/serviceAreas'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import {
-  ArrowRight, Building, Building2, Cctv, Check, CheckCircle2, ChevronRight, ClipboardCheck, Factory,
-  FileText, FingerprintPattern, House, MapPin, MessageCircle, Phone, PhoneCall, ShieldCheck, Wrench, Zap,
+  Building, Building2, Cctv, Check, CheckCircle2, ChevronRight, Factory,
+  FingerprintPattern, House, MapPin, MessageCircle, Phone, PhoneCall, ShieldCheck, Zap,
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import api from '../api'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
+import ProcessTimeline from '../components/ProcessTimeline'
 
 const SPACE_OPTIONS = [
   { id: 'home', label: 'Home / Small Office' },
@@ -357,12 +358,6 @@ const SOLUTIONS = [
   },
 ]
 
-const STEPS = [
-  { icon: ClipboardCheck, title: 'Free Site Survey', text: 'We visit, measure and note what you need.' },
-  { icon: FileText, title: 'Transparent Quote', text: 'Itemised pricing with GST. No hidden charges.' },
-  { icon: Wrench, title: 'Same-Day Clean Installation', text: 'Neat wiring, tested and handed over.' },
-]
-
 const SITE_TYPES = [
   { icon: House, title: 'Homes & Apartments', text: 'Gate cameras, video door phones and smart locks.', to: '/industries/residential' },
   { icon: Building2, title: 'Offices', text: 'CCTV, biometric attendance, door access and EPABX.', to: '/industries/offices' },
@@ -408,20 +403,12 @@ function SolutionCard({ item }) {
 function HowItWorks() {
   return (
     <Band tone="soft">
-      <h2 className="gf-band-title">How It Works</h2>
-      <ol className="gf-steps-strip">
-        {STEPS.map((step, index) => (
-          <li key={step.title}>
-            <span className="gf-step-num">0{index + 1}</span>
-            <span className="gf-icon-badge" aria-hidden="true"><step.icon size={18} /></span>
-            <div>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </div>
-            <ArrowRight className="gf-step-arrow" size={18} aria-hidden="true" />
-          </li>
-        ))}
-      </ol>
+      <ProcessTimeline
+        bare
+        headingId="gf-process"
+        title="How it works"
+        intro="Most homes and small offices are installed within 1–2 working days of approving the quote."
+      />
     </Band>
   )
 }
@@ -453,7 +440,7 @@ function CoverageSection() {
           <h2 className="gf-band-title">Areas We Cover in Delhi-NCR</h2>
           <p className="gf-band-lead">Across Delhi, including East Delhi and Shahdara, and all major NCR cities.</p>
         </div>
-        <span className="gf-dispatch-badge"><Zap size={14} aria-hidden="true" /> Same-Day Technician Dispatch</span>
+        <span className="gf-dispatch-badge"><Zap size={14} aria-hidden="true" /> Most installs done in 1–2 working days</span>
       </div>
       <div className="gf-city-grid">
         {SERVICE_AREAS.map(area => (

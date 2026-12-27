@@ -50,34 +50,6 @@ const capabilities = [
   'Annual Maintenance Contracts (AMC), Line Troubleshooting, and Krone Re-Punching',
 ]
 
-const process = [
-  {
-    step: '01',
-    title: 'Capacity & Trunk Requirement Survey',
-    desc: 'We calculate total internal extensions required, incoming CO/PRI/SIP lines, riser shaft pathways, and guard station locations.',
-  },
-  {
-    step: '02',
-    title: 'System Design & Distribution Architecture',
-    desc: 'We map Main Distribution Frames (MDF), floor-wise Intermediate Distribution Frames (IDF), Krone module counts, and cable gauges.',
-  },
-  {
-    step: '03',
-    title: 'Riser Cabling & Conduit Installation',
-    desc: 'Multi-pair telephone cables are pulled through vertical conduit shafts with strain relief, preventing wire sagging and line degradation.',
-  },
-  {
-    step: '04',
-    title: 'PBX Programming & Feature Configuration',
-    desc: 'We install the central exchange unit, program extension numbers, configure IVR call trees, set up call forwarding, and terminate Krone blocks.',
-  },
-  {
-    step: '05',
-    title: 'End-to-End Line Testing & Handover',
-    desc: 'Every desk extension and guard intercom is tested for audio clarity, ring signal, dial-tone reliability, and staff training is provided.',
-  },
-]
-
 const considerations = [
   {
     title: 'Extension Count vs. Growth Margin',
@@ -165,7 +137,6 @@ export default function EpabxPage() {
       }}
       benefits={benefits}
       capabilities={capabilities}
-      process={process}
       considerations={considerations}
       maintenanceInfo={{
         title: 'EPABX & Intercom AMC Support',

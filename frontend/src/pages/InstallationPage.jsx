@@ -4,15 +4,14 @@ import Footer from '../components/Footer'
 import SEO from '../components/SEO'
 import PageHeader from '../components/PageHeader'
 import ClosingCTA from '../components/ClosingCTA'
+import ProcessTimeline from '../components/ProcessTimeline'
 import { images } from '../assets/imageMap'
 
-const installationStages = [
-  { num: '01', title: 'On-Site Technical Assessment', desc: 'Our engineers visit your premises to inspect structural blueprints, cable pathway access, riser shafts, power sources, and optical camera focal requirements.' },
-  { num: '02', title: 'System Architecture & BOM Preparation', desc: 'We engineer an itemized Bill of Materials (BOM) specifying camera types, NVR/DVR channel loads, Krone distribution modules, PoE switches, and conduit lengths.' },
-  { num: '03', title: 'Heavy-Duty Conduit & Structured Cabling', desc: 'Laying ISI-marked PVC conduit piping, armored telephone multi-pair wires, and CAT6 cables through vertical shafts and underground pathways.' },
-  { num: '04', title: 'Hardware Mounting & Termination', desc: 'Secure physical installation of cameras, junction boxes, EPABX main units, Krone blocks, biometric terminals, magnetic locks, and server racks.' },
-  { num: '05', title: 'Network Configuration & Testing', desc: 'IP address planning, VLAN isolation, H.265+ stream optimization, motion detection masking, intercom extension mapping, and remote viewing setup.' },
-  { num: '06', title: 'Formal Commissioning & Handover', desc: 'Comprehensive day/night testing, staff/guard training on operating consoles, handover of cable maps and documentation, and warranty activation.' },
+const STANDARDS = [
+  "Concealed conduit everywhere, with no loose hanging wires",
+  "Every cable numbered and tagged, so future repairs are quick",
+  "Surge-protected power supplies with inverter battery backup",
+  "Weatherproof IP66 junction boxes for every outdoor point",
 ]
 
 export default function InstallationPage() {
@@ -36,8 +35,8 @@ export default function InstallationPage() {
       <div className="inner-page">
         <PageHeader
           crumbs={[{ label: "Installation Standards" }]}
-          title="Turnkey Installation & Project Execution"
-          lede="Professional installation is the foundation of system reliability. We follow a strict 6-stage engineering process to ensure maximum uptime, clean cable aesthetics, and zero structural compromises."
+          title="How we install your security and phone systems"
+          lede="Every job follows the same six steps, from the first site visit to handover, so the wiring is neat and the system keeps working."
         />
 
         {/* Hero Visual */}
@@ -76,57 +75,18 @@ export default function InstallationPage() {
           </div>
         </div>
 
-        {/* 6 Stages Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 24, marginBottom: 48 }}>
-          {installationStages.map(st => (
-            <div
-              key={st.num}
-              style={{
-                background: 'var(--bg-card)',
-                borderRadius: 14,
-                border: '1px solid var(--border-light)',
-                boxShadow: '0 4px 16px rgba(0,0,0,0.03)',
-                padding: 28
-              }}
-            >
-              <div style={{ fontSize: '1.3rem', fontWeight: 900, color: '#B4233C', marginBottom: 10, letterSpacing: '-0.02em' }}>
-                STAGE {st.num}
-              </div>
-              <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: 8, letterSpacing: '-0.01em' }}>
-                {st.title}
-              </h3>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', lineHeight: 1.65, margin: 0 }}>
-                {st.desc}
-              </p>
-            </div>
-          ))}
+        <div style={{ marginBottom: 56 }}>
+          <ProcessTimeline bare detailed headingId="install-process" title="The six steps" intro={null} />
         </div>
 
-        {/* Standards Banner */}
-        <div style={{
-          padding: 36,
-          borderRadius: 14,
-          marginBottom: 48,
-          background: 'var(--bg-card)',
-          border: '1px solid var(--border-color)'
-        }}>
-          <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-primary)', textAlign: 'center', marginBottom: 24, letterSpacing: '-0.01em' }}>
-            Our Strict On-Site Workmanship Standards
-          </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16 }}>
-            {[
-              '100% Concealed Conduit Piping — No Loose Hanging Wires',
-              'Permanent Cable Numbering & Ferrule Tagging for Fast Future Maintenance',
-              'Surge-Suppressed Power Supplies & Inverter Battery Backup Integration',
-              'Weatherproof Outdoor Junction Boxes with IP66 Rating'
-            ].map(rule => (
-              <div key={rule} style={{ background: 'var(--bg-card)', padding: '16px 20px', borderRadius: 10, border: '1px solid var(--border-color)', display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: '0.88rem', color: 'var(--text-primary)', fontWeight: 500 }}>
-                <CheckCircle2 size={16} color="#B4233C" style={{ flexShrink: 0, marginTop: 2 }} />
-                <span>{rule}</span>
-              </div>
+        <section aria-labelledby="install-standards" style={{ marginBottom: 56 }}>
+          <h2 id="install-standards" className="pt-title" style={{ marginBottom: 20 }}>What we hold every site to</h2>
+          <ul className="sg sp-checks" data-count={STANDARDS.length}>
+            {STANDARDS.map(rule => (
+              <li key={rule}><CheckCircle2 size={16} aria-hidden="true" />{rule}</li>
             ))}
-          </div>
-        </div>
+          </ul>
+        </section>
 
         <ClosingCTA
           title="Planning an installation?"

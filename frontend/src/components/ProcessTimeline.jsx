@@ -1,155 +1,70 @@
-import { motion } from 'framer-motion'
-import { MapPin, Layers, Wrench, Settings, CheckCircle2, ShieldCheck } from 'lucide-react'
-
-const PROCESS_STEPS = [
+// The one process used across the site: homepage, installation page, service
+// pages and Book a Service. Pages may pass `detailed` for the longer copy, or
+// their own `steps` when the work is not an installation (AMC).
+export const INSTALL_STEPS = [
   {
-    step: '01',
-    name: 'SITE SURVEY',
-    icon: MapPin,
-    desc: 'Understand the site, requirements, cable routes and physical constraints.',
+    name: 'Site visit',
+    desc: 'We see the site, the cable routes and the power points before anything is quoted.',
+    detail: 'An engineer visits your premises to check cable routes, riser shafts, power sources, mounting points and camera viewing angles.',
   },
   {
-    step: '02',
-    name: 'SYSTEM DESIGN',
-    icon: Layers,
-    desc: 'Plan the appropriate hardware specs and structured system architecture.',
+    name: 'System design',
+    desc: 'We choose the hardware and plan the layout, then send an itemised quote.',
+    detail: 'We prepare an itemised bill of materials: camera types, recorder channels, intercom modules, PoE switches and conduit lengths, with GST shown.',
   },
   {
-    step: '03',
-    name: 'INSTALLATION',
-    icon: Wrench,
-    desc: 'Deploy cabling, conduit raceways and physical hardware to engineering standards.',
+    name: 'Installation',
+    desc: 'Conduit, cabling and hardware fitted neatly, with no loose wires.',
+    detail: 'ISI-marked conduit, multi-pair telephone wire and CAT6 cable are laid through shafts and walls, then cameras, junction boxes, EPABX units, readers and racks are mounted.',
   },
   {
-    step: '04',
-    name: 'CONFIGURATION',
-    icon: Settings,
-    desc: 'Configure network IP settings, PBX call routing and access permissions.',
+    name: 'Configuration',
+    desc: 'Recorders, extensions, access rights and phone viewing set up.',
+    detail: 'IP addressing, recording settings, motion zones, intercom extension mapping, access permissions and remote viewing on your phone.',
   },
   {
-    step: '05',
-    name: 'TESTING',
-    icon: CheckCircle2,
-    desc: 'Verify signal continuity, optical focus, night vision and system coverage.',
+    name: 'Testing',
+    desc: 'Every camera, line and door checked by day and by night.',
+    detail: 'Day and night testing of every camera, line and reader, including focus, coverage, recording retention and call routing.',
   },
   {
-    step: '06',
-    name: 'HANDOVER & SUPPORT',
-    icon: ShieldCheck,
-    desc: 'Complete client documentation handover and ongoing AMC maintenance support.',
+    name: 'Handover and support',
+    desc: 'We show your staff how it works and stay on call for maintenance.',
+    detail: 'Staff and guard training, cable maps and documentation handed over, warranty activated, and the option of an annual maintenance contract.',
   },
 ]
 
-export default function ProcessTimeline() {
-  return (
-    <section
-      aria-labelledby="methodology-heading"
-      style={{
-        padding: 'clamp(56px, 7vw, 88px) 0',
-        background: 'var(--bg-white)',
-        borderBottom: '1px solid var(--border-light)',
-        position: 'relative',
-        transition: 'background-color 0.3s ease',
-      }}
-    >
-      <div style={{ maxWidth: 1240, margin: '0 auto', padding: '0 clamp(16px, 4vw, 32px)' }}>
-        {/* Header */}
-        <motion.div
-          style={{ marginBottom: 44 }}
-        >
-          <div className="eyebrow-numbered">03 / HOW WE EXECUTE</div>
-          <h2
-            id="methodology-heading"
-            className="heading-accent-left"
-            style={{
-              fontFamily: "'Manrope', 'Inter', sans-serif",
-              fontSize: 'clamp(1.8rem, 4vw, 3rem)',
-              fontWeight: 900,
-              color: 'var(--text-primary)',
-              letterSpacing: '-0.03em',
-              margin: '0 0 10px',
-            }}
-          >
-            From survey to support.
-          </h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', margin: 0, maxWidth: 580 }}>
-            Every project follows a systematic 6-stage engineering lifecycle ensuring zero blind spots and predictable post-handover reliability.
-          </p>
-        </motion.div>
-
-        {/* ── 6-Step Editorial Timeline ── */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-          gap: 16,
-          position: 'relative',
-        }} className="process-grid">
-          {PROCESS_STEPS.map((step, idx) => (
-            <motion.div
-              key={step.step}
-              whileHover={{ y: -4 }}
-              style={{
-                background: 'var(--bg-surface)',
-                border: '1px solid var(--border-light)',
-                borderRadius: 8,
-                padding: '22px 18px',
-                display: 'flex',
-                flexDirection: 'column',
-                position: 'relative',
-                transition: 'border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease',
-                cursor: 'default',
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.borderColor = 'var(--red-primary)'
-                e.currentTarget.style.boxShadow = 'var(--shadow-hover)'
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.borderColor = 'var(--border-light)'
-                e.currentTarget.style.boxShadow = 'none'
-              }}
-            >
-              <div style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                marginBottom: 14,
-              }}>
-                <span style={{
-                  fontFamily: 'monospace',
-                  fontSize: '0.85rem',
-                  fontWeight: 800,
-                  color: 'var(--red-primary)',
-                  background: 'var(--red-light)',
-                  padding: '2px 6px',
-                  borderRadius: 4,
-                  border: '1px solid rgba(180, 35, 60, 0.15)',
-                }}>
-                  {step.step}
-                </span>
-                <step.icon size={18} color="var(--text-secondary)" />
-              </div>
-
-              <div style={{
-                fontSize: '0.875rem',
-                fontWeight: 800,
-                color: 'var(--text-primary)',
-                marginBottom: 6,
-                letterSpacing: '0.02em',
-              }}>
-                {step.name}
-              </div>
-
-              <div style={{
-                fontSize: '0.8rem',
-                color: 'var(--text-secondary)',
-                lineHeight: 1.5,
-              }}>
-                {step.desc}
-              </div>
-            </motion.div>
-          ))}
-        </div>
+export default function ProcessTimeline({
+  steps = INSTALL_STEPS,
+  title = 'From site visit to support',
+  intro = 'Every installation follows the same six steps, so you know what happens next and when.',
+  detailed = false,
+  bare = false,
+  headingId = 'process-heading',
+}) {
+  const body = (
+    <>
+      <div className="pt-head">
+        <h2 id={headingId} className="pt-title">{title}</h2>
+        {intro && <p className="pt-intro">{intro}</p>}
       </div>
+      <ol className="pt-list" style={{ '--pt-cols': steps.length }}>
+        {steps.map((step, i) => (
+          <li key={step.name} className="pt-step">
+            <span className="pt-num" aria-hidden="true">{i + 1}</span>
+            <h3 className="pt-name">{step.name}</h3>
+            <p className="pt-desc">{detailed && step.detail ? step.detail : step.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </>
+  )
+
+  if (bare) return <div className="pt">{body}</div>
+
+  return (
+    <section className="pt pt-section" aria-labelledby={headingId}>
+      <div className="pt-inner">{body}</div>
     </section>
   )
 }

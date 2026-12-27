@@ -50,34 +50,6 @@ const capabilities = [
   'Annual Maintenance Contracts (AMC), Lock Power Supply Testing & Wiring Repairs',
 ]
 
-const process = [
-  {
-    step: '01',
-    title: 'Door Entry & Riser Pathway Survey',
-    desc: 'We inspect the main entrance door, gate structure, indoor monitor viewing heights, lock mounting types, and cable routing pathways.',
-  },
-  {
-    step: '02',
-    title: 'System Architecture & Lock Selection',
-    desc: 'We select the appropriate 2-wire or IP VDP system and specify matching electronic locks (rim lock vs. electromagnetic strike) and backup power.',
-  },
-  {
-    step: '03',
-    title: 'Conduit & Riser Cable Installation',
-    desc: 'Shielded CAT6 or 4-core copper cabling is run through concealed conduit from outdoor door stations to indoor monitors and lock power supplies.',
-  },
-  {
-    step: '04',
-    title: 'Hardware Mounting & Lock Integration',
-    desc: 'Outdoor door stations and indoor displays are mounted, electronic door locks are calibrated for smooth latching, and power supplies are terminated.',
-  },
-  {
-    step: '05',
-    title: 'Testing, Wi-Fi Pairing & Handover',
-    desc: 'We test audio volume, video clarity, night vision, electronic unlock triggers, configure mobile apps, and train residents on system use.',
-  },
-]
-
 const considerations = [
   {
     title: 'Backlight & Sunlight Positioning',
@@ -165,7 +137,6 @@ export default function VdpPage() {
       }}
       benefits={benefits}
       capabilities={capabilities}
-      process={process}
       considerations={considerations}
       maintenanceInfo={{
         title: 'VDP Maintenance & Lock Servicing',
