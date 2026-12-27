@@ -6,36 +6,36 @@ import { images } from '../assets/imageMap'
 
 const REAL_INSTALLATIONS = [
   {
-    title: 'Multi-Channel Video Surveillance & Monitoring',
-    category: 'CCTV Surveillance',
+    title: 'CCTV control room',
+    category: 'CCTV',
     location: 'Noida Sector 62',
     image: images.projects.controlRoom,
     alt: 'Corporate security control room video wall installation in Noida by Om Communication Work',
-    scope: 'Centralized multi-screen monitoring console, NVR storage rack, and high-definition IP camera matrix.',
+    scope: 'Multi-screen monitoring desk, recorder rack and HD IP cameras.',
   },
   {
-    title: 'Industrial Plant Perimeter & Heavy Conduit Cabling',
-    category: 'Industrial Security',
+    title: 'Factory boundary cameras and conduit',
+    category: 'Factory CCTV',
     location: 'Greater Noida Industrial Area',
     image: images.projects.industrialCctv,
     alt: 'Industrial plant perimeter CCTV camera and heavy-duty conduit installation in Greater Noida',
-    scope: 'Perimeter night vision surveillance, weather-sealed conduit raceways, and entrance gate coverage.',
+    scope: 'Night-vision cameras on the boundary, sealed conduits and gate coverage.',
   },
   {
-    title: 'High-Density Server Rack & Structured Cabling',
-    category: 'Structured Cabling',
+    title: 'Server rack and office cabling',
+    category: 'Structured cabling',
     location: 'Faridabad Industrial Sector',
     image: images.projects.serverRack,
     alt: 'Structured cabling server rack and patch panel dressing in Faridabad by Om Communication Work',
-    scope: 'CAT6 copper patch panel termination, organized cable dressing, and Gigabit PoE network switch array.',
+    scope: 'CAT6 patch panels, neatly dressed cables and PoE network switches.',
   },
   {
-    title: 'Commercial Office Intercom & Telephone Wiring',
-    category: 'EPABX & Telecom',
+    title: 'Office intercom and phone wiring',
+    category: 'EPABX',
     location: 'Gurgaon Sector 48',
     image: images.projects.telecomCabinet,
     alt: 'EPABX office telephone console and Krone distribution frame installation in Gurgaon',
-    scope: 'Multi-extension PBX distribution frame, floor-wise riser cabling, and desk telephone terminations.',
+    scope: 'Phone exchange, floor-by-floor riser cabling and desk phone points.',
   },
 ]
 
@@ -126,7 +126,7 @@ export default function RealProjectsSection() {
       aria-labelledby="projects-showcase-heading"
       style={{
         padding: 'clamp(56px, 7vw, 88px) 0',
-        background: 'var(--bg-surface)',
+        background: 'var(--bg-white)',
         borderBottom: '1px solid var(--border-light)',
         transition: 'background-color 0.3s ease',
       }}
@@ -144,7 +144,7 @@ export default function RealProjectsSection() {
           }}
         >
           <div>
-            <div className="eyebrow">Real-World Engineering</div>
+            <div className="eyebrow">Our work</div>
             <h2
               id="projects-showcase-heading"
               style={{
@@ -156,10 +156,10 @@ export default function RealProjectsSection() {
                 margin: '0 0 8px',
               }}
             >
-              Built in the real world.
+              Recent installations.
             </h2>
             <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', margin: 0, maxWidth: 580 }}>
-              Authentic installation and system engineering photography from active deployments across Delhi-NCR.
+              Photos from our own jobs across Delhi-NCR.
             </p>
           </div>
 

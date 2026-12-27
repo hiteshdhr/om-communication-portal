@@ -8,64 +8,64 @@ import { images } from '../assets/imageMap'
 
 const projects = [
   {
-    title: '84-Floor Multi-Tower Residential Complex',
-    sector: 'Residential High-Rise Society',
+    title: '84-floor multi-tower residential complex',
+    sector: 'High-rise housing society',
     location: 'Ghaziabad, Uttar Pradesh',
     photo: images.projects.telecomCabinet,
-    alt: 'Multi-tower vertical riser shaft telephone cabling and Krone module overhaul',
+    alt: 'Riser shaft telephone cabling and Krone modules in a multi-tower society',
     icon: Home,
-    requirement: 'Complex was suffering from extensive intercom line noise, cross-talk, and failed extensions across vertical shafts.',
-    solution: 'Engineered a complete vertical riser shaft overhaul with fresh multi-pair telephone cabling, replaced rusted Krone distribution modules on every floor, and integrated an updated central security console.',
-    servicesDeployed: ['Riser Shaft Cabling', 'Krone Module Distribution Overhaul', 'Multi-Line EPABX Network', 'Dedicated Guard Console'],
-    outcome: '100% flat-to-gate communication restored across all towers with active preventative AMC.'
+    requirement: 'Intercom lines across the towers had noise, cross-talk and dead extensions.',
+    solution: 'We rewired the riser shafts with new multi-pair cable, replaced rusted Krone modules on every floor and fitted a new guard console.',
+    servicesDeployed: ['Riser shaft cabling', 'Krone module replacement', 'Multi-line EPABX', 'Guard console'],
+    outcome: 'Every flat can call the gate again, in all towers, now on AMC.'
   },
   {
-    title: 'Heavy Industrial Manufacturing Plant',
-    sector: 'Industrial & Manufacturing',
+    title: 'Manufacturing plant',
+    sector: 'Factory',
     location: 'Delhi-NCR',
     photo: images.projects.factory,
-    alt: 'Heavy industrial manufacturing factory perimeter CCTV surveillance and biometric attendance',
+    alt: 'Boundary CCTV cameras and biometric attendance at a manufacturing plant',
     icon: Factory,
-    requirement: 'Need for high-definition 24/7 boundary surveillance, perimeter intrusion monitoring, and shift-based workforce time-attendance.',
-    solution: 'Deployed a 48-channel IP surveillance network with 4MP smart infrared bullet cameras, industrial surge-suppressed server racks, and biometric attendance terminals.',
-    servicesDeployed: ['4MP IP CCTV Surveillance', 'Perimeter IR Night Vision', 'Biometric Attendance Terminals', 'Heavy-Duty Metallic Conduit Wiring'],
-    outcome: 'Continuous recording reliability maintained over 3+ consecutive years on AMC contract.'
+    requirement: 'The plant needed 24/7 boundary cameras, intrusion checks and shift-wise attendance.',
+    solution: 'We put in a 48-channel IP system with 4MP infrared bullet cameras, surge-protected racks and biometric attendance terminals.',
+    servicesDeployed: ['4MP IP cameras', 'Night vision on the boundary', 'Biometric attendance', 'Metal conduit wiring'],
+    outcome: 'Recording has run without breaks for 3+ years on AMC.'
   },
   {
-    title: 'Multi-Story Corporate Headquarters',
-    sector: 'Commercial Office',
+    title: 'Multi-storey corporate head office',
+    sector: 'Office',
     location: 'Noida, Uttar Pradesh',
     photo: images.projects.networkRack,
-    alt: 'Corporate server room structured CAT6 network rack and patch panel installation',
+    alt: 'Server room CAT6 network rack and patch panel installation',
     icon: Building2,
-    requirement: 'Executive intercom communication across multiple departmental floors, smart biometric glass door access, and aesthetic concealed cabling.',
-    solution: 'Installed a multi-extension office PABX with auto-attendant routing, electromagnetic glass-door lock brackets with RFID/fingerprint readers, and structured CAT6 cabling throughout workstation zones.',
-    servicesDeployed: ['Multi-Extension Office PABX', 'Frameless Glass Door Access Control', 'Structured CAT6 Cabling', 'Server Rack Integration'],
-    outcome: 'Seamless departmental communication and strict access control for executive zones.'
+    requirement: 'Intercom between department floors, biometric locks on glass doors and wiring kept out of sight.',
+    solution: 'We installed an office PABX with auto-attendant, magnetic locks with RFID and fingerprint readers on the glass doors, and CAT6 cabling to the workstations.',
+    servicesDeployed: ['Office PABX', 'Glass door access control', 'CAT6 cabling', 'Server rack'],
+    outcome: 'Departments call each other easily and only approved staff enter executive areas.'
   },
   {
-    title: '24-Channel IP Surveillance Network for Gated Society',
-    sector: 'Residential RWA',
+    title: '24-channel IP camera system for a gated society',
+    sector: 'Housing society (RWA)',
     location: 'Delhi-NCR',
     photo: images.industries.residential.cctv,
-    alt: 'Perimeter and gate surveillance camera deployment for residential gated society',
+    alt: 'Gate and boundary cameras at a gated housing society',
     icon: Home,
-    requirement: 'Upgrading aged analog cameras with blindspots at society perimeter gates, parks, basement parking, and clubhouse.',
-    solution: 'Designed and installed a high-speed 24-channel IP camera network with dedicated PoE switches, high-capacity NVR storage for 30+ days recording, and central security guard monitoring.',
-    servicesDeployed: ['24-Ch IP CCTV Network', 'PoE Network Infrastructure', 'High-Capacity NVR Server', 'Security Room Video Setup'],
-    outcome: 'Complete elimination of vehicular and pedestrian blindspots at society access gates.'
+    requirement: 'Old analog cameras left blind spots at the gates, parks, basement parking and clubhouse.',
+    solution: 'We fitted a 24-channel IP system with PoE switches, an NVR holding 30+ days of recording and a guard room monitor.',
+    servicesDeployed: ['24-channel IP cameras', 'PoE switches', 'NVR storage', 'Guard room monitor'],
+    outcome: 'No more blind spots for vehicles or people at the society gates.'
   },
   {
-    title: 'Multi-Location Commercial Retail Outlets',
-    sector: 'Retail Chains & Outlets',
+    title: 'Retail outlets in several locations',
+    sector: 'Retail chain',
     location: 'NCR Region',
     photo: images.industries.commercial.monitoring,
-    alt: 'Commercial retail store high-detail surveillance and POS monitoring setup',
+    alt: 'Cameras over the billing counter in a retail store',
     icon: ShoppingBag,
-    requirement: 'High-detail billing counter monitoring, staff attendance logging, and centralized remote mobile viewing across multiple store branches.',
-    solution: 'Installed compact dome IP cameras with specialized focal lenses on POS cash counters, employee biometric terminals at staff entries, and centralized multi-site remote feeds for executive management.',
-    servicesDeployed: ['POS Counter Detail CCTV', 'Staff Biometric Terminals', 'Centralized Mobile Remote Feeds', 'Preventative Store AMC'],
-    outcome: 'Real-time multi-branch visibility and enhanced transaction dispute resolution.'
+    requirement: 'The owners wanted clear views of billing counters, staff attendance and phone access to every branch.',
+    solution: 'We fitted dome IP cameras with the right lenses over the cash counters, biometric terminals at staff entries and one remote view for all branches.',
+    servicesDeployed: ['Cash counter cameras', 'Staff biometric terminals', 'Phone view of all branches', 'Store AMC'],
+    outcome: 'Owners see every branch live and can check billing disputes on video.'
   },
 ]
 
@@ -74,7 +74,7 @@ export default function ProjectsPage() {
     <div style={{ minHeight: '100vh', background: 'var(--bg-white)', color: 'var(--text-primary)' }}>
       <SEO
         title="Featured Projects & Infrastructure Deployments | OM Communication"
-        description="Explore verified case studies of turnkey security, CCTV surveillance, EPABX society intercom overhauls, and access control deployments across Delhi-NCR."
+        description="CCTV, society intercom, access control and cabling jobs we have done across Delhi-NCR: what each site needed and what we installed."
         canonical="/projects"
         schema={{
           '@context': 'https://schema.org',
@@ -106,7 +106,7 @@ export default function ProjectsPage() {
         }}>
           <img
             src={images.projects.hero}
-            alt="Turnkey project execution engineering team on-site at commercial facility deployment"
+            alt="OM Communication team working on site at a commercial building"
             style={{ width: '100%', height: 360, objectFit: 'cover', objectPosition: 'center 30%', opacity: 0.85 }}
             loading="eager"
           />
@@ -128,7 +128,7 @@ export default function ProjectsPage() {
           }}>
             <div>
               <div style={{ color: '#FFFFFF', fontWeight: 800, fontSize: '1.3rem' }}>
-                End-to-End Survey, System Design, Conduit Installation, Commissioning & Handover
+                Survey, planning, wiring, testing and handover by one team
               </div>
             </div>
             <div style={{
@@ -147,7 +147,7 @@ export default function ProjectsPage() {
         </div>
 
         {/* Project Cards */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 32, marginBottom: 60 }}>
+        <div className="band-tint ov-band" style={{ display: 'flex', flexDirection: 'column', gap: 32, marginBottom: 60 }}>
           {projects.map((p, idx) => (
             <div
               key={p.title}
@@ -190,7 +190,7 @@ export default function ProjectsPage() {
                 <div>
                   <div style={{ marginBottom: 16 }}>
                     <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 4 }}>
-                      The Requirement & Site Challenge:
+                      What the site needed
                     </div>
                     <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6, margin: 0 }}>
                       {p.requirement}
@@ -199,7 +199,7 @@ export default function ProjectsPage() {
 
                   <div>
                     <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--red-primary)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 4 }}>
-                      The OM Communication Solution:
+                      What we did
                     </div>
                     <p style={{ color: 'var(--text-primary)', fontSize: '0.9rem', lineHeight: 1.6, margin: 0, fontWeight: 500 }}>
                       {p.solution}
@@ -221,7 +221,7 @@ export default function ProjectsPage() {
               }}>
                 <div>
                   <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 6 }}>
-                    Services Deployed:
+                    What we installed
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                     {p.servicesDeployed.map(s => (
@@ -250,7 +250,7 @@ export default function ProjectsPage() {
 
         <ClosingCTA
           title="Have a similar requirement?"
-          text="Our engineers will look at your site layout and cable routes, then send a proposal with clear pricing."
+          text="We will check your site and cable routes, then send you a written quote."
         />
       </div>
 

@@ -5,103 +5,103 @@ import { images } from '../../assets/imageMap'
 const benefits = [
   {
     icon: Eye,
-    title: 'Visual Identity Verification',
-    desc: 'See and converse with visitors in high-definition video before opening your door or authorizing entry through building gates.',
+    title: 'See who is outside',
+    desc: 'See and talk to visitors on screen before you open the door or gate.',
   },
   {
     icon: Key,
-    title: 'One-Touch Electronic Door Release',
-    desc: 'Trigger electronic rim locks, magnetic locks, or gate strikes directly from the indoor monitor or paired smartphone without walking to the door.',
+    title: 'Open the door from inside',
+    desc: 'Unlock the door or gate from the indoor screen or your phone.',
   },
   {
     icon: Video,
-    title: 'Automated Visitor Snapshot Logging',
-    desc: 'The outdoor unit captures photos or short video clips whenever the doorbell is pressed, storing timestamped records on internal SD storage.',
+    title: 'Visitor photos saved',
+    desc: 'The unit saves a time-stamped photo or clip each time someone rings.',
   },
   {
     icon: Smartphone,
-    title: 'Mobile App Call Forwarding',
-    desc: 'Receive doorbell video calls directly on your iOS/Android smartphone when away from home, talk to couriers, and remotely unlock doors.',
+    title: 'Answer on your phone',
+    desc: 'Take door calls on your phone when you are out, and unlock from there.',
   },
   {
     icon: Shield,
-    title: 'Infrared Low-Light Night Vision',
-    desc: 'Built-in infrared LEDs illuminate visitors at nighttime without blinding them, ensuring clear facial identification in total darkness.',
+    title: 'Night vision',
+    desc: "Infrared light shows the visitor's face clearly at night.",
   },
   {
     icon: Lock,
-    title: 'Vandal-Resistant Metal Enclosures',
-    desc: 'Outdoor door stations feature weatherproof (IP65) zinc-alloy or aluminum casing with tamper-detection alarm triggers.',
+    title: 'Tough outdoor unit',
+    desc: 'IP65 weatherproof metal body with a tamper alarm.',
   },
 ]
 
 const capabilities = [
-  'Standalone Villa Video Door Phone Systems (1 Door Station to 1–4 Monitors)',
-  'Multi-Apartment Digital VDP Systems with Centralized Guard Console Integration',
-  '7-Inch and 10-Inch High-Resolution Capacitive Color Touchscreen Indoor Monitors',
-  'Wide-Angle HD (1080p) Door Station Cameras with 120°–140° Field of View',
-  'Two-Wire & IP/PoE Digital VDP Architecture for Easy Retrofitting and New Builds',
-  'Integration with Electronic Rim Locks, Electromagnetic (EM) Locks & Door Strikes',
-  'RFID / Keyfob Proximity Card Reader Built into Outdoor Entry Station',
-  'Inter-Monitor Intercom Calling between Multiple Rooms or Building Floors',
-  'Internal MicroSD Card Slot for Continuous Snapshot & Video Message Recording',
-  'Mobile App Wi-Fi Gateway for Remote Smartphone Answering and Unlock Controls',
-  'Weatherproof IP65 / IK08 Metal Enclosures with Rain-Shield Mounting Hoods',
-  'Annual Maintenance Contracts (AMC), Lock Power Supply Testing & Wiring Repairs',
+  'Villa systems, one door to four screens',
+  'Apartment systems linked to the guard console',
+  '7-inch and 10-inch touchscreen monitors',
+  '1080p wide-angle door cameras, 120° to 140°',
+  '2-wire and IP/PoE systems',
+  'Rim lock, EM lock and door strike connection',
+  'RFID card reader in the door unit',
+  'Room-to-room intercom between monitors',
+  'MicroSD slot for photos and video messages',
+  'Wi-Fi gateway for phone answering and unlock',
+  'IP65 metal door units with rain hoods',
+  'AMC, lock power checks and wiring repair',
 ]
 
 const considerations = [
   {
-    title: 'Backlight & Sunlight Positioning',
-    desc: 'Avoid mounting outdoor camera stations facing direct sunlight. We position cameras to avoid intense glare or specify Wide Dynamic Range (WDR) sensors.',
+    title: 'Keep it out of direct sun',
+    desc: 'A door unit facing the sun shows only glare, so we place it carefully or use WDR.',
   },
   {
-    title: 'Dedicated Lock Power Supply',
-    desc: 'Electronic locks require dedicated 12V/3A DC power supplies. Powering heavy locks directly from the VDP monitor can cause circuit burnout.',
+    title: 'Separate power for the lock',
+    desc: 'Locks need their own 12V supply; powering them from the monitor can burn it out.',
   },
   {
-    title: 'Indoor Monitor Viewing Height',
-    desc: 'Indoor touch screens should be installed at eye level (approx. 1.45m to 1.55m from finished floor) for optimal viewing ergonomics.',
+    title: 'Screen height',
+    desc: 'We fit indoor screens at eye level, about 1.45 to 1.55 m from the floor.',
   },
   {
-    title: '2-Wire vs. IP/PoE System Choice',
-    desc: 'For existing buildings with older bell wiring, 2-wire digital VDP avoids rewiring walls. For new construction, IP/PoE offers the highest flexibility.',
+    title: '2-wire or IP/PoE',
+    desc: 'Old buildings with bell wire suit 2-wire; new buildings are better off with IP/PoE.',
   },
 ]
 
 const applications = [
-  { label: 'Residential Villas & Independent Bungalows', desc: 'Main boundary gate station with multi-floor indoor touch monitors and remote gate release.' },
-  { label: 'Gated Residential Societies & High-Rises', desc: 'Tower entrance digital directory panel linked to individual flat monitors and guard console.' },
-  { label: 'Corporate Office Reception Entrances', desc: 'Controlled visitor entry where receptionists visually verify clients before releasing magnetic locks.' },
-  { label: 'Doctor Clinics & Private Consultations', desc: 'Secure entrance allowing staff to verify patients before opening waiting area doors.' },
-  { label: 'Jewelry & High-Value Retail Showrooms', desc: 'Double-door interlock mantrap systems with high-resolution visual visitor screening.' },
-  { label: 'Apartment Builder Floors', desc: 'Multi-family residential floors with independent calling to floor 1, 2, 3, and 4 from a single gate panel.' },
+  { label: 'Villas and independent houses', desc: 'Gate unit with screens on each floor and gate unlock.' },
+  { label: 'Societies and high-rises', desc: 'Tower entrance panel linked to each flat and the guard console.' },
+  { label: 'Office receptions', desc: 'Reception checks visitors on screen before releasing the magnetic lock.' },
+  { label: 'Clinics', desc: 'Staff see patients at the door before letting them in.' },
+  { label: 'Jewellery and high-value showrooms', desc: 'Double-door interlock with an on-screen check of every visitor.' },
+  { label: 'Builder floors', desc: 'One gate panel that rings each floor separately.' },
 ]
 
 const faqs = [
   {
-    q: 'How does a Video Door Phone (VDP) system work?',
-    a: 'A VDP system consists of an outdoor entry unit containing a camera, microphone, speaker, and call button, linked to one or more indoor touch display monitors. When a visitor presses the call button, the indoor monitor chimes, displays live high-definition video of the visitor, and enables hands-free two-way voice communication. If an electronic lock is connected, the resident can press an unlock button on the monitor to open the door.',
+    q: 'How does a video door phone work?',
+    a: 'A camera unit with a bell button goes outside and a screen goes inside. When someone rings, you see and talk to them. If a lock is connected, you press a button to open the door.',
   },
   {
-    q: 'Can a Video Door Phone open the door automatically?',
-    a: 'Yes. By integrating the VDP monitor with an electronic rim lock, electromagnetic lock (EM lock), or electric door strike, residents can release the door latch directly from the indoor monitor or through their smartphone app without walking to the door.',
+    q: 'Can a video door phone open the door?',
+    a: 'Yes, if it is connected to an electronic rim lock, EM lock or door strike. You open it from the screen or the phone app.',
   },
   {
-    q: 'Can I answer the Video Door Phone on my smartphone when away from home?',
-    a: 'Yes. With our Wi-Fi and IP-enabled VDP models, incoming doorbell calls are forwarded in real time to authorized smartphones via encrypted mobile apps. You can view live video, speak with the visitor, and remotely unlock the door from anywhere with an active internet connection.',
+    q: 'Can I answer the door on my phone when I am away?',
+    a: 'Yes, with our Wi-Fi and IP models. Calls come to your phone, and you can see the visitor, talk and unlock the door over the internet.',
   },
   {
-    q: 'Can multiple indoor monitors be installed in one house or villa?',
-    a: 'Yes. We frequently install multi-monitor setups in duplexes, builder floors, and multi-story villas (e.g., ground floor living room, first floor master bedroom, kitchen). When a visitor rings, all monitors ring simultaneously, and residents can also use the monitors for room-to-room internal intercom calls.',
+    q: 'Can I have more than one indoor screen?',
+    a: 'Yes. We often fit screens on each floor of duplexes, builder floors and villas. All screens ring together, and you can also call room to room.',
   },
   {
-    q: 'Does the system record who visited while I was away?',
-    a: 'Yes. Modern VDP indoor monitors feature internal flash memory or MicroSD card slots that automatically take timestamped photos or 15-second video clips whenever the doorbell is pressed, creating a reliable log of all visitors.',
+    q: 'Does it record who came while I was out?',
+    a: 'Yes. Most indoor screens save a time-stamped photo or short clip each time the bell is pressed, on internal memory or a MicroSD card.',
   },
   {
-    q: 'Can VDP be retrofitted into a home with existing doorbell wiring?',
-    a: 'Yes. Our 2-wire digital VDP technology is specifically designed for retrofit projects. It transmits high-definition digital video, two-way audio, power, and lock control signals over standard 2-core existing bell wire, eliminating the need to break or re-plaster walls.',
+    q: 'Can it use my existing doorbell wiring?',
+    a: 'Yes. Our 2-wire systems carry video, audio, power and lock control over your old 2-core bell wire, so the walls do not need breaking.',
   },
 ]
 
@@ -110,7 +110,7 @@ export default function VdpPage() {
     <ServicePageLayout
       seo={{
         title: 'Video Door Phone (VDP) & Intercom Installation Delhi-NCR | Om Communication Work',
-        description: 'Professional Video Door Phone (VDP) installation, multi-apartment video intercom, indoor touch monitors, electronic lock integration, and AMC maintenance across Delhi, Noida, Gurgaon, and Ghaziabad.',
+        description: 'Video door phone installation for villas, builder floors and apartments, with lock release and AMC in Delhi, Noida, Gurgaon and Ghaziabad.',
         canonical: '/services/vdp',
       }}
       breadcrumbs={[
@@ -120,27 +120,27 @@ export default function VdpPage() {
       hero={{
         eyebrow: 'Video Door Phone Systems',
         h1: "Know who's<br /><span class=\"gradient-text\">at the door.</span>",
-        sub: 'High-definition video entry stations, crystal-clear two-way audio, electronic door lock release, and remote smartphone answering — for villas, builder floors, and residential high-rises across Delhi-NCR.',
+        sub: 'See and talk to visitors, open the door from inside, and answer from your phone. For villas, builder floors and apartments in Delhi-NCR.',
         image: images.services.vdp.userMonitoring,
         imageAlt: 'Video door phone indoor touch screen monitor and visitor identification by Om Communication Work',
       }}
-      overview="A Video Door Phone is the first line of defense for homes, builder floors, and corporate entrances. Om Communication Work installs complete video intercom solutions — from single-villa video doorbell systems with electronic gate lock release to multi-apartment building digital entry directories. Our systems combine wide-angle HD cameras, infrared night vision, capacitive color touch monitors, and smartphone app integration for effortless access control."
+      overview="We fit anything from a single villa doorbell with gate unlock to entry panels for whole apartment buildings, with night vision and phone answering where you need it."
       whyNeeded={{
-        title: 'Why traditional audio doorbells are no longer enough',
-        text: 'Answering a door without visual verification creates serious security vulnerabilities for families, children, and office staff. Engineered Video Door Phone systems deliver:',
+        title: 'Why a plain doorbell is not enough',
+        text: 'Opening the door without seeing who is there is a risk for families and office staff. A video door phone gives you:',
         points: [
-          'Positive facial visual identification before unlocking entrance gates or doors',
-          'Automated timestamped photo/video logging of all visitors and couriers',
-          'Convenient one-touch door unlocking from indoor displays or mobile apps',
-          'Safe screening of unknown visitors without opening main entrance doors',
+          'A clear look at the face before you unlock',
+          'A saved photo of every visitor and courier',
+          'One-touch unlocking from the screen or your phone',
+          'A way to deal with strangers without opening the door',
         ],
       }}
       benefits={benefits}
       capabilities={capabilities}
       considerations={considerations}
       maintenanceInfo={{
-        title: 'VDP Maintenance & Lock Servicing',
-        text: 'Outdoor door stations are exposed to dust, heat, and rain, while electronic door locks experience mechanical wear over thousands of daily cycles. Om Communication provides preventive maintenance plans covering camera lens polishing, audio microphone tuning, electronic lock latch alignment, power supply testing, and cable continuity checks.',
+        title: 'VDP and lock servicing',
+        text: 'Outdoor units take dust, heat and rain, and locks wear out with daily use. Our AMC covers lens cleaning, audio checks, lock alignment, power supply tests and wiring checks.',
         amcLink: '/services/amc',
       }}
       applications={applications}
@@ -152,8 +152,8 @@ export default function VdpPage() {
         { label: 'Structured Cabling & Networking', href: '/services/networking' },
         { label: 'Annual Maintenance Contracts (AMC)', href: '/services/amc' },
       ]}
-      ctaHeadline="Upgrade Your Entryway with a Video Door Phone"
-      ctaSub="Schedule an on-site demonstration and quotation in Delhi, Noida, Gurgaon, or Ghaziabad. Our technicians will inspect your door structure and recommend the ideal VDP system."
+      ctaHeadline="Get a video door phone fitted"
+      ctaSub="We visit your home or office in Delhi-NCR, check the door and wiring, show you a working unit and give you a quote."
     />
   )
 }

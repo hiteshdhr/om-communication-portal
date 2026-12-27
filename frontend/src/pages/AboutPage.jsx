@@ -11,7 +11,7 @@ export default function AboutPage() {
     <div style={{ minHeight: '100vh', background: 'var(--bg-white)', color: 'var(--text-primary)' }}>
       <SEO
         title="About Us | Om Communication Work — Enterprise Security & Infrastructure Solutions"
-        description="Learn about Om Communication Work (OCW), an enterprise security, CCTV surveillance, EPABX telecom, and turnkey infrastructure service provider serving Delhi-NCR."
+        description="Om Communication Work (OCW) installs and maintains CCTV, EPABX intercoms, video door phones, biometric access and cabling across Delhi-NCR."
         canonical="/about"
       />
       <Navbar />
@@ -19,8 +19,8 @@ export default function AboutPage() {
       <div className="inner-page">
         <PageHeader
           crumbs={[{ label: 'About Us' }]}
-          title="Security & Communication Infrastructure"
-          lede="Om Communication Work is a full-lifecycle turnkey engineering provider specializing in on-site security assessment, system design, hardware installation, and long-term AMC maintenance across Delhi-NCR."
+          title="Security and phone systems, fitted by our own team"
+          lede="We visit your site, plan the system, install it ourselves and look after it on an AMC. We work across Delhi-NCR."
         />
 
         {/* Real Consultation Showcase Visual */}
@@ -57,10 +57,10 @@ export default function AboutPage() {
           }}>
             <div>
               <div style={{ color: 'var(--text-on-dark-sub)', fontWeight: 700, fontSize: '0.8rem' }}>
-                Engineering Focus
+                How we work
               </div>
               <div style={{ fontWeight: 800, fontSize: '1.05rem' }}>
-                On-Site Surveys &amp; Direct Field Execution
+                We see the site before we quote
               </div>
             </div>
             <div style={{
@@ -72,13 +72,13 @@ export default function AboutPage() {
               fontWeight: 700,
               color: 'var(--text-on-dark-sub)',
             }}>
-              15+ Years Field Track Record
+              15+ years in the field
             </div>
           </div>
         </div>
 
         {/* Story / Values Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20, marginBottom: 48 }}>
+        <div className="band-tint ov-band" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20, marginBottom: 48 }}>
           <div className="clean-card" style={{ padding: 28 }}>
             <div style={{
               width: 42,
@@ -94,10 +94,10 @@ export default function AboutPage() {
               <Shield size={20} color="#B4233C" />
             </div>
             <h2 style={{ fontSize: '1.2rem', fontWeight: 800, marginBottom: 8, color: 'var(--text-primary)' }}>
-              Solution-First Engineering
+              We plan before we sell
             </h2>
             <p style={{ color: 'var(--text-secondary)', lineHeight: 1.65, fontSize: '0.9rem', margin: 0 }}>
-              We do not sell boxed products blindly. Every installation begins with a detailed on-site assessment of viewing angles, conduit pathways, line counts, and power loads to engineer an optimal layout.
+              We check camera angles, cable routes, line counts and power at your site first.
             </p>
           </div>
 
@@ -116,10 +116,10 @@ export default function AboutPage() {
               <Users size={20} color="#B4233C" />
             </div>
             <h2 style={{ fontSize: '1.2rem', fontWeight: 800, marginBottom: 8, color: 'var(--text-primary)' }}>
-              Dedicated Field Teams
+              Our own technicians
             </h2>
             <p style={{ color: 'var(--text-secondary)', lineHeight: 1.65, fontSize: '0.9rem', margin: 0 }}>
-              Our in-house technicians handle conduit laying, cable pulling, patch panel termination, device calibration, and testing directly, ensuring quality control from start to finish.
+              Our own staff lay conduit, pull cable, terminate, set up and test every job.
             </p>
           </div>
         </div>
@@ -133,16 +133,16 @@ export default function AboutPage() {
           marginBottom: 48,
         }}>
           <h2 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: 16, color: 'var(--text-primary)' }}>
-            Core Systems &amp; Disciplines
+            What we install
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
             {[
-              'IP & HD Analog CCTV Surveillance Systems',
-              'EPABX Intercom & Multi-Line Office Exchanges',
-              'Video Door Phone (VDP) Entry Infrastructure',
-              'Biometric Attendance & Access Control Terminals',
-              'CAT6 Structured Cabling & Server Rack Dressing',
-              'Annual Maintenance Contracts (AMC) with Priority Service Response',
+              'IP and HD CCTV cameras',
+              'EPABX and multi-line office intercoms',
+              'Video door phones',
+              'Biometric attendance and door access',
+              'CAT6 cabling and server racks',
+              'AMC with priority repair visits',
             ].map(item => (
               <div key={item} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <CheckCircle2 size={16} color="#B4233C" />
@@ -153,8 +153,8 @@ export default function AboutPage() {
         </div>
 
         <ClosingCTA
-          title="Ready to plan your security or telecom installation?"
-          text="Contact our engineering team to schedule a physical site inspection anywhere in Delhi-NCR."
+          title="Planning a new security or phone system?"
+          text="Book a site visit and we will come and look at your property anywhere in Delhi-NCR."
         />
       </div>
 

@@ -19,7 +19,7 @@ export default function InstallationPage() {
     <div style={{ minHeight: '100vh', background: 'var(--bg-white)', color: 'var(--text-primary)' }}>
       <SEO
         title="Turnkey Installation & Project Execution Process | OM Communication"
-        description="Learn about OM Communication's 6-stage turnkey engineering and installation process — from on-site survey and conduit piping to network configuration and formal commissioning in Delhi-NCR."
+        description="The six steps OM Communication follows on every CCTV, intercom and cabling job in Delhi-NCR, from site survey and conduit work to testing and handover."
         canonical="/installation"
         schema={{
           '@context': 'https://schema.org',
@@ -67,15 +67,15 @@ export default function InstallationPage() {
             right: 28,
           }}>
             <div style={{ color: 'var(--text-on-dark)', fontWeight: 800, fontSize: '1.25rem', marginBottom: 4 }}>
-              Structured Infrastructure & Certified Workmanship
+              Neat wiring you can trace later
             </div>
             <div style={{ color: 'var(--text-on-dark-sub)', fontSize: '0.875rem' }}>
-              ISI-marked conduit pathways, neat server rack dressing & documented terminations
+              ISI-marked conduit, tidy racks and labelled cable ends
             </div>
           </div>
         </div>
 
-        <div style={{ marginBottom: 56 }}>
+        <div className="band-tint ov-band" style={{ marginBottom: 56 }}>
           <ProcessTimeline bare detailed headingId="install-process" title="The six steps" intro={null} />
         </div>
 
@@ -90,7 +90,7 @@ export default function InstallationPage() {
 
         <ClosingCTA
           title="Planning an installation?"
-          text="Our engineers will visit to check conduit routes and power requirements for your property."
+          text="We will visit to check conduit routes and power at your property."
         />
       </div>
 

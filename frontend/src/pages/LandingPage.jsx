@@ -16,50 +16,50 @@ import { images } from '../assets/imageMap'
 // ─── Data: Editorial Problem → Solution ───────────────────────────────────────
 const EDITORIAL_STORIES = [
   {
-    problem: "Can't see what's happening across your facility?",
+    problem: "Can't see what's going on at your site?",
     service: 'CCTV cameras',
-    heading: 'See everything. Miss nothing.',
-    desc: 'High-definition IP cameras, H.265+ NVR recording, starlight night vision, and encrypted remote multi-device access.',
+    heading: 'See every corner, day and night.',
+    desc: 'HD cameras with night vision, recording on site and live view on your phone.',
     image: images.services.cctv.industrial,
     alt: 'Industrial plant CCTV surveillance camera installation by Om Communication Work',
     href: '/services/cctv',
     cta: 'See CCTV options',
   },
   {
-    problem: 'Need positive visitor verification before opening doors?',
+    problem: "Want to see who's at the gate before you open it?",
     service: 'Video door phones',
     heading: "Know who's at the door.",
-    desc: 'Outdoor video entry stations, capacitive indoor touch screens, electronic lock integration, and visitor snapshot capture.',
+    desc: 'A camera panel outside, a screen inside, door release and a photo of every visitor.',
     image: images.services.vdp.userMonitoring,
     alt: 'Video door phone indoor monitor visitor verification',
     href: '/services/vdp',
     cta: 'See video door phone options',
   },
   {
-    problem: 'Internal desk-to-desk communication becoming slow or costly?',
+    problem: 'Desk-to-desk calls slow, or phone bills too high?',
     service: 'EPABX and office intercom',
-    heading: 'Communication that keeps business moving.',
-    desc: 'Multi-line telephone exchanges, automated call routing, multi-pair riser cabling, and society intercom networks.',
+    heading: 'One phone system for the whole office.',
+    desc: 'Phone exchanges that share your lines across desks, and intercoms for housing societies.',
     image: images.services.epabx.phones,
     alt: 'EPABX office telephone console and intercom network',
     href: '/services/epabx',
     cta: 'See EPABX options',
   },
   {
-    problem: 'Staff attendance records difficult to manage or prone to proxy punching?',
+    problem: 'Attendance register messy, or staff punching in for each other?',
     service: 'Biometric access control',
-    heading: 'Access that knows who belongs.',
-    desc: 'Touchless facial recognition, fingerprint readers, electromagnetic fail-safe door locks, and automated HR attendance export.',
+    heading: 'Only the right people get in.',
+    desc: 'Face and fingerprint readers, magnetic door locks and attendance reports HR can download.',
     image: images.services.biometrics.rfid,
     alt: 'Biometric RFID card and access control terminal',
     href: '/services/biometrics',
     cta: 'See biometric options',
   },
   {
-    problem: 'Network drops and messy cabling causing unexpected downtime?',
+    problem: 'Internet keeps dropping and the cables are a mess?',
     service: 'Structured cabling and networking',
-    heading: 'The infrastructure behind everything.',
-    desc: 'Certified CAT6 copper cabling, server rack cable dressing, patch panel termination, and Gigabit PoE switches.',
+    heading: 'Neat cabling you can trace.',
+    desc: 'CAT6 cabling, tidy server racks, labelled patch panels and Gigabit PoE switches.',
     image: images.services.cabling.serverRack,
     alt: 'Structured cabling server rack and patch panel termination',
     href: '/services/networking',
@@ -174,7 +174,7 @@ function EditorialProblemStories() {
       aria-labelledby="stories-heading"
       style={{
         padding: 'clamp(56px, 7vw, 96px) 0',
-        background: 'var(--bg-white)',
+        background: 'var(--bg-band)',
         borderBottom: '1px solid var(--border-light)',
         position: 'relative',
         transition: 'background-color 0.3s ease',
@@ -184,7 +184,7 @@ function EditorialProblemStories() {
         
         {/* Section Header */}
         <div style={{ marginBottom: 48 }}>
-          <div className="eyebrow">The Challenges We Solve</div>
+          <div className="eyebrow">Common problems</div>
           <h2
             id="stories-heading"
             style={{
@@ -196,10 +196,10 @@ function EditorialProblemStories() {
               margin: '0 0 10px',
             }}
           >
-            Your business shouldn't have blind spots.
+            What people usually call us about.
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', margin: 0, maxWidth: 620 }}>
-            Real-world security and telecommunication challenges solved with site-engineered hardware and clean installation.
+            Five problems we get asked to fix, and what we fit for each.
           </p>
         </div>
 
@@ -260,19 +260,19 @@ function AMCSection() {
   const AMC_COVERAGE = [
     {
       service: 'Quarterly check-ups',
-      detail: 'Quarterly on-site inspection of all camera mounts, lens focus, and NVR storage disks.',
+      detail: 'Every quarter we check camera mounts, focus and recorder hard disks.',
     },
     {
       service: 'Breakdown visits',
-      detail: 'Priority technician response within 4 hours for critical system failure.',
+      detail: 'If a system goes down, a technician responds within 4 hours.',
     },
     {
       service: 'Cable and connection check',
-      detail: 'Annual re-inspection of all conduit raceways, junction boxes, and crimp terminations.',
+      detail: 'Once a year we recheck conduits, junction boxes and cable joints.',
     },
     {
       service: 'Power and battery check',
-      detail: 'UPS battery testing, supply voltage verification, and surge suppressor condition review.',
+      detail: 'We test UPS batteries, supply voltage and surge protectors.',
     },
   ]
 
@@ -296,7 +296,7 @@ function AMCSection() {
 
           {/* Left: Editorial header + CTA */}
           <div>
-            <div className="eyebrow">Annual Maintenance Contracts</div>
+            <div className="eyebrow">Annual maintenance contracts</div>
             <h2
               id="amc-heading"
               style={{
@@ -308,10 +308,10 @@ function AMCSection() {
                 margin: '0 0 14px',
               }}
             >
-              Security doesn't end at installation.
+              Cameras need servicing too.
             </h2>
             <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', lineHeight: 1.65, margin: '0 0 28px' }}>
-              Dust accumulation, power surges, and cable oxidation cause the majority of preventable footage loss events. A structured AMC contract converts unpredictable system failure into scheduled, documented maintenance.
+              Dust, power surges and loose cables are why most footage goes missing. With an AMC, we check everything on a fixed schedule.
             </p>
             <Link
               to="/services/amc"
@@ -364,24 +364,24 @@ function FAQSection() {
 
   const FAQS = [
     {
-      q: 'How many CCTV cameras does a typical business facility need?',
-      a: 'Camera counts depend on the number of entry/exit doors, blind angles, cash counters, perimeter fence lengths, and warehouse aisle layouts. During our on-site survey, OM Communication maps exact focal lengths to eliminate blind spots with the most efficient camera count.',
+      q: 'How many CCTV cameras does my business need?',
+      a: 'It depends on your doors, cash counters, boundary wall and blind corners. We count these on the site visit and place cameras so no corner is missed.',
     },
     {
-      q: 'How is CCTV storage retention planned for 30 to 90 days?',
-      a: 'We calculate hard drive capacities based on camera megapixel resolution, frame rate (15–25 fps), recording mode (continuous vs. motion-activated), and H.265+ smart compression. Storage is sized with built-in buffer capacity to ensure footage is never prematurely overwritten.',
+      q: 'How do you plan 30 to 90 days of recording?',
+      a: 'We size the hard disk from camera resolution, frame rate and whether it records all day or only on motion. We leave spare space so old footage is not overwritten early.',
     },
     {
-      q: 'Can an EPABX system support both internal intercom and external phone lines?',
-      a: 'Yes. An EPABX exchange connects incoming telecom lines (CO lines, PRI, or SIP trunks) and distributes them to internal desk extensions, allowing seamless internal desk-to-desk intercom calling as well as external calling with auto-attendant IVR routing.',
+      q: 'Can an EPABX handle both intercom and outside calls?',
+      a: 'Yes. It shares your incoming phone lines across desk extensions, so staff can call each other and dial out. It can also greet callers with a menu.',
     },
     {
-      q: 'What is the practical difference between CCTV and Access Control?',
-      a: 'CCTV provides passive visual monitoring, recording, and forensic evidence. Access Control actively regulates who can physically open doors, gates, or turnstiles using biometric verification (face/fingerprint) or RFID cards, preventing unauthorized entry before it happens.',
+      q: 'What is the difference between CCTV and access control?',
+      a: 'CCTV watches and records. Access control decides who can open a door or gate, using a face, fingerprint or card.',
     },
     {
-      q: 'How often should commercial security and intercom systems be maintained?',
-      a: 'We recommend scheduled quarterly preventive maintenance (every 3 months). This includes camera lens cleaning, power supply voltage checks, NVR hard drive sector testing, and Krone distribution frame tightening to prevent unexpected recording or communication downtime.',
+      q: 'How often should security and intercom systems be serviced?',
+      a: 'Every three months. We clean lenses, check power supplies, test recorder hard disks and tighten phone wiring terminals.',
     },
   ]
 
@@ -398,7 +398,7 @@ function FAQSection() {
       <div style={{ maxWidth: 880, margin: '0 auto', padding: '0 clamp(16px, 4vw, 32px)' }}>
         {/* Section heading */}
         <div style={{ textAlign: 'center', marginBottom: 40 }}>
-          <div className="eyebrow" style={{ justifyContent: 'center' }}>Practical Guidance</div>
+          <div className="eyebrow" style={{ justifyContent: 'center' }}>Before you call</div>
           <h2
             id="faq-heading"
             style={{
@@ -410,7 +410,7 @@ function FAQSection() {
               margin: '0 0 8px',
             }}
           >
-            Frequently Asked Questions
+            Common questions
           </h2>
         </div>
 
@@ -511,7 +511,7 @@ function FinalCTA() {
           }}
         >
           <div className="eyebrow" style={{ display: 'inline-flex', marginBottom: 12 }}>
-            Turnkey Security &amp; Telecom Solutions
+            Site visits across Delhi-NCR
           </div>
           <h2
             id="cta-heading"
@@ -525,7 +525,7 @@ function FinalCTA() {
               lineHeight: 1.1,
             }}
           >
-            Plan your system with certified field engineers.
+            Let us look at your site first.
           </h2>
           <p style={{
             color: 'var(--text-secondary)',
@@ -534,7 +534,7 @@ function FinalCTA() {
             margin: '0 auto 28px',
             lineHeight: 1.65,
           }}>
-            Tell us about your facility layout and security objectives. Our engineering teams in Delhi-NCR will perform a site inspection and provide a detailed turnkey proposal.
+            Tell us what you want covered. Our Delhi-NCR team will visit, check the site and send you a written proposal.
           </p>
 
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -567,7 +567,7 @@ export default function LandingPage() {
     <div style={{ minHeight: '100vh', background: 'var(--bg-white)', overflowX: 'hidden' }}>
       <SEO
         title="Om Communication Work | CCTV, EPABX, Biometric & Security Systems Delhi-NCR"
-        description="Professional CCTV surveillance, EPABX intercom, video door phone, biometric access control, structured cabling, and turnkey AMC solutions across Delhi, Noida, Gurgaon, and Ghaziabad."
+        description="CCTV, EPABX intercom, video door phone, biometric access, structured cabling and AMC servicing in Delhi, Noida, Gurgaon and Ghaziabad. Book a site visit."
         canonical="/"
       />
       <Navbar />
@@ -588,7 +588,7 @@ export default function LandingPage() {
       <RealProjectsSection />
 
       {/* 6. ENGINEERING METHODOLOGY TIMELINE */}
-      <ProcessTimeline />
+      <ProcessTimeline tone="dark" />
 
       {/* 7. AMC SECTION */}
       <AMCSection />

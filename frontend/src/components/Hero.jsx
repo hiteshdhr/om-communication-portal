@@ -25,38 +25,38 @@ const SLIDES = [
   {
     id: '01',
     eyebrow: 'CCTV and security',
-    title: 'Security infrastructure built for business.',
-    desc: 'CCTV, access control, EPABX, networking and maintenance solutions designed around real business environments.',
+    title: 'Cameras, intercoms and office phones, fitted properly.',
+    desc: 'We install and service CCTV, access control, EPABX and networking for shops, offices and societies across Delhi-NCR.',
     image: images.projects.controlRoom,
     imageAlt: 'Corporate security control room and CCTV monitoring installation by Om Communication Work',
-    imageLabel: 'Integrated Control Room Installation',
+    imageLabel: 'Control room installation',
     primaryCta: { label: 'See our services', path: '/services' },
     secondaryCta: { label: 'Call +91 72177 15296', tel: 'tel:+917217715296' },
-    badges: ['Turnkey Project Execution', 'Delhi-NCR Field Teams', 'Preventive Maintenance Support'],
+    badges: ['Survey to handover', 'Delhi-NCR teams', 'Regular servicing'],
   },
   {
     id: '02',
     eyebrow: 'EPABX and office phones',
-    title: 'Communication that keeps business moving.',
-    desc: 'Multi-line PBX exchanges, high-density society intercoms, and structured copper cabling engineered for clear connectivity.',
+    title: 'Office phones and intercoms, wired neatly.',
+    desc: 'Phone exchanges for offices and intercoms for housing societies, with clean cabling between floors.',
     image: images.services.epabx.phones,
     imageAlt: 'EPABX office telephone console and intercom network installation',
-    imageLabel: 'EPABX & Office Intercom Infrastructure',
-    primaryCta: { label: 'View EPABX Solutions', path: '/services/epabx' },
+    imageLabel: 'EPABX and office intercom',
+    primaryCta: { label: 'See EPABX options', path: '/services/epabx' },
     secondaryCta: { label: 'Book a site visit', path: '/get-help' },
-    badges: ['Multi-Line PBX Systems', 'Society Riser Cabling', 'Direct Field Installation'],
+    badges: ['Multi-line exchanges', 'Society intercoms', 'Fitted by our team'],
   },
   {
     id: '03',
     eyebrow: 'Installation and maintenance',
-    title: 'Surveillance & maintenance executed on site.',
-    desc: 'On-site physical surveys, conduit routing, patch panel termination, and scheduled preventive maintenance across Delhi-NCR.',
+    title: 'Regular servicing, so faults get caught early.',
+    desc: 'We visit every quarter to clean, test and tighten everything, and come out when something breaks.',
     image: images.services.amc.technician,
     imageAlt: 'Security system maintenance technician inspecting server rack during preventive AMC visit',
-    imageLabel: 'Preventive Maintenance & Servicing',
-    primaryCta: { label: 'Explore AMC Plans', path: '/services/amc' },
+    imageLabel: 'Routine servicing visit',
+    primaryCta: { label: 'See AMC plans', path: '/services/amc' },
     secondaryCta: { label: 'Report a fault', path: '/complaint' },
-    badges: ['Quarterly Servicing Audits', 'Emergency Breakdown Visits', 'Delhi-NCR Support Coverage'],
+    badges: ['Quarterly visits', 'Breakdown calls', 'Delhi-NCR coverage'],
   },
 ]
 
@@ -111,7 +111,7 @@ export default function Hero() {
   return (
     <section
       ref={heroRef}
-      aria-label="Security and telecom engineering hero carousel"
+      aria-label="What we install"
       tabIndex={0}
       onKeyDown={handleKeyDown}
       onMouseEnter={() => setIsPaused(true)}

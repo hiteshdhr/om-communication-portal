@@ -9,32 +9,32 @@ import { images } from '../assets/imageMap'
 
 const bundles = [
   {
-    title: 'Residential High-Rise & Society Bundle',
+    title: 'Housing societies and apartments',
     icon: Home,
-    subtitle: 'Integrated Community Safety & Voice Infrastructure',
-    components: ['Perimeter & Gate IP CCTV Surveillance', 'Riser Shaft Multi-Line EPABX Intercom', 'Multi-Apartment Video Door Phones', 'Boom Barrier RFID Vehicle Access', 'Comprehensive Preventative AMC'],
-    desc: 'Single-vendor turnkey accountability eliminating conflicts between separate camera, intercom, and gate automation contractors.'
+    subtitle: 'Gate cameras, intercom and entry for every flat',
+    components: ['Gate and boundary IP cameras', 'Riser shaft intercom to the flats', 'Video door phones for apartments', 'RFID boom barrier for vehicles', 'Yearly AMC with routine checks'],
+    desc: 'One team for cameras, intercom and gate, so no contractor blames another.'
   },
   {
-    title: 'Industrial Plant & Warehouse Bundle',
+    title: 'Factories and warehouses',
     icon: Factory,
-    subtitle: 'Heavy-Duty Industrial Security & Workforce Tracking',
-    components: ['Long-Range Perimeter Night Vision Cameras', 'Loading Bay & Machinery CCTV Monitoring', 'Multi-Shift Biometric Attendance Terminals', 'Metallic Conduit & Server Rack Infrastructure', 'Scheduled Breakdown & Preventative AMC Support'],
-    desc: 'Engineered for demanding manufacturing and logistics environments with surge protection and structured distribution.'
+    subtitle: 'Boundary cameras and shift attendance',
+    components: ['Long-range night vision boundary cameras', 'Cameras on loading bays and machines', 'Biometric attendance for every shift', 'Metal conduit and server rack', 'AMC for breakdowns and routine checks'],
+    desc: 'Built for busy plants, with surge protection and tidy cable runs.'
   },
   {
-    title: 'Corporate Headquarters & Office Bundle',
+    title: 'Offices',
     icon: Building2,
-    subtitle: 'Executive Communication & Smart Access Control',
-    components: ['Multi-Extension Office PABX & IVR System', 'Biometric Access Control on Glass Doors', 'Discreet Corridor & Server Room CCTV', 'Structured CAT6 Data/Voice Cabling', 'Annual Maintenance & Support Contract'],
-    desc: 'Aesthetic, concealed wiring and seamless communication infrastructure tailored for professional corporate workspaces.'
+    subtitle: 'Desk phones and door access',
+    components: ['Office PABX with extensions and IVR', 'Biometric access on glass doors', 'Discreet corridor and server room cameras', 'CAT6 data and voice cabling', 'Yearly maintenance contract'],
+    desc: 'Concealed wiring and clear desk phones for a working office.'
   },
   {
-    title: 'Multi-Branch Commercial & Retail Bundle',
+    title: 'Shops and multi-branch stores',
     icon: Store,
-    subtitle: 'Loss Prevention & Centralized Multi-Store Feeds',
-    components: ['High-Detail POS Cash Counter CCTV', 'Central Remote Feeds for HQ / Owners', 'Stockroom Biometric Entry Authorization', 'Compact Aesthetic Dome Cameras', 'Preventative Operational Maintenance'],
-    desc: 'Multi-outlet loss prevention and remote management for business owners operating across multiple NCR locations.'
+    subtitle: 'Watch every counter from your phone',
+    components: ['Clear cameras on the cash counter', 'Live view of all branches for owners', 'Biometric entry to the stockroom', 'Small dome cameras that blend in', 'Routine maintenance visits'],
+    desc: 'Cut stock loss and check every outlet from your phone.'
   },
 ]
 
@@ -43,7 +43,7 @@ export default function SolutionsPage() {
     <div style={{ minHeight: '100vh', background: 'var(--bg-white)', color: 'var(--text-primary)' }}>
       <SEO
         title="Turnkey Security & Infrastructure Solutions | OM Communication"
-        description="Consolidate CCTV, EPABX intercoms, access control, and structured cabling into unified turnkey solution packages for residential, commercial, and industrial facilities in Delhi-NCR."
+        description="CCTV, EPABX intercom, access control and cabling packages for housing societies, offices, shops and factories in Delhi-NCR, installed by one team."
         canonical="/solutions"
         schema={{
           '@context': 'https://schema.org',
@@ -67,7 +67,7 @@ export default function SolutionsPage() {
         <figure className="sol-collage">
           <img
             src={images.preview.collage}
-            alt="OM Communication turnkey solutions collage spanning structured cabling, AMC maintenance, conduit wiring, and turnkey projects"
+            alt="Collage of OM Communication work: network cabling, AMC maintenance, conduit wiring and building projects"
             style={{ width: '100%', height: 'auto', display: 'block', maxHeight: 420, objectFit: 'cover' }}
             loading="eager"
           />
@@ -76,7 +76,7 @@ export default function SolutionsPage() {
         </figure>
 
         {/* Bundles Grid */}
-        <div className="sg" data-count={bundles.length} style={{ gap: 28, marginBottom: 56 }}>
+        <div className="sg band-tint ov-band" data-count={bundles.length} style={{ gap: 28, marginBottom: 56 }}>
           {bundles.map(b => (
             <div
               key={b.title}
@@ -150,27 +150,27 @@ export default function SolutionsPage() {
           border: '1px solid var(--border-color)'
         }}>
           <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)', textAlign: 'center', marginBottom: 28, letterSpacing: '-0.01em' }}>
-            The Turnkey Single-Vendor Advantage
+            Why use one team for everything
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 24 }}>
             <div style={{ background: 'var(--bg-card)', padding: 20, borderRadius: 10, border: '1px solid var(--border-color)' }}>
-              <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-primary)', marginBottom: 4 }}>15+ Years Track Record</div>
-              <div style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>Hundreds of completed commercial &amp; residential security &amp; intercom projects across Delhi-NCR.</div>
+              <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-primary)', marginBottom: 4 }}>15+ years of work</div>
+              <div style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>Security and intercom jobs for homes and businesses across Delhi-NCR.</div>
             </div>
             <div style={{ background: 'var(--bg-card)', padding: 20, borderRadius: 10, border: '1px solid var(--border-color)' }}>
-              <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-primary)', marginBottom: 4 }}>End-to-End Execution</div>
-              <div style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>Site survey, wiring layout, equipment mounting, IP setup, and ongoing AMC maintenance.</div>
+              <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-primary)', marginBottom: 4 }}>From survey to AMC</div>
+              <div style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>Site survey, wiring, mounting, IP setup and yearly maintenance.</div>
             </div>
             <div style={{ background: 'var(--bg-card)', padding: 20, borderRadius: 10, border: '1px solid var(--border-color)' }}>
-              <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-primary)', marginBottom: 4 }}>Enterprise Brands</div>
-              <div style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>Authorized deployment of Hikvision, CP PLUS, Matrix, Matrix Comsec, and Panasonic hardware.</div>
+              <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-primary)', marginBottom: 4 }}>Brands we fit</div>
+              <div style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>Hikvision, CP PLUS, Matrix, Matrix Comsec and Panasonic.</div>
             </div>
           </div>
         </div>
 
         <ClosingCTA
           title="Have a requirement for your site?"
-          text="Book a site visit and our engineers will put together a package that fits your building."
+          text="Book a site visit and we will suggest a package that fits your building."
         />
       </div>
 

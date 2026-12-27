@@ -10,63 +10,63 @@ import { images } from '../assets/imageMap'
 const services = [
   {
     icon: Camera,
-    title: 'CCTV Surveillance Systems',
+    title: 'CCTV cameras',
     href: '/services/cctv',
     cta: 'See CCTV options',
-    desc: 'High-definition IP and analog video surveillance solutions engineered for 24/7 security monitoring, perimeter protection, and high-capacity recording.',
-    features: ['IP, Dome, Bullet & PTZ Cameras', 'NVR/DVR Configuration & Storage Planning', 'Remote Mobile & Central Monitor Feeds', 'Preventative AMC Health Checks'],
+    desc: 'IP and HD cameras that record round the clock and show live on your phone.',
+    features: ['IP, dome, bullet and PTZ cameras', 'NVR/DVR setup and storage planning', 'Live view on phone and monitor', 'Routine checks under AMC'],
     photo: images.services.cctv.dome,
-    alt: 'Commercial dome CCTV security camera installation'
+    alt: 'Dome CCTV camera fitted at a commercial site'
   },
   {
     icon: Phone,
-    title: 'EPABX & Telecom Intercoms',
+    title: 'EPABX and intercom',
     href: '/services/epabx',
     cta: 'See EPABX options',
-    desc: 'Enterprise PABX systems, multi-line intercoms, Krone module distributions, and riser shaft cabling for high-rises, offices, and factories.',
-    features: ['Multi-Line & Auto-Attendant Setup', 'Society Riser Shaft & Krone Overhaul', 'Beetel Standard & Display Extensions', 'Seamless Flat-to-Gate Communication'],
+    desc: 'Office phone systems and society intercoms, including riser shaft and Krone wiring.',
+    features: ['Multi-line and auto-attendant setup', 'Riser shaft and Krone rewiring', 'Beetel standard and display phones', 'Flat-to-gate calling that works'],
     photo: images.services.epabx.hero,
-    alt: 'Enterprise EPABX telecom rack and structured office telephone cabling'
+    alt: 'Office EPABX rack and telephone cabling'
   },
   {
     icon: DoorOpen,
-    title: 'Video Door Phone (VDP) Systems',
+    title: 'Video door phones',
     href: '/services/vdp',
     cta: 'See video door phone options',
-    desc: 'Multi-apartment and villa VDP solutions with high-clarity video panels, two-way audio, and automated door latch integration.',
-    features: ['Multi-Apartment IP Video Networks', 'Villa Entry Kits with 7-Inch Screens', 'Night-Vision Outdoor Calling Stations', 'Access Control Integration'],
+    desc: 'See and talk to visitors at the door, then open the latch from inside.',
+    features: ['IP video door phones for apartments', 'Villa kits with 7-inch screens', 'Night-vision outdoor call units', 'Links to door access control'],
     photo: images.services.vdp.hero,
-    alt: 'Indoor video door phone access verification and communication touchscreen monitor'
+    alt: 'Indoor video door phone screen'
   },
   {
     icon: Fingerprint,
-    title: 'Biometric Access Control',
+    title: 'Biometric access control',
     href: '/services/biometrics',
     cta: 'See biometric options',
-    desc: 'Multi-modal access control and time-attendance terminals utilizing biometric fingerprint, RFID cards, and verification logs.',
-    features: ['Face Recognition & Fingerprint Readers', 'Automated Time & Attendance Logging', 'Magnetic Lock & Turnstile Integration', 'Audit Trail & Entry Permission Sets'],
+    desc: 'Fingerprint, face and card readers for attendance and door entry, with logs.',
+    features: ['Face and fingerprint readers', 'Automatic attendance records', 'Magnetic locks and turnstiles', 'Entry logs and access rights'],
     photo: images.services.biometrics.hero,
-    alt: 'High-accuracy optical fingerprint and biometric access terminal'
+    alt: 'Fingerprint access terminal on a wall'
   },
   {
     icon: Network,
-    title: 'Networking & Structured Cabling',
+    title: 'Networking and cabling',
     href: '/services/networking',
     cta: 'See networking options',
-    desc: 'Enterprise CAT6 / CAT6A data & voice cabling, server rack assembly, patch panel dressing, and PoE network infrastructure.',
-    features: ['D-Link / Schneider Certified Cabling', 'Server Rack & Patch Panel Dressing', 'PoE Switch & Managed Distribution', 'Fluke / Continuity Certified Testing'],
+    desc: 'CAT6 and CAT6A cabling, server racks, patch panels and PoE switches.',
+    features: ['D-Link and Schneider cabling', 'Rack and patch panel dressing', 'PoE and managed switches', 'Fluke or continuity testing'],
     photo: images.services.networking.rack,
-    alt: 'Structured CAT6 network cabling and server rack installation'
+    alt: 'CAT6 network cabling in a server rack'
   },
   {
     icon: Wrench,
-    title: 'AMC & Maintenance Contracts',
+    title: 'AMC and maintenance',
     href: '/services/amc',
     cta: 'See AMC plans',
-    desc: 'Comprehensive Annual Maintenance Contracts (AMC) with scheduled preventative audits, priority technician dispatch, and cabling health care.',
-    features: ['Scheduled Preventative Audits', 'Prompt Technician Dispatch', 'Camera, NVR & PSU Health Diagnostics', 'Emergency Breakdown Repair'],
+    desc: 'A yearly contract with scheduled check-ups and priority visits when something breaks.',
+    features: ['Scheduled check-up visits', 'Quick technician visits', 'Camera, NVR and power supply checks', 'Breakdown repairs'],
     photo: images.services.amc.rackMaintenance,
-    alt: 'OM Communication technician conducting scheduled preventative maintenance on server rack'
+    alt: 'OM Communication technician doing a scheduled check on a server rack'
   },
 ]
 
@@ -75,7 +75,7 @@ export default function ServicesOverviewPage() {
     <div style={{ minHeight: '100vh', background: 'var(--bg-white)', color: 'var(--text-primary)' }}>
       <SEO
         title="Enterprise Security & Telecom Services | OM Communication"
-        description="Explore our full spectrum of enterprise security solutions: CCTV surveillance, EPABX intercom networks, Video Door Phones, biometric access control, networking, and turnkey AMC maintenance in Delhi-NCR."
+        description="CCTV, EPABX intercom, video door phones, biometric access, network cabling and AMC for homes, societies, offices and factories in Delhi-NCR."
         canonical="/services"
         schema={{
           '@context': 'https://schema.org',
@@ -95,7 +95,7 @@ export default function ServicesOverviewPage() {
           lede="We design, install and maintain CCTV, intercoms, access control and cabling for homes, housing societies, offices and factories across Delhi-NCR."
         />
 
-        <div className="sg ov-grid" data-count={services.length}>
+        <div className="sg ov-grid band-tint ov-band" data-count={services.length}>
           {services.map(s => (
             <article key={s.title} className="ov-card">
               {s.photo && <img className="ov-img" src={s.photo} alt={s.alt} loading="lazy" />}

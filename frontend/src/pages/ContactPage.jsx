@@ -35,7 +35,7 @@ export default function ContactPage() {
   async function handleSubmit(e) {
     e.preventDefault()
     if (!form.clientName || !form.phone) {
-      toast.error('Please provide your name and phone number.')
+      toast.error('Please add your name and phone number.')
       return
     }
     setLoading(true)
@@ -44,17 +44,17 @@ export default function ContactPage() {
       setSubmitted(true)
       toast.success('Site visit requested. An engineer will call you to fix a time.')
     } catch (err) {
-      toast.error(err.response?.data?.error || 'Submission failed. Please call us directly.')
+      toast.error(err.response?.data?.error || 'That did not go through. Please call us on +91 72177 15296.')
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg-white)', color: 'var(--text-primary)' }}>
+    <div className="form-backdrop" style={{ minHeight: '100vh', color: 'var(--text-primary)' }}>
       <SEO
         title="Contact Us & Book a Site Survey | OM Communication"
-        description="Get in touch with OM Communication. Call +91 72177 15296, message via WhatsApp, or submit a request for an on-site security and intercom assessment across Delhi-NCR."
+        description="Call OM Communication on +91 72177 15296, WhatsApp us, or book a site visit for CCTV, intercom and security work anywhere in Delhi-NCR."
         canonical="/contact"
         schema={{
           '@context': 'https://schema.org',
@@ -69,7 +69,7 @@ export default function ContactPage() {
         <PageHeader
           crumbs={[{ label: 'Contact' }]}
           title="Get in touch or book a site visit"
-          lede="Speak directly with our technical team to schedule an on-site inspection or request an engineered proposal for your property in Delhi-NCR."
+          lede="Call, WhatsApp or fill in the form. We will visit your site in Delhi-NCR and send you a quote."
         />
 
         <div className="ct-grid">
@@ -110,13 +110,7 @@ export default function ContactPage() {
           </aside>
 
           {/* Right Column: Contact / Site Survey Form */}
-          <div style={{
-            background: 'var(--bg-card)',
-            borderRadius: 14,
-            border: '1px solid var(--border-color)',
-            boxShadow: '0 4px 16px rgba(0,0,0,0.03)',
-            padding: 32
-          }}>
+          <div className="ct-form-card">
             {submitted ? (
               <div style={{ textAlign: 'center', padding: '40px 20px' }}>
                 <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'rgba(22, 163, 74, 0.1)', border: '2px solid #16A34A', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
@@ -139,12 +133,12 @@ export default function ContactPage() {
                   Book a site visit
                 </h2>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginBottom: 24 }}>
-                  Fill out the form below and an engineer will schedule a site visit.
+                  Fill this in and an engineer will call to fix a visit.
                 </p>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16, marginBottom: 16 }}>
                   <div style={{ gridColumn: 'span 2' }}>
-                    <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>Full Name *</label>
+                    <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>Full name *</label>
                     <input
                       className="form-input"
                       placeholder="e.g. Rajesh Sharma"
@@ -155,7 +149,7 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>Phone Number *</label>
+                    <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>Phone number *</label>
                     <input
                       className="form-input"
                       placeholder="+91 98765 43210"
@@ -166,7 +160,7 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>Email Address</label>
+                    <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>Email</label>
                     <input
                       className="form-input"
                       type="email"
@@ -177,10 +171,10 @@ export default function ContactPage() {
                   </div>
 
                   <div style={{ gridColumn: 'span 2' }}>
-                    <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>Company / Society / RWA Name</label>
+                    <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>Company, society or RWA name</label>
                     <input
                       className="form-input"
-                      placeholder="e.g. Green Heights RWA or Industrial Plant"
+                      placeholder="e.g. Green Heights RWA"
                       value={form.companyName}
                       onChange={e => setForm(f => ({ ...f, companyName: e.target.value }))}
                     />
@@ -188,23 +182,23 @@ export default function ContactPage() {
                 </div>
 
                 <div style={{ marginBottom: 16 }}>
-                  <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>Property / Facility Type</label>
+                  <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>Type of property</label>
                   <select
                     className="form-input"
                     value={form.facilityType}
                     onChange={e => setForm(f => ({ ...f, facilityType: e.target.value }))}
                   >
-                    <option value="Residential Society">Residential Society / High-Rise RWA</option>
-                    <option value="Factory / Industrial">Factory / Industrial Plant / Warehouse</option>
-                    <option value="Commercial Office">Commercial / Corporate Office</option>
-                    <option value="Retail Chain">Retail Chain / Commercial Showroom</option>
-                    <option value="Independent Villa">Independent Villa / Kothi</option>
-                    <option value="Other Facility">Other Facility</option>
+                    <option value="Residential Society">Housing society or RWA</option>
+                    <option value="Factory / Industrial">Factory or warehouse</option>
+                    <option value="Commercial Office">Office</option>
+                    <option value="Retail Chain">Shop or showroom</option>
+                    <option value="Independent Villa">Independent house or kothi</option>
+                    <option value="Other Facility">Something else</option>
                   </select>
                 </div>
 
                 <div style={{ marginBottom: 20 }}>
-                  <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>Services Required</label>
+                  <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>What do you need?</label>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 8 }}>
                     {['CCTV Surveillance', 'EPABX & Telecom', 'Video Door Phone', 'Biometric Access', 'AMC Maintenance', 'Structured Cabling'].map(svc => (
                       <button
@@ -221,11 +215,11 @@ export default function ContactPage() {
                 </div>
 
                 <div style={{ marginBottom: 24 }}>
-                  <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>Project Details / Site Description</label>
+                  <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>Anything we should know?</label>
                   <textarea
                     className="form-input"
                     rows={3}
-                    placeholder="Briefly describe your site challenges, number of towers/entrances, or timeline..."
+                    placeholder="Number of towers or gates, what is not working, when you need it done"
                     value={form.message}
                     onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
                     style={{ resize: 'vertical' }}

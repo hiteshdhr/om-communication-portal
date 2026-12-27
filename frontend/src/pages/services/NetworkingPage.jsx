@@ -5,103 +5,103 @@ import { images } from '../../assets/imageMap'
 const benefits = [
   {
     icon: Zap,
-    title: 'High-Speed Gigabit Throughput',
-    desc: 'Certified CAT6 and CAT6A solid copper cabling delivers 1Gbps to 10Gbps bandwidth with minimal packet loss and zero latency bottlenecks.',
+    title: 'Gigabit speed',
+    desc: 'CAT6 and CAT6A copper cable carries 1 to 10 Gbps without slowdowns.',
   },
   {
     icon: Server,
-    title: 'Clean, Structured Server Racks',
-    desc: 'High-density patch panel termination, wire managers, and custom color-coded patch cords keep server rooms organized, accessible, and easily serviceable.',
+    title: 'Neat server racks',
+    desc: 'Patch panels, cable managers and colour-coded cords keep the rack tidy and easy to service.',
   },
   {
     icon: Shield,
-    title: 'Interference-Free Conduit Routing',
-    desc: 'Cables routed through ISI-marked PVC and GI conduit are shielded from electromagnetic noise emitted by high-voltage electrical lines and machinery.',
+    title: 'Away from power lines',
+    desc: 'ISI-marked PVC and GI conduit keeps data cable clear of electrical noise.',
   },
   {
     icon: Layers,
-    title: 'Modular & Future-Proof Scalability',
-    desc: 'A standardized structured layout allows network engineers to add new workstations, Wi-Fi access points, and IP cameras without disrupting ongoing network operations.',
+    title: 'Easy to add more',
+    desc: 'New desks, Wi-Fi points and cameras plug in without disturbing the rest.',
   },
   {
     icon: Cable,
-    title: 'Comprehensive Port & Cable Labeling',
-    desc: 'Every wall faceplate, patch panel port, and network drop is systematically labeled per EIA/TIA-606 standards, so future troubleshooting, moves and additions are fast and error-free.',
+    title: 'Every port labelled',
+    desc: 'Every faceplate and patch port is labelled to EIA/TIA-606, so faults are quick to trace.',
   },
   {
     icon: Network,
-    title: 'High-Power PoE Network Integration',
-    desc: 'Power over Ethernet (PoE/PoE+) switches deliver data and electrical power simultaneously to CCTV cameras, IP phones, and Wi-Fi access points over a single CAT6 cable.',
+    title: 'PoE for cameras and phones',
+    desc: 'One CAT6 cable carries both data and power to cameras, IP phones and Wi-Fi points.',
   },
 ]
 
 const capabilities = [
-  'CAT6, CAT6A, and CAT7 UTP/FTP Structured Cabling for Offices & Data Centers',
-  'Fiber Optic Cable Pulling & Splicing for High-Speed Long-Distance Building Backbones',
-  'Server Rack Supply, Assembly & Cable Dressing (4U, 6U, 9U, 12U, 24U, 42U Enclosures)',
-  '24-Port and 48-Port High-Density Patch Panel Termination & Port Mapping',
-  'Managed & Unmanaged Gigabit PoE/PoE+ Network Switch Installation & VLAN Setup',
-  'ISI-Marked PVC Heavy-Duty Conduit, GI Metal Pipes, Raceways & Cable Trays',
-  'Dual-Band & Wi-Fi 6 Wireless Access Point (WAP) Strategic Placement & Installation',
-  'Modular RJ45 Keystone Jack Wall Outlets and Under-Desk Faceplates',
-  'End-to-End Continuity, Wire-Map, and Speed Certification Testing',
-  'Cable De-Cluttering & Server Rack Re-Organization for Existing Facilities',
-  'Network UPS Battery Backup Integration for Zero-Downtime Infrastructure',
-  'Annual Maintenance Contracts (AMC), Port Audits & Network Expansion Support',
+  'CAT6, CAT6A and CAT7 cabling',
+  'Fibre laying and splicing between buildings',
+  'Server racks from 4U to 42U, fitted and dressed',
+  '24 and 48-port patch panel termination',
+  'PoE switch installation and VLAN setup',
+  'PVC conduit, GI pipe, raceways and cable trays',
+  'Wi-Fi 6 access point planning and fitting',
+  'RJ45 wall outlets and under-desk faceplates',
+  'Continuity, wire-map and speed testing',
+  'Clean-up of messy racks and cabling',
+  'UPS backup for network equipment',
+  'AMC, port checks and network expansion',
 ]
 
 const considerations = [
   {
-    title: 'Separation from Electrical Lines',
-    desc: 'Data cables must run at least 12 inches (30cm) away from parallel high-voltage AC electrical lines to avoid electromagnetic cross-talk and data packet drop.',
+    title: 'Distance from power cables',
+    desc: 'Run data cable at least 30 cm from parallel power cables to avoid interference.',
   },
   {
-    title: 'Cable Bend Radius & Pulling Tension',
-    desc: 'CAT6 cables must not be bent sharply or pulled with excessive force during installation, as micro-deformations inside the copper twisted pairs cause signal loss.',
+    title: 'Bending and pulling',
+    desc: 'Sharp bends or hard pulling damage the pairs inside CAT6 and cause signal loss.',
   },
   {
-    title: 'Server Rack Ventilation & Depth',
-    desc: 'Ensure the server rack has sufficient depth (e.g. 600mm to 1000mm) and ventilation fans to accommodate deep servers, switches, and UPS batteries.',
+    title: 'Rack depth and cooling',
+    desc: 'Pick a 600 to 1000 mm deep rack with fans for switches and UPS.',
   },
   {
-    title: 'Solid Pure Copper vs. CCA Wires',
-    desc: 'We strictly install 100% pure electrolytic solid copper cables. Cheaper Copper Clad Aluminum (CCA) cables suffer from high resistance, overheating, and PoE failure.',
+    title: 'Pure copper, not CCA',
+    desc: 'We only use pure copper cable; cheap copper-clad aluminium overheats and fails on PoE.',
   },
 ]
 
 const applications = [
-  { label: 'Corporate Offices & IT Hubs', desc: 'Workstation LAN drops, server room racks, boardroom conferencing lines, and Wi-Fi access points.' },
-  { label: 'Manufacturing Plants & Warehouses', desc: 'Rugged GI conduit cabling connecting shop floors, logistics terminals, and PoE cameras.' },
-  { label: 'Residential Societies & Apartments', desc: 'Central internet distribution hubs, intercom riser backbones, and clubhouse networking.' },
-  { label: 'Educational Campuses & Institutions', desc: 'Computer labs, smart classrooms, library networking, and multi-block fiber backbones.' },
-  { label: 'Commercial Retail Chains & Malls', desc: 'Point of Sale (POS) network points, inventory scanner Wi-Fi, and surveillance drops.' },
-  { label: 'Data Rooms & Server Closets', desc: 'Structured patch panel dressing, cable tray organization, and rack cooling optimization.' },
+  { label: 'Offices and IT hubs', desc: 'Desk LAN points, server racks, meeting rooms and Wi-Fi.' },
+  { label: 'Factories and warehouses', desc: 'GI conduit cabling to shop floors, terminals and PoE cameras.' },
+  { label: 'Housing societies', desc: 'Internet distribution, intercom riser backbone and clubhouse network.' },
+  { label: 'Schools and colleges', desc: 'Computer labs, smart classrooms, libraries and fibre between blocks.' },
+  { label: 'Shops and malls', desc: 'Billing counter points, scanner Wi-Fi and camera points.' },
+  { label: 'Server rooms', desc: 'Patch panel dressing, cable trays and better rack airflow.' },
 ]
 
 const faqs = [
   {
-    q: 'What is structured cabling and why is it better than standard wiring?',
-    a: 'Structured cabling is a standardized, organized architecture for building telecommunication and data networks. Instead of messy point-to-point cables running directly from devices to routers, structured cabling runs all cables to centralized patch panels in a server rack. This ensures reliable signal quality, clean cable organization, easy troubleshooting, and effortless scalability as your organization grows.',
+    q: 'What is structured cabling and why is it better?',
+    a: 'Every cable runs from desks and devices to patch panels in one rack, instead of straight to the router. That keeps the signal stable, the cables tidy, faults easy to trace and expansion simple.',
   },
   {
-    q: 'What is the practical difference between CAT5e, CAT6, and CAT6A cables?',
-    a: 'CAT5e supports speeds up to 1Gbps at 100MHz bandwidth over 100 meters. CAT6 supports 1Gbps reliably over 100 meters and up to 10Gbps over shorter distances (up to 37–55 meters) with 250MHz bandwidth and tighter pair twisting to reduce noise. CAT6A supports 10Gbps over the full 100-meter run at 500MHz bandwidth. For all modern commercial office and surveillance installations, CAT6 or CAT6A is the industry standard.',
+    q: 'What is the difference between CAT5e, CAT6 and CAT6A?',
+    a: 'CAT5e and CAT6 both carry 1 Gbps up to 100 metres, and CAT6 can also do 10 Gbps up to about 37 to 55 metres. CAT6A carries 10 Gbps over the full 100 metres. For new offices and camera systems, use CAT6 or CAT6A.',
   },
   {
-    q: 'Why is pure copper cabling mandatory for PoE (Power over Ethernet)?',
-    a: 'Power over Ethernet (PoE) delivers direct electrical current alongside data to power IP cameras, phones, and access points. Pure bare copper wires have very low electrical resistance, ensuring stable power delivery without voltage drops or heat buildup. Substandard Copper Clad Aluminum (CCA) cables have high resistance, which causes severe voltage drops, overheating, and can destroy PoE equipment.',
+    q: 'Why does PoE need pure copper cable?',
+    a: 'PoE sends power down the same cable as data. Pure copper carries it without voltage drop or heat. Copper-clad aluminium (CCA) has higher resistance, so it overheats and can damage PoE devices.',
   },
   {
-    q: 'Can you clean up and re-organize our existing messy server rack?',
-    a: 'Yes. Om Communication provides complete server rack de-cluttering and dressing services across Delhi-NCR. We trace and label unlabeled cables, install horizontal and vertical cable managers, replace tangled long cables with custom-sized color-coded patch cords, and re-terminate damaged ports without extended business downtime.',
+    q: 'Can you clean up our messy server rack?',
+    a: 'Yes. We trace and label every cable, fit cable managers, swap long tangled leads for right-length patch cords and redo damaged ports, without long shutdowns.',
   },
   {
-    q: 'Do you also design and install Wi-Fi wireless networks?',
-    a: 'Yes. We perform Wi-Fi signal coverage planning and install enterprise dual-band Wireless Access Points (WAPs) powered by PoE switches, providing seamless roaming, high bandwidth, and zero dead zones across multi-floor offices, warehouses, and campuses.',
+    q: 'Do you set up Wi-Fi as well?',
+    a: 'Yes. We plan coverage and fit dual-band access points powered from PoE switches, so offices, warehouses and campuses get signal on every floor.',
   },
   {
-    q: 'Do you provide AMC support for network infrastructure?',
-    a: 'Yes. Our networking AMC agreements include periodic patch panel continuity audits, switch port health monitoring, rack fan and thermal inspection, UPS battery load testing, and priority technician dispatch for broken network points.',
+    q: 'Do you offer AMC for network cabling?',
+    a: 'Yes. Our AMC covers patch panel tests, switch port checks, rack fan and heat checks, UPS battery tests and a technician visit when a network point stops working.',
   },
 ]
 
@@ -110,7 +110,7 @@ export default function NetworkingPage() {
     <ServicePageLayout
       seo={{
         title: 'Structured Cabling & Networking Infrastructure Delhi-NCR | Om Communication Work',
-        description: 'Professional CAT6/CAT6A structured cabling, LAN network installation, server rack cable dressing, patch panel termination, PoE switch setup, and AMC maintenance across Delhi, Noida, Gurgaon, and Ghaziabad.',
+        description: 'CAT6 and CAT6A structured cabling, LAN setup, server rack dressing and PoE switches, with AMC in Delhi, Noida, Gurgaon and Ghaziabad.',
         canonical: '/services/networking',
       }}
       breadcrumbs={[
@@ -120,27 +120,27 @@ export default function NetworkingPage() {
       hero={{
         eyebrow: 'Networking & Structured Cabling',
         h1: 'The infrastructure<br /><span class="gradient-text">behind everything.</span>',
-        sub: 'High-speed CAT6/CAT6A cabling, certified server rack dressing, patch panel termination, Gigabit PoE switches, and ISI conduit raceways — the dependable backbone for your enterprise technology across Delhi-NCR.',
+        sub: 'CAT6 cabling, tidy server racks, labelled patch panels and PoE switches for offices, factories and societies in Delhi-NCR.',
         image: images.services.cabling.serverRack,
         imageAlt: 'Structured cabling server rack and network patch panel installation by Om Communication Work',
       }}
-      overview="Every modern electronic security, communication, and IT system depends entirely on the physical network infrastructure supporting it. Om Communication Work designs and deploys certified structured cabling systems — from small office 24-port LAN setups to multi-floor corporate IT backbones and industrial fiber connections. We ensure organized server rack dressing, standardized port labeling, and high-performance throughput across Delhi-NCR."
+      overview="Cameras, phones, biometrics and computers all depend on the cable behind them. We lay it, label it and test it, from a 24-port office to multi-floor buildings and fibre links."
       whyNeeded={{
-        title: 'Why unstructured, ad-hoc network wiring cripples operations',
-        text: 'Unorganized tangle of loose cables without proper conduit leads to unexpected network drops, severe cross-talk, hardware overheating, and hours of costly downtime during minor troubleshooting. Engineered structured cabling delivers:',
+        title: 'Why messy wiring costs you time',
+        text: 'Loose cables without conduit cause dropped connections, interference, overheating and hours lost on small faults. Structured cabling gives you:',
         points: [
-          'Gigabit-ready structured cabling with proper shielding and power separation to minimise electromagnetic interference',
-          'Meticulously organized server racks and labeled ports enabling instant maintenance',
-          'Stable, high-wattage PoE delivery to CCTV cameras, biometric readers, and Wi-Fi APs',
-          'Long-term modular scalability allowing rapid addition of new workstations and hardware',
+          'Gigabit cable kept clear of power lines',
+          'Tidy racks and labelled ports for quick repairs',
+          'Steady PoE power for cameras, readers and Wi-Fi',
+          'Room to add new desks and devices easily',
         ],
       }}
       benefits={benefits}
       capabilities={capabilities}
       considerations={considerations}
       maintenanceInfo={{
-        title: 'Networking & Structured Cabling AMC Support',
-        text: 'Network hardware and cables are subject to physical movement, dust accumulation in switch fans, accidental port damage, and power surges. Our preventive networking AMC contracts include quarterly patch panel continuity testing, switch port diagnostics, server rack cleaning, thermal checks, and priority on-site technician dispatch.',
+        title: 'Network and cabling AMC',
+        text: 'Cables get knocked, switch fans fill with dust and power surges damage ports. Our AMC covers quarterly patch panel tests, port checks, rack cleaning, heat checks and on-site visits.',
         amcLink: '/services/amc',
       }}
       applications={applications}
@@ -152,8 +152,8 @@ export default function NetworkingPage() {
         { label: 'Video Door Phone (VDP)', href: '/services/vdp' },
         { label: 'Annual Maintenance Contracts (AMC)', href: '/services/amc' },
       ]}
-      ctaHeadline="Plan Your Structured Cabling or Network Setup"
-      ctaSub="Schedule a technical site survey with our network engineers in Delhi-NCR. We will assess your node count, design optimal conduit routes, and provide a clear, itemized proposal."
+      ctaHeadline="Planning new cabling or a network?"
+      ctaSub="We count your points on site in Delhi-NCR, plan the cable routes and give you an itemised quote."
     />
   )
 }

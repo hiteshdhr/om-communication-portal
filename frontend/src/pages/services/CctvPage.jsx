@@ -5,103 +5,103 @@ import { images } from '../../assets/imageMap'
 const benefits = [
   {
     icon: Eye,
-    title: 'Zero-Blind-Spot Coverage',
-    desc: 'Strategic optical focal calculations ensure comprehensive coverage of entry gates, perimeter fences, corridors, and blind angles.',
+    title: 'No blind spots',
+    desc: 'We plan camera angles to cover gates, boundary walls, corridors and corners.',
   },
   {
     icon: HardDrive,
-    title: 'H.265+ High-Density Recording',
-    desc: 'Smart video compression reduces storage consumption by up to 50% while preserving crystal-clear evidence recording up to 4K resolution.',
+    title: 'More days of recording',
+    desc: 'H.265+ compression stores more days of footage on the same hard disk.',
   },
   {
     icon: Smartphone,
-    title: 'Encrypted Remote Viewing',
-    desc: 'Secure live streams and playback accessible from iOS, Android, macOS, and Windows workstations with multi-tier role permissions.',
+    title: 'Watch on your phone',
+    desc: 'See live and recorded video on your phone or laptop, with separate logins per user.',
   },
   {
     icon: Zap,
-    title: 'Color Night Vision & IR Detection',
-    desc: 'Low-light sensors and infrared illuminators deliver actionable identification (faces and license plates) even in complete darkness.',
+    title: 'Clear video at night',
+    desc: 'Infrared and colour night cameras show faces and number plates after dark.',
   },
   {
     icon: Shield,
-    title: 'Intelligent Motion & Perimeter Alerts',
-    desc: 'Configure tripwire and intrusion zones that trigger immediate mobile notifications, deterring unauthorized access before breaches occur.',
+    title: 'Alerts on your phone',
+    desc: 'Mark a line or zone, and your phone gets an alert when someone crosses it.',
   },
   {
     icon: Lock,
-    title: 'Tamper-Resistant Infrastructure',
-    desc: 'ISI-marked GI/PVC conduits protect video and power lines from vandalism, weather wear, and electromagnetic interference.',
+    title: 'Cables in proper conduit',
+    desc: 'ISI-marked PVC or GI pipe protects the wiring from weather, damage and tampering.',
   },
 ]
 
 const capabilities = [
-  'IP CCTV Systems (2MP, 4MP, 8MP / 4K UHD Ultra-High Resolution)',
-  'HD Analog / Turbo HD Surveillance Systems for Cost-Effective Retrofits',
-  'Network Video Recorders (NVR) with RAID Redundancy & Hot-Swappable Bays',
-  'Digital Video Recorders (DVR) with H.265+ Compression',
-  'Pan-Tilt-Zoom (PTZ) Optical Zoom Cameras with Preset Patrol Tours',
-  'ColorVu / Full-Color Low-Light & Starlight Night Vision Sensors',
-  'Power over Ethernet (PoE) Architecture & High-Capacity PoE Switches',
-  'Centralized Monitoring Room Setup & Multi-Display Video Wall Matrix',
-  'Concealed PVC and Surface GI Metal Conduit Installation',
-  'Remote Cloud P2P Streaming & Static IP Dedicated Surveillance Routing',
-  'Automated Motion Detection, Tripwire Crossing, and Area Intrusion Analytics',
-  'Preventive Maintenance, Lens Calibration & Camera Realignment Services',
+  'IP cameras, 2MP up to 4K',
+  'HD analog cameras for low-cost upgrades',
+  'NVRs with RAID and hot-swap drive bays',
+  'DVRs with H.265+ compression',
+  'PTZ cameras with optical zoom and patrols',
+  'Colour night vision and starlight cameras',
+  'PoE switches and PoE camera wiring',
+  'Control room setup and video walls',
+  'Concealed PVC and surface GI conduit',
+  'Phone viewing over cloud or static IP',
+  'Motion, line-crossing and intrusion alerts',
+  'Lens cleaning, realignment and routine checks',
 ]
 
 const considerations = [
   {
-    title: 'Resolution vs. Storage Retention',
-    desc: 'Higher megapixel counts (e.g., 4K) require balanced compression (H.265+) and calculated HDD capacity to achieve 30 to 90 days of retention.',
+    title: 'Resolution vs. storage days',
+    desc: 'Higher resolution needs bigger hard disks; we size them for 30 to 90 days.',
   },
   {
-    title: 'Indoor vs. Outdoor Enclosures',
-    desc: 'Outdoor cameras require IP66/IP67 weatherproofing and IK10 vandal resistance to survive dust, monsoon rain, and heat extremes.',
+    title: 'Indoor or outdoor cameras',
+    desc: 'Outdoor cameras need IP66/IP67 weatherproof, vandal-proof bodies to last through dust, rain and heat.',
   },
   {
-    title: 'Lighting & Glare Conditions',
-    desc: 'Entrances with strong backlight need True WDR (Wide Dynamic Range 120dB) cameras to avoid silhouettes and capture facial clarity.',
+    title: 'Bright light at entrances',
+    desc: 'Gates facing strong backlight need WDR cameras, or faces come out as dark shadows.',
   },
   {
-    title: 'Power Backup & Surge Protection',
-    desc: 'NVRs and PoE switches must be backed by online UPS systems and surge protectors to ensure continuous recording during power cuts.',
+    title: 'Backup power',
+    desc: 'Put the NVR and PoE switch on a UPS so recording continues during power cuts.',
   },
 ]
 
 const applications = [
-  { label: 'Corporate Offices & IT Parks', desc: 'Reception access, server room monitoring, cubicle areas, and parking surveillance.' },
-  { label: 'Manufacturing Plants & Factories', desc: 'Perimeter protection, assembly floor oversight, raw material storage, and loading bays.' },
-  { label: 'Residential Societies & Apartments', desc: 'Boundary walls, entry/exit boom barriers, lift lobbies, and children play areas.' },
-  { label: 'Retail Stores & Commercial Showrooms', desc: 'Cash counter monitoring, aisle surveillance, loss prevention, and customer footfall.' },
-  { label: 'Warehouses & Logistics Hubs', desc: 'High-ceiling long-range lens coverage, loading docks, and inventory dispatch areas.' },
-  { label: 'Hospitals & Educational Campuses', desc: 'Corridor monitoring, public entry gates, emergency wards, and campus perimeters.' },
+  { label: 'Offices and IT parks', desc: 'Reception, server room, work floor and parking.' },
+  { label: 'Factories', desc: 'Boundary, shop floor, store room and loading bay.' },
+  { label: 'Housing societies', desc: 'Boundary walls, gates, lift lobbies and play areas.' },
+  { label: 'Shops and showrooms', desc: 'Cash counter, aisles and stock areas.' },
+  { label: 'Warehouses', desc: 'Long-range cameras for high ceilings, loading docks and dispatch.' },
+  { label: 'Hospitals and schools', desc: 'Corridors, entry gates, emergency wards and campus boundaries.' },
 ]
 
 const faqs = [
   {
-    q: 'What is the key difference between IP CCTV and HD Analog systems?',
-    a: 'IP CCTV cameras transmit digital video data over standard CAT6 Ethernet cables using TCP/IP networking, delivering superior resolutions (up to 4K), power over Ethernet (PoE), and onboard edge analytics. HD Analog systems use coaxial cabling (RG59) connected to a DVR; they are budget-friendly and great for simple residential or small retail setups, but lack the network scalability and advanced intelligence of IP systems.',
+    q: 'What is the difference between IP and HD analog CCTV?',
+    a: 'IP cameras run on CAT6 network cable, give higher resolution (up to 4K) and take power over the same cable. HD analog cameras use coaxial cable to a DVR. They cost less and suit small homes and shops.',
   },
   {
-    q: 'How many days of CCTV recording can be stored?',
-    a: 'Storage duration depends on the number of cameras, recording resolution (e.g. 2MP vs 4MP), frame rate (15–25 fps), compression standard (H.265+ saves ~50% over H.264), and whether recording is continuous or motion-triggered. During the site survey, OM Communication calculates the exact hard drive capacity required for your target retention period (typically 15, 30, 60, or 90 days).',
+    q: 'How many days of recording can I store?',
+    a: 'It depends on the number of cameras, the resolution, and whether you record all the time or only on motion. We work out the hard disk size at the site visit, usually for 15 to 90 days.',
   },
   {
-    q: 'Can I view CCTV footage on my phone when outside the premises?',
-    a: 'Yes. We configure encrypted P2P cloud services and dedicated DDNS/static IP mobile applications for iOS and Android. As long as the NVR/DVR is connected to an active internet connection, authorized administrators can view live multi-channel video, playback recorded events, and receive push notifications from anywhere in the world.',
+    q: 'Can I watch my cameras on my phone when I am away?',
+    a: 'Yes. We set up the app on Android or iPhone. As long as the recorder has internet, you can see live video, play back recordings and get alerts.',
   },
   {
     q: 'How does night vision work in complete darkness?',
-    a: 'Modern surveillance systems use two primary night vision technologies: Infrared (IR) LEDs, which illuminate scenes invisibly to human eyes producing crisp black-and-white night footage, and Full-Color/ColorVu technology, which utilizes ultra-large aperture lenses (F1.0) and advanced low-light sensors with warm supplemental LED lighting to produce vivid, full-color footage 24/7.',
+    a: 'Most cameras use infrared light, which you cannot see, and record in black and white. Colour night cameras use a wide lens and a small warm light to record in colour.',
   },
   {
-    q: 'What happens to CCTV recording during power outages?',
-    a: 'We design surveillance installations with dedicated online UPS (Uninterruptible Power Supply) systems supporting the NVR, PoE switches, and all connected cameras. This ensures continuous, uninterrupted recording and video protection during mains power cuts and electrical transitions.',
+    q: 'What happens to recording during a power cut?',
+    a: 'We put the recorder, switch and cameras on a UPS, so recording carries on during a power cut.',
   },
   {
-    q: 'Do you provide maintenance for existing third-party CCTV setups?',
-    a: 'Yes. Om Communication offers Annual Maintenance Contracts (AMC) and repair services for existing CCTV installations across Delhi-NCR, including camera realignment, lens cleaning, cable rewiring, NVR firmware upgrades, power supply replacement, and storage recovery.',
+    q: 'Do you maintain CCTV systems installed by someone else?',
+    a: 'Yes. We take AMC and repair work on existing systems across Delhi-NCR: camera realignment, lens cleaning, rewiring, NVR firmware updates, power supply replacement and storage recovery.',
   },
 ]
 
@@ -110,7 +110,7 @@ export default function CctvPage() {
     <ServicePageLayout
       seo={{
         title: 'CCTV Installation & Surveillance Systems Delhi-NCR | Om Communication Work',
-        description: 'Professional IP CCTV and HD surveillance system design, camera installation, NVR setup, remote mobile monitoring, and AMC maintenance across Delhi, Noida, Gurgaon, and Ghaziabad.',
+        description: 'IP and HD CCTV camera installation, NVR setup, phone viewing and AMC maintenance in Delhi, Noida, Gurgaon and Ghaziabad.',
         canonical: '/services/cctv',
       }}
       breadcrumbs={[
@@ -120,27 +120,27 @@ export default function CctvPage() {
       hero={{
         eyebrow: 'CCTV Surveillance Systems',
         h1: 'See everything.<br /><span class="gradient-text">Miss nothing.</span>',
-        sub: 'High-definition IP surveillance, smart night vision, centralized video storage, and encrypted remote access — engineered for commercial, industrial, and residential protection across Delhi-NCR.',
+        sub: 'IP cameras, night vision, recording and phone viewing for homes, shops, offices and factories in Delhi-NCR.',
         image: images.services.cctv.industrial,
         imageAlt: 'Industrial CCTV surveillance camera and monitoring installation by Om Communication Work',
       }}
-      overview="CCTV surveillance is the primary foundation of any electronic security architecture. Om Communication Work provides complete turnkey CCTV solutions — from site layout inspection and camera focal planning to structured cabling, NVR storage calculation, and centralized control room integration. Whether securing a corporate campus in Noida, an industrial warehouse in Greater Noida, or a residential community in Gurgaon, our installations deliver reliable, clear, and legally defensible visual evidence 24/7."
+      overview="We handle the whole job, from planning camera positions and laying cables to setting up the recorder and the app on your phone."
       whyNeeded={{
-        title: 'Why professional surveillance is vital for your facility',
-        text: 'Consumer-grade DIY cameras often fail in commercial environments due to unshielded cabling, poor night resolution, limited storage retention, and wireless signal drops. Professional engineered CCTV provides:',
+        title: 'Why a proper CCTV setup matters',
+        text: 'Cheap DIY cameras drop Wi-Fi, blur at night and run out of storage. A properly installed system gives you:',
         points: [
-          'Deterrence of theft, vandalism, and unauthorized intrusion before incidents occur',
-          'Conclusive forensic evidence with timestamped, tamper-evident high-definition video',
-          'Real-time situational awareness across multi-acre perimeters and complex facilities',
-          'Operational compliance and safety oversight for manufacturing and commercial teams',
+          'Fewer thefts, because people can see the cameras',
+          'Clear, time-stamped footage when you need proof',
+          'A live view of every gate and corner from one screen',
+          'An eye on staff safety and work areas',
         ],
       }}
       benefits={benefits}
       capabilities={capabilities}
       considerations={considerations}
       maintenanceInfo={{
-        title: 'CCTV Maintenance & Preventive Health Checks',
-        text: 'Surveillance hardware operates continuously in demanding indoor and outdoor conditions. Dust on camera domes, loose BNC/RJ45 terminations, hard drive sector degradation, and power fluctuations can cause critical recording failures when you need footage most. Our comprehensive CCTV AMC plans include quarterly physical inspections, lens cleaning, voltage testing, storage health checks, and priority breakdown response.',
+        title: 'CCTV maintenance',
+        text: 'Dust on domes, loose connectors and ageing hard disks can stop recording without warning. Our AMC covers quarterly visits, lens cleaning, power checks and hard disk checks.',
         amcLink: '/services/amc',
       }}
       applications={applications}
@@ -152,8 +152,8 @@ export default function CctvPage() {
         { label: 'Structured Cabling & Networking', href: '/services/networking' },
         { label: 'Annual Maintenance Contracts (AMC)', href: '/services/amc' },
       ]}
-      ctaHeadline="Need Professional CCTV Installation or Upgrades?"
-      ctaSub="Our certified surveillance engineers will survey your premises in Delhi-NCR, assess optical coverage requirements, and deliver a detailed, transparent proposal."
+      ctaHeadline="Need CCTV installed or upgraded?"
+      ctaSub="We visit your site in Delhi-NCR, check where the cameras should go and give you a written quote."
     />
   )
 }

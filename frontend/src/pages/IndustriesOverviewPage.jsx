@@ -9,49 +9,49 @@ import { images } from '../assets/imageMap'
 
 const industries = [
   {
-    title: 'Residential Societies & High-Rise Apartments',
+    title: 'Housing societies and apartments',
     href: '/industries/residential',
     cta: 'Systems for housing societies',
     photo: images.industries.residential.cctv,
-    alt: 'High-rise residential society perimeter CCTV security and intercom wiring',
-    desc: 'Complete security and intercom infrastructure for gated complexes, multi-tower RWAs, and condominium towers.',
-    solutions: ['Perimeter & Gate CCTV Coverage', 'Multi-Floor Riser Shaft Intercom Networks', 'Video Door Phones & Boom Barrier Integration', 'Long-Term Preventative Society AMC'],
+    alt: 'Gate and boundary CCTV at a high-rise housing society',
+    desc: 'Cameras, intercom and gate systems for gated societies and multi-tower RWAs.',
+    solutions: ['Gate and boundary cameras', 'Riser shaft intercom to every floor', 'Video door phones and boom barriers', 'Society AMC'],
   },
   {
-    title: 'Factories, Industrial Plants & Warehouses',
+    title: 'Factories and warehouses',
     href: '/industries/factories',
     cta: 'Systems for factories and warehouses',
     photo: images.industries.industrial.factory,
-    alt: 'Industrial manufacturing factory long-range perimeter CCTV monitoring',
-    desc: 'Heavy-duty surveillance, perimeter breach detection, loading bay monitoring, and shift-based biometric attendance.',
-    solutions: ['Industrial PTZ & Long-Range Night Vision', 'Shift-Based Biometric Access & Attendance', 'Conduit Wiring for Demanding Areas', 'Loading Bay & Machinery Monitoring'],
+    alt: 'Long-range boundary CCTV camera at a factory',
+    desc: 'Boundary cameras, loading bay monitoring and shift-wise biometric attendance.',
+    solutions: ['PTZ and long-range night vision', 'Shift-wise biometric attendance', 'Conduit wiring for rough areas', 'Cameras on loading bays and machines'],
   },
   {
-    title: 'Commercial & Corporate Offices',
+    title: 'Offices',
     href: '/industries/offices',
     cta: 'Systems for offices',
     photo: images.industries.commercial.controlRoom,
-    alt: 'Modern corporate office facility central security control room',
-    desc: 'Integrated office communication, biometric glass-door entry, visitor screening, and structured network cabling.',
-    solutions: ['Executive PABX & Multi-Line Extension Setup', 'Biometric Access on Glass Doors', 'Visitor Screening & Video Verification', 'Server Rack & Structured CAT6 Wiring'],
+    alt: 'Security control room in an office building',
+    desc: 'Office phones, glass-door access, visitor checks and network cabling.',
+    solutions: ['PABX with multi-line extensions', 'Biometric access on glass doors', 'Video check for visitors', 'Server rack and CAT6 wiring'],
   },
   {
-    title: 'Retail Chains & Commercial Outlets',
+    title: 'Shops and retail chains',
     href: '/industries/retail',
     cta: 'Systems for shops and showrooms',
     photo: images.industries.commercial.monitoring,
-    alt: 'Multi-store retail chain centralized CCTV surveillance and transaction monitoring',
-    desc: 'Loss prevention surveillance, cash counter monitoring, employee attendance logging, and multi-store central view.',
-    solutions: ['Cash Counter & POS Detail CCTV', 'Multi-Store Remote Monitoring Feeds', 'Staff Attendance & Store Entry Control', 'Preventative Maintenance AMC Support'],
+    alt: 'CCTV monitor showing billing counters across several stores',
+    desc: 'Counter cameras, staff attendance and one view of all your stores.',
+    solutions: ['Cash counter cameras', 'Phone view of every store', 'Staff attendance and entry control', 'AMC for routine checks'],
   },
   {
-    title: 'Schools, Colleges & Coaching Institutes',
+    title: 'Schools, colleges and coaching centres',
     href: '/industries/schools',
     cta: 'Systems for schools and institutes',
     photo: images.services.cctv.dome,
-    alt: 'Dome CCTV camera for indoor school corridor surveillance',
-    desc: 'Campus surveillance, gate visitor control, staff attendance, and intercom between the office, staff rooms, and gate.',
-    solutions: ['Gate, Corridor & Playground CCTV', 'Gate Visitor Intercom & Video Door Phones', 'Staff Biometric Attendance', 'Computer Lab & Office Network Cabling'],
+    alt: 'Dome CCTV camera for a school corridor',
+    desc: 'Campus cameras, gate visitor control, staff attendance and office-to-gate intercom.',
+    solutions: ['Gate, corridor and playground cameras', 'Gate intercom and video door phones', 'Staff biometric attendance', 'Computer lab and office cabling'],
   },
 ]
 
@@ -60,7 +60,7 @@ export default function IndustriesOverviewPage() {
     <div style={{ minHeight: '100vh', background: 'var(--bg-white)', color: 'var(--text-primary)' }}>
       <SEO
         title="Industries We Secure | OM Communication"
-        description="Tailored security and communication infrastructure solutions for residential societies, manufacturing factories, corporate offices, and retail chains across Delhi-NCR."
+        description="CCTV, intercom and access control for housing societies, factories, offices, shops and schools across Delhi-NCR."
         canonical="/industries"
         schema={{
           '@context': 'https://schema.org',
@@ -80,7 +80,7 @@ export default function IndustriesOverviewPage() {
           lede="A housing society, a factory and a school each need different cameras, access control and intercoms. Pick yours to see what we usually install."
         />
 
-        <div className="sg ov-grid" data-count={industries.length}>
+        <div className="sg ov-grid band-tint ov-band" data-count={industries.length}>
           {industries.map(ind => (
             <article key={ind.title} className="ov-card">
               <img className="ov-img" src={ind.photo} alt={ind.alt} loading="lazy" />
@@ -100,7 +100,7 @@ export default function IndustriesOverviewPage() {
 
         <ClosingCTA
           title="Not sure what your site needs?"
-          text="Our engineers visit your facility anywhere in Delhi-NCR to check cable routes, power supply and hardware scope."
+          text="We visit your site anywhere in Delhi-NCR to check cable routes, power and what hardware you need."
         />
       </div>
 

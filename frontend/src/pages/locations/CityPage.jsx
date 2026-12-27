@@ -7,12 +7,12 @@ import Breadcrumbs from '../../components/Breadcrumbs'
 import { SERVICE_AREAS, findServiceArea } from '../../data/serviceAreas'
 
 const SERVICES = [
-  { label: 'CCTV Camera Installation', detail: 'HD and IP cameras, NVR/DVR setup, and mobile viewing.', href: '/services/cctv' },
-  { label: 'EPABX & Intercom Systems', detail: 'Office PABX, society intercom, and line rewiring.', href: '/services/epabx' },
-  { label: 'Video Door Phones', detail: 'Door and gate video calling for homes and flats.', href: '/services/vdp' },
-  { label: 'Biometric & Access Control', detail: 'Fingerprint, face and RFID attendance and door access.', href: '/services/biometrics' },
-  { label: 'Networking & Structured Cabling', detail: 'CAT6 cabling, racks, patch panels, and Wi-Fi points.', href: '/services/networking' },
-  { label: 'Annual Maintenance (AMC)', detail: 'Scheduled check-ups and priority breakdown support.', href: '/services/amc' },
+  { label: 'CCTV camera installation', detail: 'HD and IP cameras, NVR/DVR setup and viewing on your phone.', href: '/services/cctv' },
+  { label: 'EPABX and intercom systems', detail: 'Office PABX, society intercom and line rewiring.', href: '/services/epabx' },
+  { label: 'Video door phones', detail: 'Door and gate video calling for homes and flats.', href: '/services/vdp' },
+  { label: 'Biometric and access control', detail: 'Fingerprint, face and RFID attendance and door access.', href: '/services/biometrics' },
+  { label: 'Networking and cabling', detail: 'CAT6 cabling, racks, patch panels and Wi-Fi points.', href: '/services/networking' },
+  { label: 'Annual maintenance (AMC)', detail: 'Scheduled check-ups and priority visits when something breaks.', href: '/services/amc' },
 ]
 
 const sectionTitle = { fontSize: '1.3rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 18px', letterSpacing: '-0.01em' }
@@ -66,7 +66,7 @@ export default function CityPage() {
     <div style={{ minHeight: '100vh', background: 'var(--bg-white)', color: 'var(--text-primary)' }}>
       <SEO
         title={`CCTV Installation in ${area.name} | EPABX, Intercom & Biometric | Om Communication Work`}
-        description={`CCTV camera installation, EPABX and intercom, video door phones, biometric access and AMC in ${area.name}, ${area.region}. Request a callback from Om Communication Work.`}
+        description={`CCTV camera installation, EPABX and intercom, video door phones, biometric access and AMC in ${area.name}, ${area.region}. Book a site visit with Om Communication Work.`}
         canonical={`/cctv-installation/${area.slug}`}
         schema={buildSchema(area, window.location.origin)}
       />
@@ -79,7 +79,7 @@ export default function CityPage() {
           <MapPin size={14} /> {area.name}, {area.region}
         </div>
         <h1 style={{ fontSize: 'clamp(1.8rem, 3.6vw, 2.6rem)', fontWeight: 800, margin: 0, letterSpacing: '-0.02em', lineHeight: 1.15, maxWidth: 760 }}>
-          CCTV, EPABX &amp; Security System Installation in {area.name}
+          CCTV, EPABX and security system installation in {area.name}
         </h1>
         <p style={{ color: 'var(--text-secondary)', marginTop: 14, fontSize: '1.02rem', maxWidth: 720, lineHeight: 1.65 }}>
           {area.intro}
@@ -102,7 +102,7 @@ export default function CityPage() {
           </div>
         </section>
 
-        <section style={{ marginBottom: 56 }}>
+        <section className="band-tint ov-band" style={{ marginBottom: 56 }}>
           <h2 style={sectionTitle}>Services available in {area.name}</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16 }}>
             {SERVICES.map(s => (
@@ -130,9 +130,9 @@ export default function CityPage() {
           <h2 style={sectionTitle}>How a booking works</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 720 }}>
             {[
-              'Share your requirement through the callback form or by phone.',
-              'Our team calls you to understand the site and, where needed, plans a site visit.',
-              'You receive a quotation before any work starts.',
+              'Call us or fill in the form with what you need.',
+              'We call back to understand the site and fix a visit if needed.',
+              'You get a quotation before any work starts.',
             ].map(step => (
               <div key={step} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: '0.92rem', color: 'var(--text-primary)' }}>
                 <CheckCircle2 size={17} color="var(--red-primary)" style={{ flexShrink: 0, marginTop: 2 }} />
@@ -160,7 +160,7 @@ export default function CityPage() {
         <div style={{ background: 'var(--bg-blush)', border: '1px solid var(--border-red)', borderRadius: 14, padding: 36, textAlign: 'center' }}>
           <h2 style={{ fontSize: '1.4rem', fontWeight: 800, margin: '0 0 10px' }}>Need a security system in {area.name}?</h2>
           <p style={{ color: 'var(--text-secondary)', maxWidth: 520, margin: '0 auto 22px', fontSize: '0.95rem', lineHeight: 1.6 }}>
-            Tell us your site type and requirement. Our team will call you back.
+            Tell us what kind of site it is and what you need. We will call you back.
           </p>
           <Link to="/get-help" className="btn-primary" style={{ padding: '12px 28px' }}>
             Book a site visit <ChevronRight size={16} />

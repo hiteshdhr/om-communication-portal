@@ -19,10 +19,10 @@ const SPACE_OPTIONS = [
 ]
 
 const SYSTEM_OPTIONS = [
-  { id: 'cctv', label: 'CCTV Surveillance', service: 'CCTV Surveillance', icon: Cctv, hint: 'IP, HD, Dome & Night-Vision Cameras' },
-  { id: 'biometric', label: 'Biometric / Access Control', service: 'Biometric Access Control', icon: FingerprintPattern, hint: 'Face, Fingerprint & Door Locks' },
-  { id: 'epabx', label: 'EPABX / Intercom', service: 'EPABX & Telecom', icon: PhoneCall, hint: 'Office Extensions & Society Intercoms' },
-  { id: 'complete', label: 'Complete Security Setup', service: 'Complete Security Setup', icon: ShieldCheck, hint: 'Full Site Survey & Multi-System Install' },
+  { id: 'cctv', label: 'CCTV Surveillance', service: 'CCTV Surveillance', icon: Cctv, hint: 'IP, HD, dome and night-vision cameras' },
+  { id: 'biometric', label: 'Biometric / Access Control', service: 'Biometric Access Control', icon: FingerprintPattern, hint: 'Face, fingerprint and door locks' },
+  { id: 'epabx', label: 'EPABX / Intercom', service: 'EPABX & Telecom', icon: PhoneCall, hint: 'Office extensions and society intercoms' },
+  { id: 'complete', label: 'Complete Security Setup', service: 'Complete Security Setup', icon: ShieldCheck, hint: 'Site survey and several systems together' },
 ]
 
 const REQ_OPTIONS = [
@@ -34,24 +34,24 @@ const REQ_OPTIONS = [
 
 const FAQS = [
   {
-    q: 'How quickly can OM Communication Works install a CCTV system in Delhi-NCR?',
-    a: 'Most residential and small office installations are completed within 1–2 working days. Larger commercial or multi-site projects may take 3–7 days depending on scope. Contact us for a site-specific timeline.',
+    q: 'How quickly can you install CCTV in Delhi-NCR?',
+    a: 'Most homes and small offices take 1–2 working days. Bigger commercial or multi-site jobs take 3–7 days. We give you a timeline after seeing the site.',
   },
   {
-    q: 'Do you offer AMC plans for CCTV and EPABX systems?',
-    a: 'Yes. We offer comprehensive AMC plans covering preventive maintenance visits, priority support calls, and discounted parts replacement for CCTV, EPABX, biometric, and networking systems.',
+    q: 'Do you offer AMC plans for CCTV and EPABX?',
+    a: 'Yes. An AMC covers routine check-up visits, priority repair calls and discounted parts for CCTV, EPABX, biometric and network systems.',
   },
   {
-    q: 'What areas in Delhi-NCR do you serve?',
-    a: 'We serve all of Delhi, including East Delhi and Shahdara, along with Noida, Greater Noida, Gurugram, Ghaziabad, and Faridabad.',
+    q: 'Which areas in Delhi-NCR do you cover?',
+    a: 'All of Delhi, including East Delhi and Shahdara, plus Noida, Greater Noida, Gurugram, Ghaziabad and Faridabad.',
   },
   {
-    q: 'Can you service systems installed by another company?',
-    a: 'Yes. We can service, repair, and maintain most standard CCTV, EPABX, biometric, and networking systems regardless of the original installer. We assess the system during the first visit.',
+    q: 'Can you repair a system another company installed?',
+    a: 'Yes. We service most standard CCTV, EPABX, biometric and network systems, whoever fitted them. We check the system on the first visit.',
   },
   {
-    q: 'What does a new CCTV installation typically cost?',
-    a: 'Cost depends on the number of cameras, camera type, recording storage, and site conditions. Share your requirement through the form above and we will prepare a quotation for your site.',
+    q: 'How much does a new CCTV installation cost?',
+    a: 'It depends on how many cameras, which type, how much recording storage and the site itself. Fill in the form above and we will send a quote for your site.',
   },
 ]
 
@@ -121,9 +121,9 @@ function SystemCards({ id, title, value, onChange }) {
 function SelectorPanel({ space, system, req, setSpace, setSystem, setReq }) {
   return (
     <div className="gf-steps">
-      <PillGroup id="gf-step-space" title="Step 1 — Your Space" options={SPACE_OPTIONS} value={space} onChange={setSpace} />
-      <SystemCards id="gf-step-system" title="Step 2 — System Needed" value={system} onChange={setSystem} />
-      <PillGroup id="gf-step-req" title="Step 3 — Requirement" options={REQ_OPTIONS} value={req} onChange={setReq} />
+      <PillGroup id="gf-step-space" title="Step 1: Your property" options={SPACE_OPTIONS} value={space} onChange={setSpace} />
+      <SystemCards id="gf-step-system" title="Step 2: System needed" value={system} onChange={setSystem} />
+      <PillGroup id="gf-step-req" title="Step 3: What you need done" options={REQ_OPTIONS} value={req} onChange={setReq} />
     </div>
   )
 }
@@ -260,7 +260,6 @@ function LeadForm({ space, system, req }) {
 
       <button type="submit" className="btn-primary gf-submit" disabled={loading}>
         {loading ? 'Submitting…' : 'Book a site visit'}
-        {!loading && <ChevronRight size={16} />}
       </button>
 
       <a className="gf-wa-btn" href={`https://wa.me/${WA_NUMBER}?text=${waText}`} target="_blank" rel="noopener noreferrer">
@@ -334,43 +333,43 @@ function FaqAccordion() {
 const SOLUTIONS = [
   {
     icon: Cctv,
-    title: 'CCTV Camera Installation in Delhi-NCR',
-    summary: 'IP and HD camera systems for homes, shops, offices and factories.',
-    points: ['IP & HD Night-Vision Cameras', 'Mobile Live View & NVR Setup', 'Free Site Survey & Wiring Plan'],
+    title: 'CCTV camera installation in Delhi-NCR',
+    summary: 'IP and HD cameras for homes, shops, offices and factories.',
+    points: ['IP and HD night-vision cameras', 'Live view on phone and NVR setup', 'Free site survey and wiring plan'],
     to: '/services/cctv',
-    link: 'CCTV surveillance services',
+    link: 'CCTV installation details',
   },
   {
     icon: FingerprintPattern,
-    title: 'Biometric Attendance & Access Control',
+    title: 'Biometric attendance and access control',
     summary: 'Attendance and door access for offices, factories and society gates.',
-    points: ['Face & Fingerprint Attendance', 'RFID Cards & Electronic Door Locks', 'Software Setup & Staff Enrolment'],
+    points: ['Face and fingerprint attendance', 'RFID cards and electronic door locks', 'Software setup and staff enrolment'],
     to: '/services/biometrics',
-    link: 'Biometric and access control systems',
+    link: 'Biometric and access control details',
   },
   {
     icon: PhoneCall,
-    title: 'EPABX & Intercom Systems',
+    title: 'EPABX and intercom systems',
     summary: 'Office phone extensions and society intercoms, installed and repaired.',
-    points: ['Desk Extensions & Reception Console', 'Flat-to-Gate Society Intercom', 'Line Repair & System Expansion'],
+    points: ['Desk extensions and reception console', 'Flat-to-gate society intercom', 'Line repair and adding extensions'],
     to: '/services/epabx',
-    link: 'EPABX and intercom solutions',
+    link: 'EPABX and intercom details',
   },
 ]
 
 const SITE_TYPES = [
-  { icon: House, title: 'Homes & Apartments', text: 'Gate cameras, video door phones and smart locks.', to: '/industries/residential' },
+  { icon: House, title: 'Homes and apartments', text: 'Gate cameras, video door phones and smart locks.', to: '/industries/residential' },
   { icon: Building2, title: 'Offices', text: 'CCTV, biometric attendance, door access and EPABX.', to: '/industries/offices' },
-  { icon: Factory, title: 'Factories & Warehouses', text: 'Perimeter night-vision cameras and shift attendance.', to: '/industries/factories' },
-  { icon: Building, title: 'Housing Societies', text: 'Gate and basement CCTV with flat-to-gate intercom.', to: '/industries/residential' },
+  { icon: Factory, title: 'Factories and warehouses', text: 'Night-vision boundary cameras and shift attendance.', to: '/industries/factories' },
+  { icon: Building, title: 'Housing societies', text: 'Gate and basement CCTV with flat-to-gate intercom.', to: '/industries/residential' },
 ]
 
 const MORE_LINKS = [
-  { to: '/services/vdp', label: 'Video Door Phones' },
-  { to: '/services/networking', label: 'Networking & Structured Cabling' },
-  { to: '/services/amc', label: 'Annual Maintenance (AMC)' },
-  { to: '/services', label: 'All Services' },
-  { to: '/projects', label: 'Completed Projects' },
+  { to: '/services/vdp', label: 'Video door phones' },
+  { to: '/services/networking', label: 'Networking and cabling' },
+  { to: '/services/amc', label: 'Annual maintenance (AMC)' },
+  { to: '/services', label: 'All services' },
+  { to: '/projects', label: 'Completed projects' },
 ]
 
 // A full-width coloured band with the page's content width inside it.
@@ -416,7 +415,7 @@ function HowItWorks() {
 function SiteTypes() {
   return (
     <Band>
-      <h2 className="gf-band-title">Security Systems for Homes, Offices, Factories &amp; Societies</h2>
+      <h2 className="gf-band-title">Security systems for homes, offices, factories and societies</h2>
       <div className="gf-type-grid">
         {SITE_TYPES.map(type => (
           <Link key={type.title} to={type.to} className="gf-type-card">
@@ -437,8 +436,8 @@ function CoverageSection() {
     <Band tone="soft">
       <div className="gf-band-head">
         <div>
-          <h2 className="gf-band-title">Areas We Cover in Delhi-NCR</h2>
-          <p className="gf-band-lead">Across Delhi, including East Delhi and Shahdara, and all major NCR cities.</p>
+          <h2 className="gf-band-title">Areas we cover in Delhi-NCR</h2>
+          <p className="gf-band-lead">All of Delhi, including East Delhi and Shahdara, and the main NCR cities.</p>
         </div>
         <span className="gf-dispatch-badge"><Zap size={14} aria-hidden="true" /> Most installs done in 1–2 working days</span>
       </div>
@@ -448,7 +447,7 @@ function CoverageSection() {
             <MapPin size={18} aria-hidden="true" />
             <span>
               <strong>{area.name}</strong>
-              <small>CCTV Installation in {area.name}</small>
+              <small>CCTV installation in {area.name}</small>
             </span>
             <ChevronRight size={16} aria-hidden="true" />
           </Link>
@@ -483,9 +482,9 @@ function SeoContent() {
   return (
     <>
       <Band>
-        <h2 className="gf-seo-title">CCTV, Biometric &amp; EPABX Solutions for Homes and Businesses in Delhi-NCR</h2>
+        <h2 className="gf-seo-title">CCTV, biometric and EPABX systems for homes and businesses in Delhi-NCR</h2>
         <p className="gf-band-lead">
-          Installing and maintaining security and telecom systems across Delhi, Noida, Gurugram, Ghaziabad and Faridabad for over 15 years.
+          We have installed and looked after security and phone systems across Delhi, Noida, Gurugram, Ghaziabad and Faridabad for over 15 years.
         </p>
         <div className="gf-sol-grid">
           {SOLUTIONS.map(item => <SolutionCard key={item.title} item={item} />)}
@@ -495,7 +494,7 @@ function SeoContent() {
       <SiteTypes />
       <CoverageSection />
       <Band>
-        <h2 className="gf-band-title">Frequently Asked Questions</h2>
+        <h2 className="gf-band-title">Common questions</h2>
         <FaqAccordion />
       </Band>
       <CtaBanner />
@@ -504,9 +503,9 @@ function SeoContent() {
 }
 
 const TRUST_ITEMS = [
-  { label: '15+ Years Experience' },
-  { label: 'Serving All of Delhi-NCR' },
-  { label: 'Homes & Businesses' },
+  { label: '15+ years in the trade' },
+  { label: 'All of Delhi-NCR' },
+  { label: 'Homes and businesses' },
 ]
 
 export default function GetHelpPage() {
@@ -519,17 +518,17 @@ export default function GetHelpPage() {
     <div style={{ minHeight: '100vh', background: 'var(--bg-white)', color: 'var(--text-primary)' }}>
       <SEO
         title="CCTV, EPABX & Security Installation in Delhi-NCR | OM Communication Works"
-        description="Book CCTV installation, EPABX system, biometric access control, or security maintenance in Delhi, Noida, Gurugram & NCR. Get a free callback in 30 minutes."
+        description="Book CCTV installation, EPABX, biometric access control or security maintenance in Delhi, Noida, Gurugram and NCR. Tell us what you need and we call back."
         canonical="/get-help"
       />
       <Navbar />
 
-      <div className="gf-page">
+      <div className="gf-page band-tint">
         <div className="gf-layout">
           <div style={{ minWidth: 0 }}>
             <div className="eyebrow gf-eyebrow">Book a site visit</div>
             <h1 className="gf-h1">
-              CCTV, EPABX &amp; Security System Services in Delhi-NCR
+              CCTV, EPABX and security system services in Delhi-NCR
             </h1>
 
             <div className="gf-trust-row">

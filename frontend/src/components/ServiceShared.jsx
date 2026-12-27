@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { CheckCircle2, ChevronDown, Phone } from 'lucide-react'
+import {
+  CheckCircle2, ChevronDown, Phone, Building2, Factory, GraduationCap, Home, Hotel,
+  Landmark, MapPin, Stethoscope, Store, Warehouse, Car, Server,
+} from 'lucide-react'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import SEO from './SEO'
@@ -71,6 +74,26 @@ function buildSchemas(seo, hero, faqs) {
   return [service, faq].filter(Boolean)
 }
 
+// Picks a tile icon from the words in an application label.
+const USE_ICONS = [
+  [/school|college|institut|campus|coaching/i, GraduationCap],
+  [/hospital|clinic|medical|health/i, Stethoscope],
+  [/warehouse|godown|logistic|cold storage/i, Warehouse],
+  [/factor|industr|plant|manufactur/i, Factory],
+  [/hotel|guest|restaurant|banquet/i, Hotel],
+  [/bank|government|office of/i, Landmark],
+  [/shop|retail|store|showroom|mall|market/i, Store],
+  [/parking|gate|entry/i, Car],
+  [/server|data|it /i, Server],
+  [/societ|residen|apartment|home|villa|flat|rwa/i, Home],
+  [/office|corporate|business|cowork/i, Building2],
+]
+
+function iconFor(label) {
+  const hit = USE_ICONS.find(([re]) => re.test(label))
+  return hit ? hit[1] : MapPin
+}
+
 function Hero({ hero, crumbs, ctaText }) {
   return (
     <header className="sp-hero">
@@ -98,7 +121,7 @@ function Hero({ hero, crumbs, ctaText }) {
 function Overview({ overview, whyNeeded, applications }) {
   if (!overview && !whyNeeded) return null
   return (
-    <section className="sp-section" aria-labelledby="sp-overview">
+    <section className="sp-section band-tint" aria-labelledby="sp-overview">
       <h2 id="sp-overview" className="sp-h2">What it is and why it matters</h2>
       {overview && <div className="sp-lead">{typeof overview === 'string' ? <p>{overview}</p> : overview}</div>}
       {whyNeeded && (
@@ -117,17 +140,25 @@ function Overview({ overview, whyNeeded, applications }) {
       {applications?.length > 0 && (
         <>
           <h3 className="sp-h3">Where it is used</h3>
-          <div className="sg sp-plain-grid" data-count={applications.length}>
-            {applications.map(app => (
-              <div key={app.label}>
-                <strong>{app.label}</strong>
-                <span>{app.desc}</span>
-              </div>
-            ))}
-          </div>
+          <ul className="use-grid" role="list">
+            {applications.map(app => <UseTile key={app.label} app={app} />)}
+          </ul>
         </>
       )}
     </section>
+  )
+}
+
+function UseTile({ app }) {
+  const Icon = iconFor(app.label)
+  return (
+    <li className="use-tile">
+      <span className="icon-badge icon-badge--sm"><Icon size={17} aria-hidden="true" /></span>
+      <div>
+        <strong>{app.label}</strong>
+        <span>{app.desc}</span>
+      </div>
+    </li>
   )
 }
 
@@ -140,7 +171,9 @@ function Benefits({ benefits }) {
       <div className="sg" data-count={benefits.length}>
         {benefits.map(b => (
           <div key={b.title} className="sp-card">
-            {b.icon && <b.icon size={20} className="sp-card-icon" aria-hidden="true" />}
+            {b.icon && (
+              <span className="icon-badge sp-card-icon"><b.icon size={20} aria-hidden="true" /></span>
+            )}
             <h3>{b.title}</h3>
             <p>{b.desc}</p>
           </div>
@@ -154,7 +187,7 @@ function Benefits({ benefits }) {
 function Scope({ capabilities, considerations }) {
   if (!capabilities?.length && !considerations?.length) return null
   return (
-    <section className="sp-section" aria-labelledby="sp-scope">
+    <section className="sp-section band-tint" aria-labelledby="sp-scope">
       <h2 id="sp-scope" className="sp-h2">What we install and what to plan for</h2>
       {capabilities?.length > 0 && (
         <ul className="sp-checks sp-checks--three">
@@ -183,7 +216,7 @@ function Scope({ capabilities, considerations }) {
 function FAQs({ faqs }) {
   if (!faqs?.length) return null
   return (
-    <section className="sp-section" aria-labelledby="sp-faq">
+    <section className="sp-section band-tint" aria-labelledby="sp-faq">
       <h2 id="sp-faq" className="sp-h2">Common questions</h2>
       <div className="sp-faq">
         {faqs.map((faq, i) => <FAQItem key={faq.q} q={faq.q} a={faq.a} index={i} />)}

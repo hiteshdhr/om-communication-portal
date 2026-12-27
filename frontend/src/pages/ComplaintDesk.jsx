@@ -38,16 +38,16 @@ const TICKET_STEPS = [
 
 const INQUIRY_STATUS = {
   NEW: { label: 'Under review', next: 'Our team will review your request and contact you within one business day.' },
-  CONTACTED: { label: 'Team in contact', next: 'Our team has reached out. Please check your phone and email.' },
+  CONTACTED: { label: 'Team in contact', next: 'We have called or emailed you. Please check your phone and email.' },
   SITE_SURVEY: { label: 'Site survey arranged', next: 'A site visit is being arranged. Our team will confirm the date with you.' },
   REQUIREMENT_CONFIRMED: { label: 'Requirements confirmed', next: 'Your requirements have been confirmed. A quotation is being prepared.' },
-  QUOTATION_PREPARING: { label: 'Quotation in progress', next: 'We are preparing a detailed quotation for your review.' },
-  QUOTED: { label: 'Quotation sent', next: 'A quotation has been shared with you for review and approval.' },
+  QUOTATION_PREPARING: { label: 'Quotation in progress', next: 'We are preparing your quotation.' },
+  QUOTED: { label: 'Quotation sent', next: 'We have sent you a quotation. Check it and tell us if it works for you.' },
   NEGOTIATION: { label: 'Under discussion', next: 'We are working through the final details with you.' },
   WON: { label: 'Order confirmed', next: 'The order has been confirmed. We will contact you to schedule the work.' },
   LOST: { label: 'Enquiry closed', next: 'This enquiry has been closed. Contact us to discuss further.' },
   CANCELLED: { label: 'Cancelled', next: 'This request has been cancelled. Submit a new request to start again.' },
-  EXPIRED: { label: 'Expired', next: 'This enquiry has expired. Please submit a new request if you still need assistance.' },
+  EXPIRED: { label: 'Expired', next: 'This enquiry has expired. Send a new request if you still need help.' },
 }
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -303,7 +303,8 @@ function SupportAside() {
         <p className="cd-call-hours">Monday to Saturday, 9:00 AM to 7:30 PM</p>
       </div>
       <p className="cd-aside-foot">
-        Want a new installation instead? <Link to="/get-help">Book a site visit</Link>
+        Want a new installation instead?
+        <Link to="/get-help" className="cd-aside-link">Book a site visit</Link>
       </p>
     </aside>
   )
@@ -408,7 +409,7 @@ export default function ComplaintDesk() {
   }
 
   return (
-    <div className="cd-shell">
+    <div className="cd-shell form-backdrop">
       <SEO
         title="Report a Fault or Track a Repair | OM Communication"
         description="Report a CCTV, EPABX, intercom or biometric fault to OM Communication, or check the status of a repair ticket or service enquiry in Delhi-NCR."

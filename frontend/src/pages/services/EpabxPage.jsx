@@ -5,103 +5,103 @@ import { images } from '../../assets/imageMap'
 const benefits = [
   {
     icon: Zap,
-    title: 'Zero-Cost Internal Communication',
-    desc: 'Communicate instantly between offices, warehouse floors, departments, and residential flats with zero telecom call charges.',
+    title: 'Free internal calls',
+    desc: 'Call any desk, floor or flat in the building without paying call charges.',
   },
   {
     icon: PhoneCall,
-    title: 'Automated Call Routing & IVR',
-    desc: 'Professional auto-attendants guide external callers with customizable greeting menus, forwarding them directly to the right department.',
+    title: 'Greeting menu for callers',
+    desc: 'Callers hear a greeting menu and get put through to the right department.',
   },
   {
     icon: Layers,
-    title: 'Multi-Line Scalability',
-    desc: 'Modular switchboards allow businesses and societies to expand from 8 extensions up to hundreds of lines as facility requirements grow.',
+    title: 'Add lines as you grow',
+    desc: 'Start with 8 extensions and add cards as your office or society grows.',
   },
   {
     icon: Network,
-    title: 'Structured Riser Shaft Cabling',
-    desc: 'High-pair telephone cables (10-pair, 20-pair, 50-pair, 100-pair) terminated in organized Krone distribution boxes prevent signal cross-talk.',
+    title: 'Proper riser cabling',
+    desc: 'Multi-pair riser cable punched into labelled Krone boxes, so lines stay clear.',
   },
   {
     icon: Building,
-    title: 'Gate-to-Flat Society Intercom',
-    desc: 'Enables security guard cabins at society entrance gates to verify visitors directly with individual flat owners before authorizing entry.',
+    title: 'Gate-to-flat intercom',
+    desc: 'The guard at the gate calls the flat and checks before letting a visitor in.',
   },
   {
     icon: Shield,
-    title: 'Power Failure Transfer & Reliability',
-    desc: 'Hardware failover mechanisms and battery backup ensure critical external lines remain functional even during building electrical outages.',
+    title: 'Works in a power cut',
+    desc: 'Battery backup and power-fail transfer keep outside lines working when the power goes.',
   },
 ]
 
 const capabilities = [
-  'Digital & Analog EPABX Systems for Small-to-Mid Offices and Societies',
-  'IP-PBX Hybrid Systems supporting VoIP, SIP Trunks, and Remote Extensions',
-  'Interactive Voice Response (IVR) & Automated Multi-Level Call Attendant',
-  'Call Forwarding, Call Waiting, Call Hold, Call Pick-Up & Call Conferencing',
-  'Multi-Pair Riser Cable Pulling (10-pair up to 100-pair armored/unarmored)',
-  'Krone Box Distribution Frames (MDF/IDF) with Color-Coded Patching',
-  'Security Guard Intercom Consoles with Direct Flat Calling Matrix',
-  'Voice Recording Integration for Quality Assurance and Security Verification',
-  'Door Phone Integration with Remote Intercom-Activated Lock Release',
-  'Music on Hold (MOH) and Customizable Corporate Welcome Greetings',
-  'Direct Inward Dialing (DID) and Extension-Wise Call Budgeting/Locking',
-  'Annual Maintenance Contracts (AMC), Line Troubleshooting, and Krone Re-Punching',
+  'Digital and analog EPABX for offices and societies',
+  'IP-PBX with SIP trunks and remote extensions',
+  'IVR and auto-attendant menus',
+  'Call forward, hold, pick-up and conference',
+  'Riser cable pulling, 10 to 100 pair',
+  'Krone MDF/IDF frames with colour-coded patching',
+  'Guard console with direct flat calling',
+  'Call recording for quality and security checks',
+  'Door phone with lock release from intercom',
+  'Music on hold and welcome greeting',
+  'DID lines and per-extension call limits',
+  'AMC, line fault finding and Krone re-punching',
 ]
 
 const considerations = [
   {
-    title: 'Extension Count vs. Growth Margin',
-    desc: 'Always select a PBX chassis with at least 20–30% spare capacity or expandable card slots to accommodate future office or society expansion.',
+    title: 'Leave room to grow',
+    desc: 'Buy a PBX with 20 to 30% spare capacity or free card slots.',
   },
   {
-    title: 'Analog vs. IP-PBX Architecture',
-    desc: 'Traditional analog systems are highly cost-effective for residential intercoms; corporate offices with multiple branches benefit from IP-PBX with SIP trunks.',
+    title: 'Analog or IP-PBX',
+    desc: 'Analog suits society intercoms; offices with several branches do better with IP-PBX and SIP.',
   },
   {
-    title: 'Riser Cable Quality & ISI Conduit',
-    desc: 'Poor quality unshielded telephone cables cause buzzing and cross-talk. We utilize high-grade electrolytic copper cables in dedicated conduit.',
+    title: 'Cable quality',
+    desc: 'Cheap unshielded cable causes buzzing and cross-talk, so we use good copper cable in conduit.',
   },
   {
-    title: 'Main Distribution Frame (MDF) Labeling',
-    desc: 'A meticulously labeled Krone distribution frame saves hours of troubleshooting during future line repairs or room re-allocations.',
+    title: 'Label the MDF',
+    desc: 'A clearly labelled Krone frame saves hours when a line needs fixing later.',
   },
 ]
 
 const applications = [
-  { label: 'Residential Societies & Apartments', desc: 'Gate guard to flat intercom, inter-flat communication, clubhouse and maintenance desk lines.' },
-  { label: 'Corporate Offices & Call Centers', desc: 'Departmental extensions, reception call distribution, executive direct lines, and IVR routing.' },
-  { label: 'Manufacturing Facilities & Factories', desc: 'Intercom linking shop floor, inventory warehouse, security cabins, and administrative offices.' },
-  { label: 'Hospitals & Healthcare Clinics', desc: 'Nurse call stations, doctor desk extensions, pharmacy coordination, and emergency lines.' },
-  { label: 'Hotels & Hospitality', desc: 'Guest room telephone extensions, room service routing, reception billing PBX integration.' },
-  { label: 'Educational Institutions & Schools', desc: 'Staff room, administration, principal office, and campus entry security intercom lines.' },
+  { label: 'Housing societies', desc: 'Gate to flat, flat to flat, clubhouse and maintenance desk.' },
+  { label: 'Offices and call centres', desc: 'Department extensions, reception call transfer, direct lines and IVR.' },
+  { label: 'Factories', desc: 'Intercom between shop floor, store, security cabin and office.' },
+  { label: 'Hospitals and clinics', desc: 'Nurse stations, doctor desks, pharmacy and emergency lines.' },
+  { label: 'Hotels', desc: 'Room phones, room service and reception billing.' },
+  { label: 'Schools and colleges', desc: 'Staff room, office, principal and gate security lines.' },
 ]
 
 const faqs = [
   {
-    q: 'What is an EPABX system and how does it work?',
-    a: 'EPABX stands for Electronic Private Automatic Branch Exchange. It is a dedicated switching system that manages internal telephone extensions within an organization or residential community while sharing a limited number of external telephone lines (CO/SIP trunks). Internal calls between extensions are routed automatically without incurring public telecom costs.',
+    q: 'What is an EPABX and how does it work?',
+    a: 'An EPABX is a small telephone exchange for your building. It connects all your internal extensions and shares a few outside lines between them. Internal calls cost nothing.',
   },
   {
-    q: 'What is the difference between a traditional EPABX and an IP-PBX?',
-    a: 'Traditional EPABX systems route calls through physical copper telephone pairs and analog/digital switchboards. IP-PBX (Internet Protocol PBX) systems route voice calls as data packets over Ethernet LAN cables or the internet using SIP (Session Initiation Protocol), allowing remote extensions, smartphone softphones, and inter-branch VoIP connectivity without long-distance charges.',
+    q: 'What is the difference between an EPABX and an IP-PBX?',
+    a: 'An EPABX carries calls over copper telephone wire. An IP-PBX carries them over your computer network or the internet, so you can have extensions on mobiles and in other branches.',
   },
   {
-    q: 'How does residential society gate-to-flat intercom work?',
-    a: 'A central EPABX exchange is connected to the security guard cabin at the society entrance gate and linked to every flat via multi-pair riser cables. When a visitor arrives, the guard dials the flat number on their master console. The flat owner answers, verifies the visitor, and authorizes entry. The system can also incorporate intercom calls to facility management, maintenance staff, and clubhouse offices.',
+    q: 'How does a society gate-to-flat intercom work?',
+    a: 'The guard cabin and every flat are wired to one exchange through riser cable. The guard dials the flat number, and the resident answers and says whether to let the visitor in. The same system can call the maintenance office and clubhouse.',
   },
   {
-    q: 'Can an existing analog intercom wiring setup be repaired or upgraded?',
-    a: 'Yes. Om Communication specializes in revitalizing older residential and commercial intercom systems across Delhi-NCR. We test cable continuity, replace rusted Krone junction boxes, trace broken pairs, re-terminate distribution frames, and replace aging PBX motherboards with modern, surge-protected systems.',
+    q: 'Can old intercom wiring be repaired or upgraded?',
+    a: 'Yes. We test the cables, replace rusted Krone boxes, trace broken pairs and swap old exchange boards for new ones with surge protection.',
   },
   {
-    q: 'What is a Krone box and why is it important in EPABX installations?',
-    a: 'A Krone box (Distribution Frame) is a structured junction box containing insulation displacement connection (IDC) modules. It allows multiple telephone pairs coming from the central exchange to be cleanly punched down, organized, color-coded, and routed to specific rooms or apartments. A well-organized Krone box prevents signal cross-talk and makes troubleshooting fast and reliable.',
+    q: 'What is a Krone box and why does it matter?',
+    a: 'It is a junction box where telephone pairs from the exchange are punched down and labelled for each room or flat. A neat Krone box stops cross-talk and makes faults quick to find.',
   },
   {
-    q: 'Do you offer AMC maintenance for EPABX intercom systems?',
-    a: 'Yes. Our EPABX AMC contracts cover scheduled quarterly testing of line voltages, Krone re-punching, power supply inspection, extension re-programming, priority breakdown response for dead lines, and rapid technician dispatch in Delhi, Noida, Gurgaon, and Ghaziabad.',
+    q: 'Do you offer AMC for EPABX and intercom?',
+    a: 'Yes. We test lines every quarter, re-punch Krone terminals, check the power supply, reprogram extensions and send a technician for dead lines in Delhi, Noida, Gurgaon and Ghaziabad.',
   },
 ]
 
@@ -110,7 +110,7 @@ export default function EpabxPage() {
     <ServicePageLayout
       seo={{
         title: 'EPABX & Intercom System Installation Delhi-NCR | Om Communication Work',
-        description: 'Turnkey EPABX system design, office telephone exchange installation, residential society intercom, multi-pair riser cabling, and AMC maintenance across Delhi, Noida, Gurgaon, and Ghaziabad.',
+        description: 'EPABX and intercom installation for offices and housing societies, riser cabling and AMC in Delhi, Noida, Gurgaon and Ghaziabad.',
         canonical: '/services/epabx',
       }}
       breadcrumbs={[
@@ -120,27 +120,27 @@ export default function EpabxPage() {
       hero={{
         eyebrow: 'EPABX & Intercom Systems',
         h1: 'Communication that keeps<br /><span class="gradient-text">your business moving.</span>',
-        sub: 'Multi-line telephone exchanges, seamless office intercom routing, vertical riser cabling, and residential gate-to-flat communication networks — engineered for reliability across Delhi-NCR.',
+        sub: 'Office phone exchanges and society gate-to-flat intercoms, wired and set up across Delhi-NCR.',
         image: images.services.epabx.phones,
         imageAlt: 'EPABX telephone console and office intercom system installation by Om Communication Work',
       }}
-      overview="Clear, immediate internal communication is critical for operational efficiency and security. Om Communication Work engineers complete EPABX and telecom intercom infrastructure — from multi-department corporate PBX networks with IVR call routing to multi-hundred-flat residential society intercom backbones. We handle complete multi-pair riser cabling, Krone distribution frame termination, exchange configuration, and long-term maintenance across Delhi-NCR."
+      overview="We supply the exchange, pull the riser cable, punch the Krone boxes, program the extensions and look after it afterwards. Small offices to societies with hundreds of flats."
       whyNeeded={{
-        title: 'Why professional intercom infrastructure is essential',
-        text: 'Relying solely on mobile phones for internal business operations or residential visitor security creates delays, recurring mobile call expenses, and privacy risks. Engineered EPABX infrastructure delivers:',
+        title: 'Why mobiles are not enough for internal calls',
+        text: 'Using mobiles inside the building means delays, call bills and guards with no easy way to check visitors. An EPABX gives you:',
         points: [
-          'Immediate, zero-cost internal communication across all desks, floors, and facility blocks',
-          'Controlled visitor entry verification from society security gate to flat owners',
-          'Professional corporate image with customized IVR greetings and departmental call routing',
-          'Centralized telephone management with call logging and extension-level budgeting',
+          'Free calls between desks, floors and blocks',
+          'Visitor checks from the gate to the flat',
+          'A greeting menu that sends callers to the right desk',
+          'One place to manage lines, call logs and limits',
         ],
       }}
       benefits={benefits}
       capabilities={capabilities}
       considerations={considerations}
       maintenanceInfo={{
-        title: 'EPABX & Intercom AMC Support',
-        text: 'Intercom lines in high-rise buildings and corporate campuses are vulnerable to moisture in riser shafts, oxidation on Krone terminals, and power surges. Om Communication provides preventive EPABX maintenance agreements with periodic line continuity testing, dial-tone audits, exchange battery testing, and priority technician dispatch.',
+        title: 'EPABX and intercom AMC',
+        text: 'Damp riser shafts, rusty Krone terminals and power surges kill lines over time. Our AMC covers regular line tests, dial-tone checks, battery checks and a technician when a line goes dead.',
         amcLink: '/services/amc',
       }}
       applications={applications}
@@ -152,8 +152,8 @@ export default function EpabxPage() {
         { label: 'Biometric Access Control', href: '/services/biometrics' },
         { label: 'Annual Maintenance Contracts (AMC)', href: '/services/amc' },
       ]}
-      ctaHeadline="Need EPABX or Intercom Installation in Delhi-NCR?"
-      ctaSub="Schedule a technical site consultation with our telecommunication engineers to evaluate extension capacity, cable routes, and get a complete turnkey proposal."
+      ctaHeadline="Need an EPABX or intercom in Delhi-NCR?"
+      ctaSub="We check your extension count and cable routes on site, then send you a written quote."
     />
   )
 }
