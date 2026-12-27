@@ -15,8 +15,8 @@ const services = [
     cta: 'See CCTV options',
     desc: 'IP and HD cameras that record round the clock and show live on your phone.',
     features: ['IP, dome, bullet and PTZ cameras', 'NVR/DVR setup and storage planning', 'Live view on phone and monitor', 'Routine checks under AMC'],
-    photo: images.services.cctv.dome,
-    alt: 'Dome CCTV camera fitted at a commercial site'
+    photo: images.services.card.cctv,
+    alt: 'White CCTV cameras fixed on a wall'
   },
   {
     icon: Phone,
@@ -25,8 +25,8 @@ const services = [
     cta: 'See EPABX options',
     desc: 'Office phone systems and society intercoms, including riser shaft and Krone wiring.',
     features: ['Multi-line and auto-attendant setup', 'Riser shaft and Krone rewiring', 'Beetel standard and display phones', 'Flat-to-gate calling that works'],
-    photo: images.services.epabx.hero,
-    alt: 'Office EPABX rack and telephone cabling'
+    photo: images.services.card.epabx,
+    alt: 'Desk telephone handset in an office'
   },
   {
     icon: DoorOpen,
@@ -35,8 +35,8 @@ const services = [
     cta: 'See video door phone options',
     desc: 'See and talk to visitors at the door, then open the latch from inside.',
     features: ['IP video door phones for apartments', 'Villa kits with 7-inch screens', 'Night-vision outdoor call units', 'Links to door access control'],
-    photo: images.services.vdp.hero,
-    alt: 'Indoor video door phone screen'
+    photo: images.services.card.vdp,
+    alt: 'Door intercom unit on a brick wall'
   },
   {
     icon: Fingerprint,
@@ -45,8 +45,8 @@ const services = [
     cta: 'See biometric options',
     desc: 'Fingerprint, face and card readers for attendance and door entry, with logs.',
     features: ['Face and fingerprint readers', 'Automatic attendance records', 'Magnetic locks and turnstiles', 'Entry logs and access rights'],
-    photo: images.services.biometrics.hero,
-    alt: 'Fingerprint access terminal on a wall'
+    photo: images.services.card.biometrics,
+    alt: 'Fingerprint scanner lit up'
   },
   {
     icon: Network,
@@ -55,8 +55,8 @@ const services = [
     cta: 'See networking options',
     desc: 'CAT6 and CAT6A cabling, server racks, patch panels and PoE switches.',
     features: ['D-Link and Schneider cabling', 'Rack and patch panel dressing', 'PoE and managed switches', 'Fluke or continuity testing'],
-    photo: images.services.networking.rack,
-    alt: 'CAT6 network cabling in a server rack'
+    photo: images.services.card.networking,
+    alt: 'Numbered patch panel with network cables'
   },
   {
     icon: Wrench,
@@ -65,8 +65,8 @@ const services = [
     cta: 'See AMC plans',
     desc: 'A yearly contract with scheduled check-ups and priority visits when something breaks.',
     features: ['Scheduled check-up visits', 'Quick technician visits', 'Camera, NVR and power supply checks', 'Breakdown repairs'],
-    photo: images.services.amc.rackMaintenance,
-    alt: 'OM Communication technician doing a scheduled check on a server rack'
+    photo: images.services.card.amc,
+    alt: 'Technician in a hard hat checking a wall-mounted unit'
   },
 ]
 

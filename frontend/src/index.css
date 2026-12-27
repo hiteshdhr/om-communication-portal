@@ -1393,7 +1393,9 @@ h1, h2, h3, h4, h5, h6 {
 .ct-chip:hover { border-color: var(--border-color); }
 .ct-chip[aria-pressed="true"] { background: var(--bg-blush); border-color: var(--red-primary); color: var(--red-primary); }
 .ct-chip:focus-visible { outline: 2px solid var(--red-primary); outline-offset: 2px; }
-.sol-collage { position: relative; margin: 0 0 48px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border-light); background: var(--bg-surface); }
+.sol-collage { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin: 0 0 48px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border-light); background: var(--bg-surface); }
+.sol-collage img { display: block; width: 100%; height: clamp(200px, 30vw, 380px); object-fit: cover; }
+.sol-collage img + img { border-left: 2px solid #FFFFFF; }
 .sol-collage-cap {
   position: absolute; bottom: 0; width: 50%; padding: 12px 20px; text-align: center;
   background: rgba(18, 34, 64, 0.88); color: #FFFFFF; font-weight: 700; font-size: clamp(0.85rem, 1.6vw, 1.15rem);

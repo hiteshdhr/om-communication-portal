@@ -121,8 +121,8 @@ export default function NetworkingPage() {
         eyebrow: 'Networking & Structured Cabling',
         h1: 'The infrastructure<br /><span class="gradient-text">behind everything.</span>',
         sub: 'CAT6 cabling, tidy server racks, labelled patch panels and PoE switches for offices, factories and societies in Delhi-NCR.',
-        image: images.services.cabling.serverRack,
-        imageAlt: 'Structured cabling server rack and network patch panel installation by Om Communication Work',
+        image: images.services.hero.networking,
+        imageAlt: 'Blue network cables running into a server rack',
       }}
       overview="Cameras, phones, biometrics and computers all depend on the cable behind them. We lay it, label it and test it, from a 24-port office to multi-floor buildings and fibre links."
       whyNeeded={{

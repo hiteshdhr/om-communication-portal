@@ -121,8 +121,8 @@ export default function VdpPage() {
         eyebrow: 'Video Door Phone Systems',
         h1: "Know who's<br /><span class=\"gradient-text\">at the door.</span>",
         sub: 'See and talk to visitors, open the door from inside, and answer from your phone. For villas, builder floors and apartments in Delhi-NCR.',
-        image: images.services.vdp.userMonitoring,
-        imageAlt: 'Video door phone indoor touch screen monitor and visitor identification by Om Communication Work',
+        image: images.services.hero.vdp,
+        imageAlt: 'Video doorbell camera on a brick wall',
       }}
       overview="We fit anything from a single villa doorbell with gate unlock to entry panels for whole apartment buildings, with night vision and phone answering where you need it."
       whyNeeded={{

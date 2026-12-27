@@ -35,8 +35,8 @@ export default function RetailPage() {
       hero={{
         title: 'CCTV for shops, showrooms and retail chains',
         lede: 'See your billing counters and stockroom from your phone, across every branch.',
-        image: images.industries.commercial.monitoring,
-        imageAlt: 'CCTV camera watching a retail store aisle',
+        image: images.industries.retail.hero,
+        imageAlt: 'Inside a store with glass display counters',
       }}
       problems={PROBLEMS}
       setup={SETUP}

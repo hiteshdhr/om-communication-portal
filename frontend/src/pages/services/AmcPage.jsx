@@ -149,8 +149,8 @@ export default function AmcPage() {
         eyebrow: 'Annual Maintenance Contracts (AMC)',
         h1: "Security doesn't end<br /><span class=\"gradient-text\">at installation.</span>",
         sub: 'Quarterly servicing, priority breakdown visits, lens cleaning and power checks across Delhi-NCR.',
-        image: images.services.amc.technician,
-        imageAlt: 'Security system maintenance technician inspecting server rack and NVR during preventive AMC visit by Om Communication Work',
+        image: images.services.hero.amc,
+        imageAlt: 'Technician working inside an open equipment cabinet',
       }}
       overview="Dust, power surges, rusty connectors and worn hard disks are the usual reasons footage goes missing. We run yearly maintenance contracts for offices, housing societies and factories across Delhi-NCR."
       whyNeeded={{

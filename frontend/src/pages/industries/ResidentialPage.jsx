@@ -34,8 +34,8 @@ export default function ResidentialPage() {
       hero={{
         title: 'CCTV and intercoms for housing societies',
         lede: 'We fix dead intercom lines, cover gates and basements with cameras, and keep it all running under one contract.',
-        image: images.industries.residential.cctv,
-        imageAlt: 'CCTV cameras covering the grounds of a residential high-rise society',
+        image: images.industries.residential.hero,
+        imageAlt: 'Multi-storey apartment block with balconies',
       }}
       problems={PROBLEMS}
       setup={SETUP}

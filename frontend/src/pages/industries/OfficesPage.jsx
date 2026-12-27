@@ -35,8 +35,8 @@ export default function OfficesPage() {
       hero={{
         title: 'Phones, door access and cabling for offices',
         lede: 'Extensions for every desk, fingerprint locks on glass doors and neat CAT6 cabling, all from one team.',
-        image: images.industries.commercial.controlRoom,
-        imageAlt: 'Security monitoring room in a corporate office',
+        image: images.industries.offices.hero,
+        imageAlt: 'Office corridor with glass-walled cabins',
       }}
       problems={PROBLEMS}
       setup={SETUP}

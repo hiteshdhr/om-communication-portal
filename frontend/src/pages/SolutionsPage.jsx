@@ -65,12 +65,8 @@ export default function SolutionsPage() {
 
         {/* Supporting Solutions Visual Banner */}
         <figure className="sol-collage">
-          <img
-            src={images.preview.collage}
-            alt="Collage of OM Communication work: network cabling, AMC maintenance, conduit wiring and building projects"
-            style={{ width: '100%', height: 'auto', display: 'block', maxHeight: 420, objectFit: 'cover' }}
-            loading="eager"
-          />
+          <img src={images.solutions.conduit} alt="Conduit pipes running into a junction box on a wall" loading="eager" />
+          <img src={images.solutions.building} alt="Multi-storey building under construction with scaffolding" loading="eager" />
           <span className="sol-collage-cap sol-collage-cap--left">Conduit wiring</span>
           <span className="sol-collage-cap sol-collage-cap--right">Complete building projects</span>
         </figure>

@@ -39,8 +39,8 @@ export default function AboutPage() {
 
         <figure className="pg-figure">
           <img
-            src={images.about.consultation}
-            alt="OCW engineer discussing security and telecom installation requirements with client on-site"
+            src={images.about.siteVisit}
+            alt="Technician testing wiring inside an electrical panel"
             loading="eager"
           />
           <figcaption>

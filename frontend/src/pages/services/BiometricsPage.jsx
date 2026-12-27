@@ -121,8 +121,8 @@ export default function BiometricsPage() {
         eyebrow: 'Biometric & Access Control Systems',
         h1: 'Access that knows<br /><span class="gradient-text">who belongs.</span>',
         sub: 'Face and fingerprint attendance, door locks and payroll-ready reports for offices, factories and schools in Delhi-NCR.',
-        image: images.services.biometrics.rfid,
-        imageAlt: 'Biometric RFID card reader and electronic access control door installation by Om Communication Work',
+        image: images.services.hero.biometrics,
+        imageAlt: 'Face recognition access terminal on a wall',
       }}
       overview="We fit anything from one biometric lock on a glass door to turnstiles and multi-branch attendance. Doors are wired to open on fire alarm, and reports go straight to payroll."
       whyNeeded={{

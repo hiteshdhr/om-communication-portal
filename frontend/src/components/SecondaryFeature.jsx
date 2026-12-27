@@ -35,7 +35,7 @@ export default function SecondaryFeature() {
             position: 'absolute', inset: 0,
           }}>
             <img
-              src={images.services.cctv.technician2}
+              src={images.services.hero.amc2}
               alt="Certified security technicians performing professional CCTV installation and alignment"
               loading="lazy"
               decoding="async"

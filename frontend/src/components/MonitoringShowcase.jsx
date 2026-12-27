@@ -3,10 +3,10 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { images } from '../assets/imageMap'
 
 const nvrFeeds = [
-  { label: 'Main Entrance & Perimeter', img: images.services.cctv.exterior, pos: 'center center' },
-  { label: 'Visitor & Reception Station', img: images.services.vdp.userMonitoring, pos: 'center center' },
-  { label: 'Server & Network Rack', img: images.services.cabling.serverRack, pos: 'center center' },
-  { label: 'Industrial Warehouse Bay', img: images.services.cctv.warehouse, pos: 'center center' },
+  { label: 'Main Entrance & Perimeter', img: images.services.card.cctv, pos: 'center center' },
+  { label: 'Visitor & Reception Station', img: images.services.card.vdp, pos: 'center center' },
+  { label: 'Server & Network Rack', img: images.services.card.networking, pos: 'center center' },
+  { label: 'Industrial Warehouse Bay', img: images.industries.factories.card, pos: 'center center' },
 ]
 
 export default function MonitoringShowcase() {

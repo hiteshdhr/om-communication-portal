@@ -121,8 +121,8 @@ export default function CctvPage() {
         eyebrow: 'CCTV Surveillance Systems',
         h1: 'See everything.<br /><span class="gradient-text">Miss nothing.</span>',
         sub: 'IP cameras, night vision, recording and phone viewing for homes, shops, offices and factories in Delhi-NCR.',
-        image: images.services.cctv.industrial,
-        imageAlt: 'Industrial CCTV surveillance camera and monitoring installation by Om Communication Work',
+        image: images.services.hero.cctv,
+        imageAlt: 'Two bullet CCTV cameras with conduit on a grey wall',
       }}
       overview="We handle the whole job, from planning camera positions and laying cables to setting up the recorder and the app on your phone."
       whyNeeded={{

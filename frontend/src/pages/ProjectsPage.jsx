@@ -11,8 +11,8 @@ const projects = [
     title: '84-floor multi-tower residential complex',
     sector: 'High-rise housing society',
     location: 'Ghaziabad, Uttar Pradesh',
-    photo: images.projects.telecomCabinet,
-    alt: 'Riser shaft telephone cabling and Krone modules in a multi-tower society',
+    photo: images.projects.society,
+    alt: 'Labelled telephone wiring in a building riser frame',
     icon: Home,
     requirement: 'Intercom lines across the towers had noise, cross-talk and dead extensions.',
     solution: 'We rewired the riser shafts with new multi-pair cable, replaced rusted Krone modules on every floor and fitted a new guard console.',
@@ -24,7 +24,7 @@ const projects = [
     sector: 'Factory',
     location: 'Delhi-NCR',
     photo: images.projects.factory,
-    alt: 'Boundary CCTV cameras and biometric attendance at a manufacturing plant',
+    alt: 'Bullet CCTV camera on a factory roof',
     icon: Factory,
     requirement: 'The plant needed 24/7 boundary cameras, intrusion checks and shift-wise attendance.',
     solution: 'We put in a 48-channel IP system with 4MP infrared bullet cameras, surge-protected racks and biometric attendance terminals.',
@@ -35,8 +35,8 @@ const projects = [
     title: 'Multi-storey corporate head office',
     sector: 'Office',
     location: 'Noida, Uttar Pradesh',
-    photo: images.projects.networkRack,
-    alt: 'Server room CAT6 network rack and patch panel installation',
+    photo: images.projects.office,
+    alt: 'Card reader on the wall beside an office door',
     icon: Building2,
     requirement: 'Intercom between department floors, biometric locks on glass doors and wiring kept out of sight.',
     solution: 'We installed an office PABX with auto-attendant, magnetic locks with RFID and fingerprint readers on the glass doors, and CAT6 cabling to the workstations.',
@@ -47,8 +47,8 @@ const projects = [
     title: '24-channel IP camera system for a gated society',
     sector: 'Housing society (RWA)',
     location: 'Delhi-NCR',
-    photo: images.industries.residential.cctv,
-    alt: 'Gate and boundary cameras at a gated housing society',
+    photo: images.projects.gatedSociety,
+    alt: 'Bullet CCTV camera on a tiled wall in a parking area',
     icon: Home,
     requirement: 'Old analog cameras left blind spots at the gates, parks, basement parking and clubhouse.',
     solution: 'We fitted a 24-channel IP system with PoE switches, an NVR holding 30+ days of recording and a guard room monitor.',
@@ -59,8 +59,8 @@ const projects = [
     title: 'Retail outlets in several locations',
     sector: 'Retail chain',
     location: 'NCR Region',
-    photo: images.industries.commercial.monitoring,
-    alt: 'Cameras over the billing counter in a retail store',
+    photo: images.projects.retail,
+    alt: 'Dome CCTV camera on a shop ceiling',
     icon: ShoppingBag,
     requirement: 'The owners wanted clear views of billing counters, staff attendance and phone access to every branch.',
     solution: 'We fitted dome IP cameras with the right lenses over the cash counters, biometric terminals at staff entries and one remote view for all branches.',
@@ -112,7 +112,7 @@ export default function ProjectsPage() {
         <figure className="pg-figure pg-figure--dim">
           <img
             src={images.projects.hero}
-            alt="OM Communication team working on site at a commercial building"
+            alt="Three CCTV cameras on the corner of a commercial building"
             loading="eager"
           />
           <figcaption>

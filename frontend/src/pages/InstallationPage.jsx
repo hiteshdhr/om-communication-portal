@@ -50,8 +50,8 @@ export default function InstallationPage() {
           height: 340,
         }}>
           <img
-            src={images.services.cabling.rackTech}
-            alt="OM Communication systems technician performing structured network rack cabling and termination"
+            src={images.installation.hero}
+            alt="Fiber patch cables connected into a network rack"
             style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 25%', opacity: 0.85 }}
             loading="eager"
           />

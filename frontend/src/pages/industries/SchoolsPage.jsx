@@ -30,8 +30,8 @@ export default function SchoolsPage() {
       hero={{
         title: 'CCTV and security for schools and colleges',
         lede: 'Cameras from the gate to the classroom, visitor checks at the gate, and staff attendance that is easy to check.',
-        image: images.services.cctv.dome,
-        imageAlt: 'Dome CCTV camera installed on a ceiling for indoor campus corridor surveillance',
+        image: images.industries.schools.hero,
+        imageAlt: 'School building with a large playing field',
       }}
       problems={PROBLEMS}
       setup={SETUP}

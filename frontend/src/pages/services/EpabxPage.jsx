@@ -121,8 +121,8 @@ export default function EpabxPage() {
         eyebrow: 'EPABX & Intercom Systems',
         h1: 'Communication that keeps<br /><span class="gradient-text">your business moving.</span>',
         sub: 'Office phone exchanges and society gate-to-flat intercoms, wired and set up across Delhi-NCR.',
-        image: images.services.epabx.phones,
-        imageAlt: 'EPABX telephone console and office intercom system installation by Om Communication Work',
+        image: images.services.hero.epabx,
+        imageAlt: 'Office telephone on a work desk',
       }}
       overview="We supply the exchange, pull the riser cable, punch the Krone boxes, program the extensions and look after it afterwards. Small offices to societies with hundreds of flats."
       whyNeeded={{

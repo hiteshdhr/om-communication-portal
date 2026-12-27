@@ -35,8 +35,8 @@ export default function FactoriesPage() {
       hero={{
         title: 'CCTV and attendance for factories and warehouses',
         lede: 'Cameras that see the boundary wall at night, cabling that survives dust and vibration, and attendance for every shift.',
-        image: images.industries.industrial.factory,
-        imageAlt: 'Perimeter CCTV cameras at an industrial manufacturing plant',
+        image: images.industries.factories.hero,
+        imageAlt: 'Factory floor with machines and marked walkways',
       }}
       problems={PROBLEMS}
       setup={SETUP}
