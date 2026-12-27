@@ -42,7 +42,7 @@ export default function SolutionsPage() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-white)', color: 'var(--text-primary)' }}>
       <SEO
-        title="Turnkey Security & Infrastructure Solutions | OM Communication"
+        title="Security System Bundles for Societies, Offices & Shops | OM Communication"
         description="CCTV, EPABX intercom, access control and cabling packages for housing societies, offices, shops and factories in Delhi-NCR, installed by one team."
         canonical="/solutions"
         schema={{

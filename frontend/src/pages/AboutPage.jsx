@@ -10,7 +10,7 @@ export default function AboutPage() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-white)', color: 'var(--text-primary)' }}>
       <SEO
-        title="About Us | Om Communication Work — Enterprise Security & Infrastructure Solutions"
+        title="About Us | Om Communication Work, CCTV & Security Installers in Delhi-NCR"
         description="Om Communication Work (OCW) installs and maintains CCTV, EPABX intercoms, video door phones, biometric access and cabling across Delhi-NCR."
         canonical="/about"
       />

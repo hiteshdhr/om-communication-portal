@@ -74,7 +74,7 @@ export default function ServicesOverviewPage() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-white)', color: 'var(--text-primary)' }}>
       <SEO
-        title="Enterprise Security & Telecom Services | OM Communication"
+        title="CCTV, EPABX, Access Control & Cabling Services in Delhi-NCR | OM Communication"
         description="CCTV, EPABX intercom, video door phones, biometric access, network cabling and AMC for homes, societies, offices and factories in Delhi-NCR."
         canonical="/services"
         schema={{

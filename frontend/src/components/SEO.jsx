@@ -1,8 +1,8 @@
 import { Helmet } from 'react-helmet-async'
 
 export default function SEO({
-  title = 'Om Communication Work | Enterprise Security, CCTV & Telecom Solutions Delhi-NCR',
-  description = 'Enterprise-grade security, CCTV surveillance, EPABX telecom, biometric access control, and turnkey infrastructure solutions across Delhi-NCR and India.',
+  title = 'Om Communication Work | CCTV, EPABX & Security Systems in Delhi-NCR',
+  description = 'CCTV, EPABX intercoms, biometric access control, structured cabling and maintenance contracts across Delhi-NCR.',
   canonical,
   ogType = 'website',
   ogImage = '/og-image.png',

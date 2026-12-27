@@ -18,7 +18,7 @@ export default function InstallationPage() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-white)', color: 'var(--text-primary)' }}>
       <SEO
-        title="Turnkey Installation & Project Execution Process | OM Communication"
+        title="How We Install CCTV, EPABX & Security Systems | OM Communication"
         description="The six steps OM Communication follows on every CCTV, intercom and cabling job in Delhi-NCR, from site survey and conduit work to testing and handover."
         canonical="/installation"
         schema={{
