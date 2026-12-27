@@ -186,7 +186,7 @@ export default function QuoteEstimator() {
         }
       `}</style>
 
-      <div style={{ maxWidth: 840, margin: '0 auto', padding: '110px 24px 80px' }}>
+      <div style={{ maxWidth: 840, margin: '0 auto', padding: '36px 24px 80px' }}>
         <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Quote Estimator' }]} />
 
         {/* Header */}

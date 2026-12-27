@@ -199,7 +199,6 @@ const s = {
     padding: '10px 14px 10px 0',
     fontWeight: 700,
     color: 'var(--text-secondary)',
-    whiteSpace: 'nowrap',
     width: '35%',
     verticalAlign: 'top',
   },
@@ -207,6 +206,7 @@ const s = {
     padding: '10px 0',
     color: 'var(--text-primary)',
     lineHeight: 1.5,
+    overflowWrap: 'anywhere',
   },
   faqQ: {
     fontWeight: 800,

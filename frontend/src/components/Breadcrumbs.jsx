@@ -1,8 +1,15 @@
 import { Link } from 'react-router-dom'
 import { ChevronRight, Home } from 'lucide-react'
 
-export default function Breadcrumbs({ items = [], light = false }) {
-  if (!items || items.length === 0) return null
+function normalise(items) {
+  return (items || [])
+    .map(item => ({ label: item.label, href: item.href || item.path }))
+    .filter(item => item.href !== '/' && item.label !== 'Home')
+}
+
+export default function Breadcrumbs({ items: rawItems = [] }) {
+  const items = normalise(rawItems)
+  if (items.length === 0) return null
 
   // Build schema
   const schemaData = {
