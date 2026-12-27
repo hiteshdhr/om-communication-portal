@@ -114,7 +114,7 @@ export default function BiometricsPage() {
         canonical: '/services/biometrics',
       }}
       breadcrumbs={[
-        { label: 'Solutions', href: '/services' },
+        { label: 'Services', href: '/services' },
         { label: 'Biometric & Access Control' },
       ]}
       hero={{

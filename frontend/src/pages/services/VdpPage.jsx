@@ -114,7 +114,7 @@ export default function VdpPage() {
         canonical: '/services/vdp',
       }}
       breadcrumbs={[
-        { label: 'Solutions', href: '/services' },
+        { label: 'Services', href: '/services' },
         { label: 'Video Door Phone' },
       ]}
       hero={{

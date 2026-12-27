@@ -114,7 +114,7 @@ export default function CctvPage() {
         canonical: '/services/cctv',
       }}
       breadcrumbs={[
-        { label: 'Solutions', href: '/services' },
+        { label: 'Services', href: '/services' },
         { label: 'CCTV Surveillance' },
       ]}
       hero={{

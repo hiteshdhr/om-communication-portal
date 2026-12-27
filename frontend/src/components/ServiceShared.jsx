@@ -5,7 +5,6 @@ import { CheckCircle2, ChevronDown, Phone } from 'lucide-react'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import SEO from './SEO'
-import StickyMobileBar from './StickyMobileBar'
 import Breadcrumbs from './Breadcrumbs'
 import ProcessTimeline from './ProcessTimeline'
 import ClosingCTA from './ClosingCTA'
@@ -259,8 +258,6 @@ export default function ServicePageLayout({
         <MoreStrip maintenanceInfo={maintenanceInfo} relatedLinks={relatedLinks} />
         <ClosingCTA title={ctaHeadline} text={ctaSub} />
       </div>
-
-      <StickyMobileBar />
       <Footer />
     </div>
   )

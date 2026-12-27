@@ -33,73 +33,29 @@ export default function Breadcrumbs({ items: rawItems = [] }) {
     ],
   }
 
-  const textColor = 'var(--text-secondary)'
-  const activeColor = 'var(--text-primary)'
-  const hoverColor = 'var(--red-primary)'
-  const slashColor = 'var(--text-muted)'
-
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
       />
-      <nav aria-label="Breadcrumb" style={{ marginBottom: 20 }}>
-        <ol style={{
-          display: 'flex',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: 6,
-          listStyle: 'none',
-          padding: 0,
-          margin: 0,
-          fontSize: '0.825rem',
-          fontWeight: 500,
-        }}>
-          <li style={{ display: 'flex', alignItems: 'center' }}>
-            <Link
-              to="/"
-              style={{
-                color: textColor,
-                textDecoration: 'none',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 4,
-                transition: 'color 0.2s',
-              }}
-              onMouseEnter={e => e.currentTarget.style.color = hoverColor}
-              onMouseLeave={e => e.currentTarget.style.color = textColor}
-            >
-              <Home size={13} />
+      <nav aria-label="Breadcrumb" className="bc">
+        <ol className="bc-list">
+          <li>
+            <Link to="/" className="bc-link">
+              <Home size={13} aria-hidden="true" />
               <span>Home</span>
             </Link>
           </li>
-
           {items.map((item, idx) => {
             const isLast = idx === items.length - 1
             return (
-              <li key={idx} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <ChevronRight size={12} color={slashColor} />
+              <li key={idx}>
+                <ChevronRight size={12} aria-hidden="true" className="bc-sep" />
                 {isLast || !item.href ? (
-                  <span
-                    aria-current={isLast ? 'page' : undefined}
-                    style={{ color: activeColor, fontWeight: 600 }}
-                  >
-                    {item.label}
-                  </span>
+                  <span aria-current={isLast ? 'page' : undefined} className="bc-current">{item.label}</span>
                 ) : (
-                  <Link
-                    to={item.href}
-                    style={{
-                      color: textColor,
-                      textDecoration: 'none',
-                      transition: 'color 0.2s',
-                    }}
-                    onMouseEnter={e => e.currentTarget.style.color = hoverColor}
-                    onMouseLeave={e => e.currentTarget.style.color = textColor}
-                  >
-                    {item.label}
-                  </Link>
+                  <Link to={item.href} className="bc-link">{item.label}</Link>
                 )}
               </li>
             )

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Phone, MapPin, MessageCircle, Send, CheckCircle2, Clock } from 'lucide-react'
+import { Phone, MapPin, MessageCircle, Send, CheckCircle2, Clock, Check } from 'lucide-react'
 import toast from 'react-hot-toast'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
@@ -211,20 +211,10 @@ export default function ContactPage() {
                         type="button"
                         key={svc}
                         onClick={() => toggleService(svc)}
-                        style={{
-                          padding: '8px 10px',
-                          borderRadius: 8,
-                          textAlign: 'left',
-                          fontSize: '0.78rem',
-                          fontWeight: 600,
-                          cursor: 'pointer',
-                          background: form.servicesRequired.includes(svc) ? 'var(--bg-blush)' : 'var(--bg-surface)',
-                          border: `1px solid ${form.servicesRequired.includes(svc) ? '#B4233C' : 'var(--border-light)'}`,
-                          color: form.servicesRequired.includes(svc) ? '#B4233C' : 'var(--text-secondary)',
-                          transition: 'all 0.15s'
-                        }}
+                        aria-pressed={form.servicesRequired.includes(svc)}
+                        className="ct-chip"
                       >
-                        {form.servicesRequired.includes(svc) ? '✓ ' : '+ '}{svc}
+                        {form.servicesRequired.includes(svc) && <Check size={13} aria-hidden="true" />}{svc}
                       </button>
                     ))}
                   </div>

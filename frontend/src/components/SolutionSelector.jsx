@@ -79,8 +79,7 @@ export default function SolutionSelector() {
         <motion.div
           style={{ marginBottom: 40 }}
         >
-          <div className="eyebrow">Direct Solution Finder</div>
-          <h2
+                    <h2
             id="solution-selector-heading"
             style={{
               fontFamily: "'Manrope', 'Inter', sans-serif",
@@ -94,7 +93,7 @@ export default function SolutionSelector() {
             What does your business need?
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', margin: 0, maxWidth: 620 }}>
-            Select an operational objective to view the recommended engineering hardware and deployment workflow.
+            Pick what you want to sort out and we’ll show the system that does it.
           </p>
         </motion.div>
 
@@ -114,6 +113,8 @@ export default function SolutionSelector() {
                 <button
                   key={item.num}
                   onClick={() => setSelectedNum(item.num)}
+                  aria-pressed={isSelected}
+                  className="sel-option"
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -127,28 +128,8 @@ export default function SolutionSelector() {
                     textAlign: 'left',
                     transition: 'all 0.15s ease',
                   }}
-                  onMouseEnter={e => {
-                    if (!isSelected) {
-                      e.currentTarget.style.background = 'var(--bg-surface)'
-                      e.currentTarget.style.borderColor = 'var(--border-light)'
-                    }
-                  }}
-                  onMouseLeave={e => {
-                    if (!isSelected) {
-                      e.currentTarget.style.background = 'var(--bg-card)'
-                      e.currentTarget.style.borderColor = 'var(--border-light)'
-                    }
-                  }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                    <span style={{
-                      fontFamily: 'monospace',
-                      fontSize: '0.85rem',
-                      fontWeight: 800,
-                      color: isSelected ? 'var(--red-primary)' : 'var(--text-muted)',
-                    }}>
-                      {item.num}
-                    </span>
                     <div>
                       <div style={{
                         fontSize: '0.95rem',
@@ -207,14 +188,12 @@ export default function SolutionSelector() {
                   borderRadius: 4,
                   background: 'var(--red-light)',
                   border: '1px solid rgba(180, 35, 60, 0.15)',
-                  fontSize: '0.72rem',
+                  fontSize: '0.8rem',
                   fontWeight: 800,
                   color: 'var(--red-primary)',
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
                   marginBottom: 16,
                 }}>
-                  Recommended System
+                  Recommended system
                 </div>
 
                 <h3 style={{
@@ -240,14 +219,12 @@ export default function SolutionSelector() {
                 {/* Key Technical Highlights */}
                 <div style={{ marginBottom: 28 }}>
                   <div style={{
-                    fontSize: '0.72rem',
+                    fontSize: '0.85rem',
                     fontWeight: 700,
                     color: 'var(--text-primary)',
-                    letterSpacing: '0.06em',
-                    textTransform: 'uppercase',
                     marginBottom: 10,
                   }}>
-                    Included Technical Scope
+                    What’s included
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                     {activeNeed.tags.map(tag => (
@@ -281,7 +258,7 @@ export default function SolutionSelector() {
                   className="btn-primary"
                   style={{ flex: '1 1 180px' }}
                 >
-                  View System Details <ArrowRight size={15} />
+                  See this system
                 </Link>
                 <Link
                   to="/get-help"

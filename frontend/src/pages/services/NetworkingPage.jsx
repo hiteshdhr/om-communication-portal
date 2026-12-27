@@ -114,7 +114,7 @@ export default function NetworkingPage() {
         canonical: '/services/networking',
       }}
       breadcrumbs={[
-        { label: 'Solutions', href: '/services' },
+        { label: 'Services', href: '/services' },
         { label: 'Structured Cabling & Networking' },
       ]}
       hero={{

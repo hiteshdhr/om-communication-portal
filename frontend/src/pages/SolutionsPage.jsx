@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { CheckCircle2, ChevronRight, Building2, Factory, Home, Store } from 'lucide-react'
+import { CheckCircle2, Building2, Factory, Home, Store } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
@@ -64,24 +64,19 @@ export default function SolutionsPage() {
         />
 
         {/* Supporting Solutions Visual Banner */}
-        <div style={{
-          borderRadius: 16,
-          overflow: 'hidden',
-          border: '1px solid var(--border-light)',
-          marginBottom: 48,
-          background: 'var(--bg-surface)',
-          boxShadow: '0 4px 16px rgba(0,0,0,0.03)',
-        }}>
+        <figure className="sol-collage">
           <img
             src={images.preview.collage}
             alt="OM Communication turnkey solutions collage spanning structured cabling, AMC maintenance, conduit wiring, and turnkey projects"
             style={{ width: '100%', height: 'auto', display: 'block', maxHeight: 420, objectFit: 'cover' }}
             loading="eager"
           />
-        </div>
+          <span className="sol-collage-cap sol-collage-cap--left">Conduit wiring</span>
+          <span className="sol-collage-cap sol-collage-cap--right">Complete building projects</span>
+        </figure>
 
         {/* Bundles Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 28, marginBottom: 56 }}>
+        <div className="sg" data-count={bundles.length} style={{ gap: 28, marginBottom: 56 }}>
           {bundles.map(b => (
             <div
               key={b.title}
@@ -121,8 +116,8 @@ export default function SolutionsPage() {
                   border: '1px solid var(--border-light)',
                   marginBottom: 24
                 }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 10 }}>
-                    Bundled Sub-Systems:
+                  <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: 10 }}>
+                    What the bundle includes
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                     {b.components.map(comp => (
@@ -140,7 +135,7 @@ export default function SolutionsPage() {
                 className="btn-secondary"
                 style={{ justifyContent: 'center', width: '100%', padding: '10px 16px' }}
               >
-                Book a site visit <ChevronRight size={14} />
+                Book a site visit
               </Link>
             </div>
           ))}

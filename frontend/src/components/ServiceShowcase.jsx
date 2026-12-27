@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
 
 // ─── Reusable editorial ServiceShowcase section ──────────────────────────────
 // image: URL string
@@ -106,7 +105,7 @@ export default function ServiceShowcase({ image, imageAlt, eyebrow, heading, bod
               onMouseEnter={e => { e.currentTarget.style.color = '#FBF6E0'; e.currentTarget.style.borderColor = '#FBF6E0' }}
               onMouseLeave={e => { e.currentTarget.style.color = '#C5A03F'; e.currentTarget.style.borderColor = 'rgba(197,160,63,0.3)' }}
             >
-              {ctaText || 'Learn more'} <ArrowRight size={15} />
+              {ctaText || 'Learn more'}
             </Link>
           </div>
         )}

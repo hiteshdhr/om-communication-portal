@@ -36,5 +36,5 @@
 - Structured Cabling & Networking: https://om-communication-portal.hiteshdheer155.workers.dev/services/networking
 - Annual Maintenance Contracts (AMC): https://om-communication-portal.hiteshdheer155.workers.dev/services/amc
 - Real Projects Portfolio: https://om-communication-portal.hiteshdheer155.workers.dev/projects
-- Request a Quotation: https://om-communication-portal.hiteshdheer155.workers.dev/quote
+- Book a site visit: https://om-communication-portal.hiteshdheer155.workers.dev/get-help
 - Contact Us: https://om-communication-portal.hiteshdheer155.workers.dev/contact

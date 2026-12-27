@@ -98,7 +98,7 @@ const FAQS = [
   },
   {
     q: 'How can I get a quote from Om Communication Works?',
-    a: 'You can request a quote through the online Quote Estimator at omcommunicationworks.com/quote, or contact OCW directly at +91 72177 15296 or singhomkar053@gmail.com.',
+    a: 'You can request a quote through the Book a site visit form at omcommunicationworks.com/get-help, or contact OCW directly at +91 72177 15296 or singhomkar053@gmail.com.',
   },
   {
     q: 'Is Om Communication Works a registered GST entity?',
@@ -367,7 +367,7 @@ export default function LLMInfoPage() {
                   ['Industries Served', '/industries'],
                   ['Projects Portfolio', '/projects'],
                   ['Contact & Location', '/contact'],
-                  ['Request a Quote', '/quote'],
+                  ['Book a site visit', '/get-help'],
                   ['File a Complaint', '/complaint'],
                 ].map(([label, path]) => (
                   <tr key={path} style={s.factRow}>

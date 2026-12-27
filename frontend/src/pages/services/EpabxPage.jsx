@@ -114,7 +114,7 @@ export default function EpabxPage() {
         canonical: '/services/epabx',
       }}
       breadcrumbs={[
-        { label: 'Solutions', href: '/services' },
+        { label: 'Services', href: '/services' },
         { label: 'EPABX & Intercom' },
       ]}
       hero={{

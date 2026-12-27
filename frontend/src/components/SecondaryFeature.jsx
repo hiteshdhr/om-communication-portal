@@ -93,7 +93,7 @@ export default function SecondaryFeature() {
           </motion.p>
 
           <motion.div variants={fadeUp} style={{ display: 'flex', gap: 14, flexWrap: 'wrap', justifyContent: 'center' }}>
-            <Link to="/quote" className="btn-primary" style={{ fontSize: '1rem', padding: '14px 32px' }}>
+            <Link to="/get-help" className="btn-primary" style={{ fontSize: '1rem', padding: '14px 32px' }}>
               Request Bulk Quote <ChevronRight size={16} />
             </Link>
             <Link to="/complaint" className="btn-secondary" style={{ fontSize: '1rem', padding: '14px 32px' }}>

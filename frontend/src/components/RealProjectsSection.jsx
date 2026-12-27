@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, MapPin } from 'lucide-react'
+import { MapPin } from 'lucide-react'
 import { images } from '../assets/imageMap'
 
 const REAL_INSTALLATIONS = [
@@ -168,7 +168,7 @@ export default function RealProjectsSection() {
             className="btn-secondary"
             style={{ fontSize: '0.875rem', padding: '8px 18px', minHeight: 40 }}
           >
-            View Full Project Gallery <ArrowRight size={14} />
+            See all recent installations
           </Link>
         </div>
 

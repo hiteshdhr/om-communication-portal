@@ -11,65 +11,59 @@ import TrustMetrics from '../components/TrustMetrics'
 import SolutionSelector from '../components/SolutionSelector'
 import RealProjectsSection from '../components/RealProjectsSection'
 import ProcessTimeline from '../components/ProcessTimeline'
-import StickyMobileBar from '../components/StickyMobileBar'
 import { images } from '../assets/imageMap'
 
 // ─── Data: Editorial Problem → Solution ───────────────────────────────────────
 const EDITORIAL_STORIES = [
   {
-    num: '01',
     problem: "Can't see what's happening across your facility?",
-    service: 'CCTV SURVEILLANCE',
+    service: 'CCTV cameras',
     heading: 'See everything. Miss nothing.',
     desc: 'High-definition IP cameras, H.265+ NVR recording, starlight night vision, and encrypted remote multi-device access.',
     image: images.services.cctv.industrial,
     alt: 'Industrial plant CCTV surveillance camera installation by Om Communication Work',
     href: '/services/cctv',
-    cta: 'Explore CCTV Systems →',
+    cta: 'See CCTV options',
   },
   {
-    num: '02',
     problem: 'Need positive visitor verification before opening doors?',
-    service: 'VIDEO DOOR PHONE & ACCESS',
+    service: 'Video door phones',
     heading: "Know who's at the door.",
     desc: 'Outdoor video entry stations, capacitive indoor touch screens, electronic lock integration, and visitor snapshot capture.',
     image: images.services.vdp.userMonitoring,
     alt: 'Video door phone indoor monitor visitor verification',
     href: '/services/vdp',
-    cta: 'Explore Video Door Phones →',
+    cta: 'See video door phone options',
   },
   {
-    num: '03',
     problem: 'Internal desk-to-desk communication becoming slow or costly?',
-    service: 'EPABX & OFFICE INTERCOM',
+    service: 'EPABX and office intercom',
     heading: 'Communication that keeps business moving.',
     desc: 'Multi-line telephone exchanges, automated call routing, multi-pair riser cabling, and society intercom networks.',
     image: images.services.epabx.phones,
     alt: 'EPABX office telephone console and intercom network',
     href: '/services/epabx',
-    cta: 'Explore EPABX Systems →',
+    cta: 'See EPABX options',
   },
   {
-    num: '04',
     problem: 'Staff attendance records difficult to manage or prone to proxy punching?',
-    service: 'BIOMETRIC ACCESS CONTROL',
+    service: 'Biometric access control',
     heading: 'Access that knows who belongs.',
     desc: 'Touchless facial recognition, fingerprint readers, electromagnetic fail-safe door locks, and automated HR attendance export.',
     image: images.services.biometrics.rfid,
     alt: 'Biometric RFID card and access control terminal',
     href: '/services/biometrics',
-    cta: 'Explore Biometric Systems →',
+    cta: 'See biometric options',
   },
   {
-    num: '05',
     problem: 'Network drops and messy cabling causing unexpected downtime?',
-    service: 'STRUCTURED CABLING & NETWORKING',
+    service: 'Structured cabling and networking',
     heading: 'The infrastructure behind everything.',
     desc: 'Certified CAT6 copper cabling, server rack cable dressing, patch panel termination, and Gigabit PoE switches.',
     image: images.services.cabling.serverRack,
     alt: 'Structured cabling server rack and patch panel termination',
     href: '/services/networking',
-    cta: 'Explore Structured Cabling →',
+    cta: 'See cabling options',
   },
 ]
 
@@ -109,28 +103,8 @@ function StoryItem({ story, idx, prefersReducedMotion }) {
 
       {/* Text Container */}
       <div style={{ order: idx % 2 === 1 ? 1 : 2 }} className="story-text-box">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-          <span style={{
-            fontFamily: 'monospace',
-            fontSize: '0.85rem',
-            fontWeight: 800,
-            color: 'var(--red-primary)',
-            background: 'var(--red-light)',
-            padding: '2px 8px',
-            borderRadius: 4,
-            border: '1px solid var(--border-red)',
-          }}>
-            {story.num}
-          </span>
-          <span style={{
-            fontSize: '0.75rem',
-            fontWeight: 800,
-            color: 'var(--text-secondary)',
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-          }}>
-            {story.service}
-          </span>
+        <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--red-primary)', marginBottom: 8 }}>
+          {story.service}
         </div>
 
         <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: 6 }}>
@@ -259,7 +233,7 @@ function EditorialProblemStories() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
             {EDITORIAL_STORIES.map((story, idx) => (
               <StoryItem
-                key={story.num}
+                key={story.href}
                 story={story}
                 idx={idx}
                 prefersReducedMotion={prefersReducedMotion}
@@ -285,19 +259,19 @@ function EditorialProblemStories() {
 function AMCSection() {
   const AMC_COVERAGE = [
     {
-      service: 'PREVENTIVE AUDIT',
+      service: 'Quarterly check-ups',
       detail: 'Quarterly on-site inspection of all camera mounts, lens focus, and NVR storage disks.',
     },
     {
-      service: 'EMERGENCY DISPATCH',
+      service: 'Breakdown visits',
       detail: 'Priority technician response within 4 hours for critical system failure.',
     },
     {
-      service: 'CABLE & TERMINATION CHECK',
+      service: 'Cable and connection check',
       detail: 'Annual re-inspection of all conduit raceways, junction boxes, and crimp terminations.',
     },
     {
-      service: 'VOLTAGE & POWER HEALTH',
+      service: 'Power and battery check',
       detail: 'UPS battery testing, supply voltage verification, and surge suppressor condition review.',
     },
   ]
@@ -344,7 +318,7 @@ function AMCSection() {
               className="btn-primary"
               style={{ fontSize: '0.9375rem', padding: '12px 28px', display: 'inline-flex' }}
             >
-              Discuss Maintenance Support →
+              See AMC plans
             </Link>
           </div>
 
@@ -360,11 +334,9 @@ function AMCSection() {
                 }}
               >
                 <div style={{
-                  fontSize: '0.72rem',
+                  fontSize: '0.92rem',
                   fontWeight: 800,
-                  color: 'var(--red-primary)',
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
+                  color: 'var(--text-primary)',
                   marginBottom: 4,
                 }}>
                   {item.service}
@@ -566,7 +538,7 @@ function FinalCTA() {
           </p>
 
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/quote" className="btn-primary" style={{ fontSize: '0.9375rem', padding: '12px 28px' }}>
+            <Link to="/get-help" className="btn-primary" style={{ fontSize: '0.9375rem', padding: '12px 28px' }}>
               Book a site visit
             </Link>
             <a href="tel:+917217715296" className="btn-secondary" style={{ fontSize: '0.9375rem', padding: '12px 24px' }}>
@@ -581,6 +553,16 @@ function FinalCTA() {
 
 // ─── Main Landing Page ────────────────────────────────────────────────────────
 export default function LandingPage() {
+  const [showWhatsApp, setShowWhatsApp] = useState(false)
+
+  // The floating button waits until the hero has scrolled away, so it never sits on the hero photo.
+  useEffect(() => {
+    const onScroll = () => setShowWhatsApp(window.scrollY > window.innerHeight * 0.85)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-white)', overflowX: 'hidden' }}>
       <SEO
@@ -596,10 +578,10 @@ export default function LandingPage() {
       {/* 2. TRUST METRICS (Editorial Horizontal) */}
       <TrustMetrics />
 
-      {/* 3. SOLUTION SELECTOR (Numbered Interactive) */}
+      {/* 3. SOLUTION SELECTOR */}
       <SolutionSelector />
 
-      {/* 4. PROBLEM → SOLUTION (Numbered Editorial Stories) */}
+      {/* 4. PROBLEM TO SOLUTION STORIES */}
       <EditorialProblemStories />
 
       {/* 5. REAL PROJECTS SHOWCASE */}
@@ -618,12 +600,13 @@ export default function LandingPage() {
       <FinalCTA />
 
       {/* Floating WhatsApp Quick Action */}
-      <div style={{ position: 'fixed', bottom: 88, right: 20, zIndex: 9998 }} className="wa-float">
+      <div className={showWhatsApp ? 'wa-float is-visible' : 'wa-float'} aria-hidden={!showWhatsApp}>
         <a
           href="https://wa.me/917217715296?text=Hello%20Om%20Communication%20Work,%20I%20would%20like%20to%20inquire%20about%20a%20site%20survey%20for%20our%20facility."
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp with Om Communication Work"
+          tabIndex={showWhatsApp ? 0 : -1}
           style={{
             width: 48,
             height: 48,
@@ -639,14 +622,7 @@ export default function LandingPage() {
           <MessageCircle size={22} color="white" fill="white" />
         </a>
       </div>
-
-      <StickyMobileBar />
       <Footer />
-
-      <style>{`
-        @media (min-width: 769px) { .wa-float { bottom: 28px !important; right: 28px !important; } }
-        @media (max-width: 768px) { .wa-float { bottom: 80px !important; } }
-      `}</style>
     </div>
   )
 }

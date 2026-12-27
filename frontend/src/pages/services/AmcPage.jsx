@@ -142,7 +142,7 @@ export default function AmcPage() {
         canonical: '/services/amc',
       }}
       breadcrumbs={[
-        { label: 'Solutions', href: '/services' },
+        { label: 'Services', href: '/services' },
         { label: 'Annual Maintenance Contracts' },
       ]}
       hero={{

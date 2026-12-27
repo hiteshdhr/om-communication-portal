@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Menu, X, ChevronDown, Phone, Camera, PhoneCall, DoorOpen, Fingerprint, Wrench, Network, Shield, ArrowRight, Sun, Moon } from 'lucide-react'
+import { Menu, X, ChevronDown, Phone, Camera, PhoneCall, DoorOpen, Fingerprint, Wrench, Network, Shield, Sun, Moon } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import logo from '../assets/ocw-logo.webp'
 import { useTheme } from '../utils/theme.jsx'
@@ -441,7 +441,7 @@ export default function Navbar() {
                   gap: 4,
                   fontSize: '0.9rem',
                   fontWeight: 600,
-                  color: location.pathname.startsWith('/services') || solutionsOpen
+                  color: location.pathname.startsWith('/services') || location.pathname === '/solutions' || solutionsOpen
                     ? navActiveColor
                     : navTextColor,
                   cursor: 'pointer',
@@ -451,7 +451,7 @@ export default function Navbar() {
                 aria-haspopup="true"
                 aria-controls="solutions-menu"
               >
-                <span>Solutions</span>
+                <span>Services</span>
                 <ChevronDown
                   size={14}
                   style={{
@@ -531,18 +531,6 @@ export default function Navbar() {
               About
             </Link>
 
-            <Link
-              to="/services/amc"
-              style={{
-                textDecoration: 'none',
-                fontSize: '0.9rem',
-                fontWeight: 600,
-                color: location.pathname === '/services/amc' ? navActiveColor : navTextColor,
-                transition: 'color 0.2s ease',
-              }}
-            >
-              AMC
-            </Link>
           </nav>
 
           {/* ── Right Actions ── */}
@@ -577,6 +565,8 @@ export default function Navbar() {
               title="+91 72177 15296"
               onMouseEnter={() => { if (!prefersReducedMotion) setPhonePillHovered(true) }}
               onMouseLeave={() => setPhonePillHovered(false)}
+              onFocus={() => setPhonePillHovered(true)}
+              onBlur={() => setPhonePillHovered(false)}
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -707,8 +697,8 @@ export default function Navbar() {
                 </Link>
 
                 <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: 8 }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--red-primary)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 8 }}>
-                    Solutions
+                  <div style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--red-primary)', marginBottom: 8 }}>
+                    Services
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 8, paddingLeft: 8 }}>
                     <Link to="/services/cctv" style={{ textDecoration: 'none', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>CCTV Surveillance</Link>
@@ -717,11 +707,12 @@ export default function Navbar() {
                     <Link to="/services/biometrics" style={{ textDecoration: 'none', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Biometrics &amp; Access Control</Link>
                     <Link to="/services/networking" style={{ textDecoration: 'none', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Structured Cabling &amp; LAN</Link>
                     <Link to="/services/amc" style={{ textDecoration: 'none', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Annual Maintenance (AMC)</Link>
+                    <Link to="/solutions" style={{ textDecoration: 'none', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Ready-made bundles for common sites</Link>
                   </div>
                 </div>
 
                 <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: 8 }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--red-primary)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 8 }}>
+                  <div style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--red-primary)', marginBottom: 8 }}>
                     Industries
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 8, paddingLeft: 8 }}>
@@ -812,7 +803,7 @@ export default function Navbar() {
             key={activeMenu} // key change = re-animate content when switching
             id={solutionsOpen ? 'solutions-menu' : 'industries-menu'}
             role="region"
-            aria-label={solutionsOpen ? 'Solutions mega menu' : 'Industries mega menu'}
+            aria-label={solutionsOpen ? 'Services menu' : 'Industries menu'}
             variants={cVariants}
             initial="hidden"
             animate="visible"
@@ -856,17 +847,9 @@ export default function Navbar() {
                     variants={iVariants}
                     style={{ marginBottom: 10, display: 'flex', alignItems: 'baseline', gap: 10 }}
                   >
-                    <div style={{
-                      fontSize: '0.7rem',
-                      fontWeight: 800,
-                      color: 'var(--red-primary)',
-                      letterSpacing: '0.12em',
-                      textTransform: 'uppercase',
-                    }}>
-                      Our Solutions
-                    </div>
+                    <div className="mm-heading">Services</div>
                     <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                      Security &amp; telecom systems engineered for your site
+                      What we install and maintain
                     </div>
                   </motion.div>
 
@@ -883,23 +866,7 @@ export default function Navbar() {
                           <Link
                             to={item.href}
                             onClick={() => setActiveMenu(null)}
-                            style={{
-                              display: 'flex',
-                              alignItems: 'flex-start',
-                              gap: 10,
-                              padding: '7px 10px',
-                              borderRadius: 8,
-                              textDecoration: 'none',
-                              transition: 'background 0.15s ease, transform 0.15s ease',
-                            }}
-                            onMouseEnter={e => {
-                              e.currentTarget.style.background = 'var(--bg-surface)'
-                              e.currentTarget.style.transform = 'translateX(3px)'
-                            }}
-                            onMouseLeave={e => {
-                              e.currentTarget.style.background = 'transparent'
-                              e.currentTarget.style.transform = 'translateX(0)'
-                            }}
+                            className="mm-link mm-link--icon"
                           >
                              <div style={{
                               width: 30,
@@ -926,11 +893,6 @@ export default function Navbar() {
                                 gap: 4,
                               }}>
                                 {item.label}
-                                <ArrowRight
-                                  size={12}
-                                  color="var(--red-primary)"
-                                  style={{ opacity: 0.7, transition: 'transform 0.15s ease' }}
-                                />
                               </div>
                               <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
                                 {item.desc}
@@ -953,27 +915,12 @@ export default function Navbar() {
                       alignItems: 'center',
                     }}
                   >
-                    <Link
-                      to="/services"
-                      onClick={() => setActiveMenu(null)}
-                      style={{
-                        fontSize: '0.82rem',
-                        fontWeight: 700,
-                        color: 'var(--red-primary)',
-                        textDecoration: 'none',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 5,
-                        transition: 'gap 0.15s ease',
-                      }}
-                      onMouseEnter={e => { e.currentTarget.style.gap = '8px' }}
-                      onMouseLeave={e => { e.currentTarget.style.gap = '5px' }}
-                    >
-                      View All Solutions Overview <ArrowRight size={14} />
+                    <Link to="/services" onClick={() => setActiveMenu(null)} className="mm-foot-link">
+                      All services
                     </Link>
-                    <span style={{ fontSize: '0.73rem', color: 'var(--text-muted)' }}>
-                      Turnkey Installation &amp; AMC
-                    </span>
+                    <Link to="/solutions" onClick={() => setActiveMenu(null)} className="mm-foot-link mm-foot-link--quiet">
+                      Ready-made bundles for societies, factories, offices and shops
+                    </Link>
                   </motion.div>
                 </>
               )}
@@ -986,17 +933,9 @@ export default function Navbar() {
                     variants={iVariants}
                     style={{ marginBottom: 10, display: 'flex', alignItems: 'baseline', gap: 10 }}
                   >
-                    <div style={{
-                      fontSize: '0.7rem',
-                      fontWeight: 800,
-                      color: 'var(--red-primary)',
-                      letterSpacing: '0.12em',
-                      textTransform: 'uppercase',
-                    }}>
-                      Industries We Serve
-                    </div>
+                    <div className="mm-heading">Industries</div>
                     <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                      Sector-specific deployments across Delhi-NCR
+                      What we usually install for each kind of site
                     </div>
                   </motion.div>
 
@@ -1012,21 +951,7 @@ export default function Navbar() {
                         <Link
                           to={ind.href}
                           onClick={() => setActiveMenu(null)}
-                          style={{
-                            display: 'block',
-                            padding: '7px 10px',
-                            borderRadius: 8,
-                            textDecoration: 'none',
-                            transition: 'background 0.15s ease, transform 0.15s ease',
-                          }}
-                          onMouseEnter={e => {
-                            e.currentTarget.style.background = 'var(--bg-surface)'
-                            e.currentTarget.style.transform = 'translateX(3px)'
-                          }}
-                          onMouseLeave={e => {
-                            e.currentTarget.style.background = 'transparent'
-                            e.currentTarget.style.transform = 'translateX(0)'
-                          }}
+                          className="mm-link"
                         >
                           <div style={{
                             fontSize: '0.88rem',
@@ -1038,11 +963,6 @@ export default function Navbar() {
                             gap: 4,
                           }}>
                             {ind.label}
-                            <ArrowRight
-                              size={12}
-                              color="var(--red-primary)"
-                              style={{ opacity: 0.7 }}
-                            />
                           </div>
                           <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
                             {ind.desc}
@@ -1060,23 +980,8 @@ export default function Navbar() {
                       borderTop: '1px solid var(--border-subtle)',
                     }}
                   >
-                    <Link
-                      to="/industries"
-                      onClick={() => setActiveMenu(null)}
-                      style={{
-                        fontSize: '0.82rem',
-                        fontWeight: 700,
-                        color: 'var(--red-primary)',
-                        textDecoration: 'none',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 5,
-                        transition: 'gap 0.15s ease',
-                      }}
-                      onMouseEnter={e => { e.currentTarget.style.gap = '8px' }}
-                      onMouseLeave={e => { e.currentTarget.style.gap = '5px' }}
-                    >
-                      All Industry Deployments <ArrowRight size={14} />
+                    <Link to="/industries" onClick={() => setActiveMenu(null)} className="mm-foot-link">
+                      All industries
                     </Link>
                   </motion.div>
                 </>

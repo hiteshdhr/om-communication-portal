@@ -403,25 +403,26 @@ export default function CreateDocumentModal({ initialData = null, onClose, onSav
                     const Icon = t.icon
                     const isSelected = documentType === t.id
                     return (
-                      <div key={t.id} onClick={() => setDocumentType(t.id)} style={{
+                      <button type="button" key={t.id} onClick={() => setDocumentType(t.id)} aria-pressed={isSelected} style={{
+                        display: 'block', width: '100%', textAlign: 'left', font: 'inherit',
                         padding: '14px 16px', borderRadius: 8, cursor: 'pointer',
                         background: isSelected ? 'var(--admin-accent-light)' : 'var(--admin-surface-subtle)',
                         border: isSelected ? '2px solid var(--admin-accent)' : '1px solid var(--admin-border)',
                         transition: 'all 0.18s ease', position: 'relative',
                       }}>
-                        <div style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontSize: '1.6rem', fontWeight: 700, lineHeight: 1, color: isSelected ? 'var(--admin-accent)' : 'var(--admin-border)', marginBottom: 8, userSelect: 'none' }}>
+                        <span aria-hidden="true" style={{ display: 'block', fontFamily: 'Georgia, "Times New Roman", serif', fontSize: '1.6rem', fontWeight: 700, lineHeight: 1, color: isSelected ? 'var(--admin-accent)' : 'var(--admin-border)', marginBottom: 8, userSelect: 'none' }}>
                           {t.num}
-                        </div>
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 5 }}>
+                        </span>
+                        <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 5 }}>
                           <span style={{ fontWeight: 700, fontSize: '0.82rem', color: isSelected ? 'var(--admin-accent)' : 'var(--admin-text-primary)', letterSpacing: '0.04em' }}>
                             {t.title}
                           </span>
-                          <Icon size={15} color={isSelected ? 'var(--admin-accent)' : 'var(--admin-text-muted)'} />
-                        </div>
-                        <div style={{ fontSize: '0.74rem', color: 'var(--admin-text-muted)', lineHeight: 1.45 }}>
+                          <Icon size={15} aria-hidden="true" color={isSelected ? 'var(--admin-accent)' : 'var(--admin-text-muted)'} />
+                        </span>
+                        <span style={{ display: 'block', fontSize: '0.74rem', color: 'var(--admin-text-muted)', lineHeight: 1.45 }}>
                           {t.desc}
-                        </div>
-                      </div>
+                        </span>
+                      </button>
                     )
                   })}
                 </div>

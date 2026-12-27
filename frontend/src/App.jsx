@@ -6,7 +6,6 @@ import PageSkeleton from './components/PageSkeleton'
 
 // The home page ships in the main bundle; every other page loads on demand.
 import LandingPage from './pages/LandingPage'
-const QuoteEstimator = lazy(() => import('./pages/QuoteEstimator'))
 const ComplaintDesk = lazy(() => import('./pages/ComplaintDesk'))
 const InvoicePayment = lazy(() => import('./pages/InvoicePayment'))
 const AdminLogin = lazy(() => import('./pages/AdminLogin'))
@@ -107,7 +106,7 @@ export default function App() {
         <Route path="/get-help" element={<GetHelpPage />} />
 
         {/* Dynamic Service Quote & Complaint Desk */}
-        <Route path="/quote" element={<QuoteEstimator />} />
+        <Route path="/quote" element={<Navigate to="/get-help" replace />} />
         <Route path="/complaint" element={<ComplaintDesk />} />
         <Route path="/pay/:invoiceNumber" element={<InvoicePayment />} />
 

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight, Shield, CheckCircle2, MapPin, ChevronLeft, ChevronRight, Phone } from 'lucide-react'
+import { Shield, CheckCircle2, MapPin, ChevronLeft, ChevronRight, Phone } from 'lucide-react'
 import { images } from '../assets/imageMap'
 
 const HERO_GHOST_CTA = {
@@ -24,19 +24,19 @@ const HERO_GHOST_CTA = {
 const SLIDES = [
   {
     id: '01',
-    eyebrow: '01 / SURVEILLANCE & SECURITY',
+    eyebrow: 'CCTV and security',
     title: 'Security infrastructure built for business.',
     desc: 'CCTV, access control, EPABX, networking and maintenance solutions designed around real business environments.',
     image: images.projects.controlRoom,
     imageAlt: 'Corporate security control room and CCTV monitoring installation by Om Communication Work',
     imageLabel: 'Integrated Control Room Installation',
-    primaryCta: { label: 'Explore Solutions', path: '/services' },
+    primaryCta: { label: 'See our services', path: '/services' },
     secondaryCta: { label: 'Call +91 72177 15296', tel: 'tel:+917217715296' },
     badges: ['Turnkey Project Execution', 'Delhi-NCR Field Teams', 'Preventive Maintenance Support'],
   },
   {
     id: '02',
-    eyebrow: '02 / EPABX & TELECOM NETWORKS',
+    eyebrow: 'EPABX and office phones',
     title: 'Communication that keeps business moving.',
     desc: 'Multi-line PBX exchanges, high-density society intercoms, and structured copper cabling engineered for clear connectivity.',
     image: images.services.epabx.phones,
@@ -48,7 +48,7 @@ const SLIDES = [
   },
   {
     id: '03',
-    eyebrow: '03 / TURNKEY ENGINEERING & AMC',
+    eyebrow: 'Installation and maintenance',
     title: 'Surveillance & maintenance executed on site.',
     desc: 'On-site physical surveys, conduit routing, patch panel termination, and scheduled preventive maintenance across Delhi-NCR.',
     image: images.services.amc.technician,
@@ -360,11 +360,9 @@ export default function Hero() {
                       display: 'inline-block',
                     }} />
                     <span style={{
-                      fontSize: '0.75rem',
-                      fontWeight: 800,
+                      fontSize: '0.9rem',
+                      fontWeight: 700,
                       color: '#FF8FA8',
-                      letterSpacing: '0.14em',
-                      textTransform: 'uppercase',
                     }}>
                       {slide.eyebrow}
                     </span>
@@ -400,7 +398,7 @@ export default function Hero() {
                   {/* CTAs */}
                   <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', marginBottom: 32 }}>
                     <Link to={slide.primaryCta.path} className="btn-primary">
-                      {slide.primaryCta.label} <ArrowRight size={16} />
+                      {slide.primaryCta.label}
                     </Link>
                     {slide.secondaryCta.tel ? (
                       <a href={slide.secondaryCta.tel} style={HERO_GHOST_CTA}>

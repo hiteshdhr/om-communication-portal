@@ -141,7 +141,7 @@ export default function ProjectsPage() {
               fontSize: '0.8125rem',
               fontWeight: 600
             }}>
-              Zero Subcontractors • 100% In-House Technical Team
+              Every job done by our own technicians, never subcontracted
             </div>
           </div>
         </div>
@@ -163,7 +163,7 @@ export default function ProjectsPage() {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12, marginBottom: 20 }}>
                 <div>
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--red-primary)', fontSize: '0.8125rem', fontWeight: 700, marginBottom: 6 }}>
-                    <p.icon size={15} /> {p.sector} • {p.location}
+                    <p.icon size={15} /> {p.sector}, {p.location}
                   </div>
                   <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0, letterSpacing: '-0.01em' }}>
                     {p.title}
