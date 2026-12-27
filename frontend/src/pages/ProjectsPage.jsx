@@ -69,184 +69,63 @@ const projects = [
   },
 ]
 
+function ProjectCard({ p }) {
+  return (
+    <article className="pj-card">
+      <img className="pj-img" src={p.photo} alt={p.alt} loading="lazy" />
+      <div className="pj-body">
+        <p className="pj-meta">
+          <span className="icon-badge icon-badge--sm"><p.icon size={16} aria-hidden="true" /></span>
+          {p.sector}, {p.location}
+        </p>
+        <h2 className="pj-title">{p.title}</h2>
+        <dl className="pj-facts">
+          <div><dt>What the site needed</dt><dd>{p.requirement}</dd></div>
+          <div><dt>What we did</dt><dd>{p.solution}</dd></div>
+        </dl>
+        <ul className="pj-chips" aria-label="What we installed">
+          {p.servicesDeployed.map(item => <li key={item}>{item}</li>)}
+        </ul>
+        <p className="pj-outcome"><CheckCircle2 size={16} aria-hidden="true" />{p.outcome}</p>
+      </div>
+    </article>
+  )
+}
+
 export default function ProjectsPage() {
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg-white)', color: 'var(--text-primary)' }}>
+    <div className="page-root">
       <SEO
         title="Featured Projects & Infrastructure Deployments | OM Communication"
         description="CCTV, society intercom, access control and cabling jobs we have done across Delhi-NCR: what each site needed and what we installed."
         canonical="/projects"
-        schema={{
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://om-communication-portal.hiteshdheer155.workers.dev/' },
-            { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://om-communication-portal.hiteshdheer155.workers.dev/projects' }
-          ]
-        }}
       />
       <Navbar />
 
       <div className="inner-page">
         <PageHeader
-          crumbs={[{ label: "Projects" }]}
+          crumbs={[{ label: 'Projects' }]}
           title="Recent installations across Delhi-NCR"
           lede="A selection of real jobs: what the site needed, what we installed, and how it turned out."
         />
 
-        {/* Turnkey Project Team Primary Showcase */}
-        <div style={{
-          borderRadius: 16,
-          overflow: 'hidden',
-          border: '1px solid var(--border-light)',
-          marginBottom: 48,
-          position: 'relative',
-          background: '#17191D',
-          maxHeight: 380,
-        }}>
+        <figure className="pg-figure pg-figure--dim">
           <img
             src={images.projects.hero}
             alt="OM Communication team working on site at a commercial building"
-            style={{ width: '100%', height: 360, objectFit: 'cover', objectPosition: 'center 30%', opacity: 0.85 }}
             loading="eager"
           />
-          <div style={{
-            position: 'absolute',
-            inset: 0,
-            background: 'linear-gradient(to top, rgba(23,25,29,0.95) 0%, rgba(23,25,29,0.3) 50%, transparent 100%)',
-          }} />
-          <div style={{
-            position: 'absolute',
-            bottom: 24,
-            left: 28,
-            right: 28,
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-end',
-            flexWrap: 'wrap',
-            gap: 16
-          }}>
-            <div>
-              <div style={{ color: '#FFFFFF', fontWeight: 800, fontSize: '1.3rem' }}>
-                Survey, planning, wiring, testing and handover by one team
-              </div>
-            </div>
-            <div style={{
-              background: 'rgba(255,255,255,0.12)',
-              backdropFilter: 'blur(8px)',
-              border: '1px solid rgba(255,255,255,0.2)',
-              borderRadius: 8,
-              padding: '8px 16px',
-              color: '#FFFFFF',
-              fontSize: '0.8125rem',
-              fontWeight: 600
-            }}>
-              Every job done by our own technicians, never subcontracted
-            </div>
+          <figcaption>
+            <span className="pg-figure-title">Survey, planning, wiring, testing and handover by one team</span>
+            <span className="pg-figure-tag">Every job done by our own technicians, never subcontracted</span>
+          </figcaption>
+        </figure>
+
+        <section className="sp-section band-tint" aria-label="Project list">
+          <div className="pj-list">
+            {projects.map(p => <ProjectCard key={p.title} p={p} />)}
           </div>
-        </div>
-
-        {/* Project Cards */}
-        <div className="band-tint ov-band" style={{ display: 'flex', flexDirection: 'column', gap: 32, marginBottom: 60 }}>
-          {projects.map((p, idx) => (
-            <div
-              key={p.title}
-              style={{
-                background: 'var(--bg-card)',
-                borderRadius: 14,
-                border: '1px solid var(--border-color)',
-                boxShadow: '0 4px 16px rgba(0,0,0,0.03)',
-                padding: '32px',
-                transition: 'all 0.2s ease'
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12, marginBottom: 20 }}>
-                <div>
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--red-primary)', fontSize: '0.8125rem', fontWeight: 700, marginBottom: 6 }}>
-                    <p.icon size={15} /> {p.sector}, {p.location}
-                  </div>
-                  <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0, letterSpacing: '-0.01em' }}>
-                    {p.title}
-                  </h2>
-                </div>
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 24, marginBottom: 20, alignItems: 'center' }}>
-                <div style={{
-                  borderRadius: 10,
-                  overflow: 'hidden',
-                  height: 200,
-                  border: '1px solid var(--border-light)',
-                  position: 'relative'
-                }}>
-                  <img
-                    src={p.photo}
-                    alt={p.alt}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
-                    loading="lazy"
-                  />
-                </div>
-
-                <div>
-                  <div style={{ marginBottom: 16 }}>
-                    <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 4 }}>
-                      What the site needed
-                    </div>
-                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6, margin: 0 }}>
-                      {p.requirement}
-                    </p>
-                  </div>
-
-                  <div>
-                    <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--red-primary)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 4 }}>
-                      What we did
-                    </div>
-                    <p style={{ color: 'var(--text-primary)', fontSize: '0.9rem', lineHeight: 1.6, margin: 0, fontWeight: 500 }}>
-                      {p.solution}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div style={{
-                background: 'var(--bg-surface)',
-                borderRadius: 10,
-                padding: '16px 20px',
-                border: '1px solid var(--border-color)',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                gap: 16
-              }}>
-                <div>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 6 }}>
-                    What we installed
-                  </div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                    {p.servicesDeployed.map(s => (
-                      <span key={s} style={{
-                        background: 'var(--bg-card)',
-                        border: '1px solid var(--border-light)',
-                        color: 'var(--text-primary)',
-                        fontSize: '0.78rem',
-                        fontWeight: 600,
-                        padding: '3px 10px',
-                        borderRadius: 6
-                      }}>
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div style={{ fontSize: '0.85rem', color: '#059669', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <CheckCircle2 size={16} color="#059669" /> {p.outcome}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        </section>
 
         <ClosingCTA
           title="Have a similar requirement?"
